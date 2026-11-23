@@ -1,7 +1,7 @@
-// Inhalte der Vorstellungsseite: Szenarien, Bausteine, Spielkreis, Lernziele, Preise.
+// Inhalte der Vorstellungsseite: Szenarien, Bausteine, Spielkreis, Lernziele.
 // Die Szenarien liest auch js/brett3d.js, um Karten und Beschriftungen auf dem 3D-Brett zu tauschen.
 
-const SZENARIEN=[
+const BRANCHEN=[
   {key:'verkehr',kurz:'Verkehrsbetrieb',name:'Verkehrsbetrieb',standard:true,runde:'Woche',
    bereich:'Fachgebiet Nord-Ost',projekt:'Vorstudie „Depot der Zukunft“',vorstand:'Dr. Kessler',nachbar:'Fachgebiet Süd',
    rollen:['Bereichsleitung','Teamleitung Linie','Teamleitung Projekt','Mitarbeitende:r'],
@@ -27,7 +27,7 @@ const SZENARIEN=[
    caption:'Das Bürgeramt muss Termine abarbeiten und parallel das digitale Rathaus einführen. Jede Runde ist ein Monat, der Stadtrat fragt nach, und die Lokalpresse zählt die Wartenden.',
    akzent:'#6a4c93',brett:'#f0eaf5',rahmen:'#54406f',tisch:'#bfb0cf',hintergrund:'#cdbbdf'},
 ];
-const SZ=k=>SZENARIEN.find(s=>s.key===k)||SZENARIEN[0];
+const BR=k=>BRANCHEN.find(s=>s.key===k)||BRANCHEN[0];
 
 const BAUSTEINE=[
   {icon:'twoq',titel:'Rollen',text:'Vier Personen übernehmen vier Funktionen: eine Leitung, zwei Teamleitungen mit unterschiedlichem Schwerpunkt, eine Person aus dem Team. Jede Rolle hat eine offene Seite mit einer Fähigkeit und eine verdeckte Seite mit einem eigenen Ziel und einer Information, die die anderen nicht haben.'},
@@ -76,22 +76,6 @@ const SESSION=[
   {z:'4:00',t:'Ende',d:''},
 ];
 
-const PREISE=[
-  {name:'Standardszenario',tag:'Sofort spielbar',preis:'6.498 €',einheit:'pro Session, netto',
-   intro:'Eine Session mit dem Szenario „Verkehrsbetrieb“, ein halber Tag, 4 bis 6 Personen an einem Tisch.',
-   posten:[['Spiel-Session, ½ Tag, 4–6 Personen','3.999 €'],['Trainer:in als Spielleitung','2.499 €']],
-   fuer:'Für Teams, die das Format kennenlernen wollen, und für Häuser, in denen ein branchenfremdes Szenario den Blick sogar freier macht.'},
-  {name:'Ihr Szenario',tag:'Angepasst auf Ihr Unternehmen',preis:'14.999 €',einheit:'einmalig, netto',hervor:true,
-   intro:'Wir entwickeln das Spiel in der Sprache Ihres Hauses: Rollen, Ereignisse, Projekt, Rhythmus. Danach spielen Sie es so oft Sie wollen.',
-   posten:[['Anpassung: Szenario, Rollen, ~30 Karten, Testspiel, Material','14.999 €'],['Jede Session danach, ½ Tag, 4–6 Personen','3.999 €'],['Trainer:in als Spielleitung, je Session','2.499 €']],
-   fuer:'Für Führungskräfteprogramme, Teamentwicklung über mehrere Bereiche und alle, die wollen, dass die Störungen auf den Karten ihre eigenen sind.'},
-];
-const PREIS_HINWEISE=[
-  'Alle Preise netto zuzüglich Umsatzsteuer. Reisekosten der Spielleitung kommen hinzu.',
-  'Ein Tisch ist für 4 bis 6 Personen ausgelegt. Für größere Gruppen spielen mehrere Tische parallel, jeder mit eigenem Spiel und eigener Spielleitung.',
-  'Eine Session ist als ganzer Tag möglich: mit zweitem Durchgang, gewechselten Rollen und vertieftem Transfer. Preis auf Anfrage.',
-  'Die Spielleitung durch eine:n unserer Trainer:innen gehört zu jeder Session. Wenn Sie eigene Trainer:innen als Spielleitung ausbilden möchten, bieten wir das als eigenes Modul an. Preis auf Anfrage.',
-];
 
 // ---------- Rendern ----------
 const $=id=>document.getElementById(id);
@@ -127,7 +111,7 @@ function artCard(e){
   </div>`;
 }
 function artOptionen(e){
-  return `<div class="art-opts"><div class="art-opts-h">${esc(e.title)}: drei Wege, keiner sauber</div>${e.opts.map(o=>`<div class="art-opt ${o.roll?'wag':''}"><div><b>${esc(o.label.replace('{MA}','Jonah'))}</b><span>${esc(o.text)}</span></div><div class="art-cost">${o.chips} Chip${o.chips>1?'s':''}${o.roll?' · Wagnis':''}</div></div>`).join('')}</div>`;
+  return `<div class="art-opts"><div class="art-opts-h">${esc(e.title)}: ${e.opts.length} Wege, jeder hat seinen Preis</div>${e.opts.map(o=>`<div class="art-opt ${o.roll?'wag':''}"><div><b>${esc(o.label.replace('{MA}','Jonah'))}</b><span>${esc(o.text)}</span></div><div class="art-cost">${o.chips} Chip${o.chips>1?'s':''}${o.roll?' · Wagnis':''}</div></div>`).join('')}</div>`;
 }
 function artEigenart(g){
   return `<div class="kcard eig"><div class="kh">Eigenart ${g.nr}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb"><b>Bonus</b> ${esc(g.bonus)}</div><div class="km"><b>Malus</b> ${esc(g.malus)}</div><div class="ks">Stärke dahinter: ${esc(g.staerke)}</div></div>`;
@@ -146,7 +130,7 @@ function renderArt(){
 }
 
 function renderSzenarien(){
-  $('scenario-grid').innerHTML=SZENARIEN.filter(s=>!s.standard).map(s=>`<article class="scenario" style="--akzent:${s.akzent}">
+  $('scenario-grid').innerHTML=BRANCHEN.filter(s=>!s.standard).map(s=>`<article class="scenario" style="--akzent:${s.akzent}">
     <h3>${esc(s.name)}</h3>
     <p>${esc(s.caption)}</p>
     <dl>
@@ -171,30 +155,18 @@ function renderSession(){
   $('timeline').innerHTML=SESSION.map(s=>`<div class="tl-item ${s.d?'':'tl-mark'}"><div class="tl-time">${s.z}</div><div class="tl-body"><b>${esc(s.t)}</b>${s.d?`<p>${esc(s.d)}</p>`:''}</div></div>`).join('');
 }
 
-function renderPreise(){
-  $('price-grid').innerHTML=PREISE.map(p=>`<article class="price ${p.hervor?'hervor':''}">
-    <div class="price-tag">${esc(p.tag)}</div>
-    <h3>${esc(p.name)}</h3>
-    <div class="price-big">${esc(p.preis)}<span>${esc(p.einheit)}</span></div>
-    <p>${esc(p.intro)}</p>
-    <table><tbody>${p.posten.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
-    <p class="price-for">${esc(p.fuer)}</p>
-    <a class="cta ${p.hervor?'':'ghost'}" href="#kontakt">Erstgespräch anfragen</a>
-  </article>`).join('');
-  $('price-notes').innerHTML=`<ul>${PREIS_HINWEISE.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`;
-}
 
 // ---------- Szenario-Wechsel (Buttons, Bildunterschrift, 3D-Brett) ----------
 let currentScene='verkehr';
 function setScene(key){
-  currentScene=key;const s=SZ(key);
+  currentScene=key;const s=BR(key);
   document.querySelectorAll('#scene-buttons button').forEach(b=>{const on=b.dataset.key===key;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('scene-caption').innerHTML=`<b>${esc(s.bereich)}</b> · ${esc(s.projekt)} · eine Runde ist ein ${esc(s.runde)}<br><span class="muted">${esc(s.caption)}</span>`;
   document.querySelector('.scene-wrap').style.setProperty('--szene-bg',s.hintergrund);
   if(window.Brett3D)Brett3D.setScene(s);
 }
 function renderSceneButtons(){
-  $('scene-buttons').innerHTML=SZENARIEN.map(s=>`<button type="button" data-key="${s.key}" aria-pressed="false">${esc(s.kurz)}</button>`).join('');
+  $('scene-buttons').innerHTML=BRANCHEN.map(s=>`<button type="button" data-key="${s.key}" aria-pressed="false">${esc(s.kurz)}</button>`).join('');
   document.querySelectorAll('#scene-buttons button').forEach(b=>b.addEventListener('click',()=>setScene(b.dataset.key)));
 }
 
@@ -204,5 +176,5 @@ function initMail(){
   document.querySelectorAll('a[href^="mailto:udo.krauss"]').forEach(a=>a.href=`mailto:udo.krauss@synk-group.com?subject=${subj}&body=${body}`);
 }
 
-renderBausteine();renderKreis();renderArt();renderSzenarien();renderLernen();renderSession();renderPreise();renderSceneButtons();initMail();
+renderBausteine();renderKreis();renderArt();renderSzenarien();renderLernen();renderSession();renderSceneButtons();initMail();
 setScene('verkehr');

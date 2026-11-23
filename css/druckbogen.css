@@ -345,3 +345,35 @@ body.no-marks .marks{display:none}
   /* Bögen bleiben mm-genau; auf schmalen Schirmen seitlich scrollen statt umbrechen */
   #sheets{overflow-x:auto;padding-inline:4mm}
 }
+
+/* ---------- v3.1: Art der Handlung, Preise, Szenario-Tafeln, Zieltafel ---------- */
+.atag{display:inline-block;font-size:5.6pt;font-weight:800;border:.3mm solid var(--ink);border-radius:2mm;padding:0 1mm;vertical-align:middle;background:#fff;line-height:1.35}
+.atag.a-selbst{background:#f2d9b8}.atag.a-team{background:#dce6d0}.atag.a-gespraech{background:#f4e1a6}.atag.a-dienstweg{background:#d9dde6}.atag.a-extern{background:#e9d3d9}.atag.a-gruendlich{background:#cfe2df}
+.pc.kc .kp{font-weight:600}
+.bwk .wz{font-size:7.5pt;font-weight:800}
+.pc.szk{display:flex;flex-direction:column;gap:1.4mm;padding:5.5mm 5.5mm 5mm;background:var(--paper-2);font-size:8pt;line-height:1.28}
+.pc.szk .hh{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;border-bottom:.5mm solid var(--ink);padding-bottom:1mm}
+.pc.szk .hh span{font-weight:800;font-size:6.4pt;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.pc.szk .hh b{font-size:13pt;text-align:right}
+.pc.szk .szi{font-style:italic}
+.pc.szk .szh{font-weight:800;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;margin-top:.6mm}
+.pc.szk ul{margin:0;padding-left:4mm;display:grid;gap:.6mm}
+.pc.szk .szz{display:grid;grid-template-columns:1fr 1fr;gap:.6mm 3mm}
+.pc.szk .szs{font-size:7.2pt;margin-top:auto;border-top:.35mm dashed var(--line);padding-top:1.2mm}
+.pc.szk.ziel .zt{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:2mm 0}
+.pc.szk.ziel .zt>div{display:grid;justify-items:center;gap:1mm;border:.6mm solid var(--ink);border-radius:2mm;padding:2mm;background:var(--mustard)}
+.pc.szk.ziel .zt>div:last-child{background:#dfe3c2}
+.pc.szk.ziel .zt span{font-weight:800;font-size:11pt}
+.pc.szk.ziel .zt i{display:block;width:22mm;height:20mm;border:.4mm dashed var(--ink);border-radius:2mm;background:#fff}
+.pc.back.b-sz{background:var(--teal);color:var(--paper-2)}
+.pc.back.b-sz::after{border-color:var(--paper-2)}
+/* Karten mit vier Handlungen: kleineres Bild, dichtere Optionen */
+.pc.gcard.o4 .gc-art{padding:.6mm 0 0}
+.pc.gcard.o4 .gc-art .ico-svg{width:11mm;height:11mm}
+.pc.gcard.o4 .gc-title{font-size:11.5pt;padding-top:.4mm}
+.pc.gcard.o4 .gc-text{font-size:7.2pt;padding-top:.4mm}
+.pc.gcard.o4 .gc-to{padding:.6mm 3mm .8mm}
+.pc.gcard.o4 .popts{gap:1mm}
+.pc.gcard.o4 .po{padding:.9mm 1.6mm}
+.pc.gcard.o4 .px{font-size:6.6pt;line-height:1.15}
+.pc.gcard.o4 .pw{font-size:6.4pt}

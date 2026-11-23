@@ -22,25 +22,40 @@ const openStoerungen=()=>S.open.filter(e=>e.type==='Störung').length;
 const SIDE={standing:'Linie',project:'Projekt'};
 const sideCount=s=>S.players.filter(p=>p.side===s).length;
 const basePen=()=>(S.settings.escPen||1)+(S.prio==='standing'?1:0);
+// Szenario der Partie und was eine liegengebliebene Karte am Wochenende kostet
+const szen=()=>SZEN(S.settings.szenario);
+const penFor=e=>basePen()+((szen().escTyp||{})[e.type]||0)+(e.peeked?1:0);
 // Eigenarten
 const eigOf=p=>S.settings.eigenarten?p.eig:null;
 const has=(p,k)=>eigOf(p)===k;
-const helpVal=h=>(S.settings.helpB||1)+(has(h,'neinsagen')?1:0);
+// Einzelkämpfer:in: Wer ihr hilft, gibt nur +1
+const helpVal=(h,p)=>p&&has(p,'einzel')?1:(S.settings.helpB||1)+(has(h,'neinsagen')?1:0);
+// Wagnis-Modifikator aus einer wurf-Tabelle (Eigenart, Rolle, Szenario). e = Karte, null = Projekt, {type:'Bereit'} = Bereitschaft
+function wurfVal(w,e){if(!w)return 0;let v=w.alle||0;if(!e)return v+(w.Projekt||0);if(e.type==='Bereit')return v;return v+(w[e.type]||0)+(e.id>=100&&e.id<200?(w.Folge||0):0)}
+// Wochenziel: „Linie/Projekt“ für eine Woche
+function zielFor(round){const a=String(S.settings.ziele||'2/2').split(',');const [l,p]=String(a[Math.min(round,a.length)-1]||'2/2').split('/').map(x=>+x||0);return {l,p}}
+const zielStand=()=>({l:S.weekResolved||0,p:S.project-(S.weekStart?S.weekStart.p:S.project)});
 const canLern=p=>!p.lernUsed&&!has(p,'hase')&&S.lern.some(k=>!k.used);
 const canReroll=p=>has(p,'bauch')&&!p.eigUsed&&p.chips>0;
 function mkCard(c){return {...c,protected:false,peeked:false}}
-function buildDeck(){
-  const rest=shuffle(EVENTS.filter(e=>!SEEDED_EVENTS.includes(e.id))).map(mkCard);
-  const seeded=shuffle(EVENTS.filter(e=>SEEDED_EVENTS.includes(e.id))).map(mkCard);
-  return [...shuffle([...seeded,rest.shift()]),...rest];
+// Stapel nach Szenario: Szenario-Karte zuerst, die plus-Karten früh, die minus-Karten fliegen raus
+function buildDeck(sz){
+  sz=sz||SZENARIEN[0];
+  const seeded=sz.plus.map(CARD).filter(Boolean).map(mkCard);
+  const rest=shuffle(EVENTS.filter(e=>!sz.minus.includes(e.id)&&!sz.plus.includes(e.id))).map(mkCard);
+  const first=seeded.filter(c=>c.id>=200),early=seeded.filter(c=>c.id<200);
+  return [...first,...shuffle([...early,rest.shift()]),...rest];
 }
 function mapDifficulty(deck,s){deck.forEach(e=>{const t=(e.diff-4)/2;e.diff=Math.round(s.diffMin+t*(s.diffMax-s.diffMin))})}
+// Szenario-Werte überschreiben Projektziel und Wochenziele
+function szenSettings(settings){const sz=SZEN(settings.szenario);return {...settings,...(sz.projectTarget?{projectTarget:sz.projectTarget}:{}),...(sz.ziele?{ziele:sz.ziele}:{})}}
 function newState(settings,players){
-  const deck=buildDeck();mapDifficulty(deck,settings);
+  settings=szenSettings(settings);
+  const deck=buildDeck(SZEN(settings.szenario));mapDifficulty(deck,settings);
   return {settings:{...settings},round:1,phase:'event',standing:settings.standingStart,project:0,restructuring:false,restructuringRound:null,over:false,won:null,
     players:players.map((p,i)=>({...ROLES[i],name:p.name,eig:p.eig,portrait:p.portrait||PORTRAITS[i].id,chips:settings.chips,abilityUsed:false,eigUsed:false,lernUsed:false,helpUsed:false,extraChips:0,paired:0,helpCount:0,passed:false,left:false,side:null,rolled:false,noPair:false,erschoepfung:0,overtimeUsed:false,debt:0,out:false})),
     deck,discard:[],open:[],lern:[],log:[],stats:{rolls:0,ones:0,sixes:0,fails:0,succ:0,timeouts:0,wagnis:0,sicher:0},projectHist:[0],eventDone:false,turn:null,waitReroll:false,lastAddressed:null,
-    scheduled:[],nachbarDebt:0,critUsed:false,puffer:0,prio:null,standingActed:false,projectActed:false,projectAtStart:0,milestones:[],week:[],weekStart:{v:settings.standingStart,p:0}};
+    scheduled:[],nachbarDebt:0,critUsed:false,puffer:0,prio:null,standingActed:false,projectActed:false,projectAtStart:0,milestones:[],week:[],weekStart:{v:settings.standingStart,p:0},ziel:null,weekResolved:0,zielErgebnis:null};
 }
 function roll(){const d=two()?[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)]:[1+Math.floor(Math.random()*6)];return{d,total:d.reduce((a,b)=>a+b,0),crit:d.every(x=>x===6),fumble:d.every(x=>x===1)}}
 
@@ -87,7 +102,7 @@ function forecast(h){
   let v=S.standing+(h?.v||0),pr=Math.max(0,Math.min(S.settings.projectTarget,S.project+(h?.p||0)));
   if(S.settings.kopplung)MILESTONES.forEach(m=>{if(S.project<m&&pr>=m&&!S.milestones.includes(m))v++});
   const pen=basePen();
-  S.open.forEach(e=>{if(e.type==='Chance'||e.protected||(h&&h.resolve===e.id))return;v-=pen+(e.peeked?1:0)});
+  S.open.forEach(e=>{if(e.type==='Chance'||e.protected||(h&&h.resolve===e.id))return;v-=penFor(e)});
   if(S.settings.stillstand){
     const pAct=S.projectActed||h?.side==='project',sAct=S.standingActed||h?.side==='standing';
     if(!pAct)pr=Math.max(0,pr-(S.prio==='project'?2:1));
@@ -111,8 +126,10 @@ function drawEvent(reason,card){
 }
 function drawRound(){
   S.week=[];S.weekStart={v:S.standing,p:S.project};
+  if(S.round===1&&szen().intro){logNarr(szen().intro);szen().regeln.forEach(t=>logSys('Szenario: '+t))}
   if(S.settings.prio){S.prio=Math.random()<.5?'standing':'project';const t=S.prio==='standing'?`${SCENARIO.vorstand} ruft an: „Diese Woche zählt die Linie. Ich will keine Schlagzeilen.“ Liegengebliebene Karten kosten diese Woche 3 Vertrauen.`:`${SCENARIO.vorstand} ruft an: „Diese Woche will ich Fortschritt bei der Vorstudie sehen.“ Ohne Projektfortschritt kostet die Woche Vertrauen, Projektstillstand kostet doppelt.`;logNarr(t);flash(`Priorität der Woche: ${SIDE[S.prio]}`,'',1800)}
-  S.projectAtStart=S.project;S.standingActed=false;S.projectActed=false;
+  S.projectAtStart=S.project;S.standingActed=false;S.projectActed=false;S.weekResolved=0;S.zielErgebnis=null;
+  if(S.settings.wochenziel){S.ziel=zielFor(S.round);logNarr(`${SCENARIO.vorstand}: „Mein Ziel für diese Woche: Linie ${S.ziel.l} ${S.ziel.l===1?'Karte':'Karten'} vom Tisch, Vorstudie +${S.ziel.p}.“`);flash('','ziel',2600,`<div class="dk">Gruppenziel Woche ${S.round}</div><div class="zl"><span>Linie <b>${S.ziel.l}</b> ${S.ziel.l===1?'Karte':'Karten'}</span><span>Projekt <b>+${S.ziel.p}</b></span></div>`)}else S.ziel=null;
   const n=eventsFor(S.round);
   for(let i=0;i<n;i++){const e=drawEvent(i?'weitere Karte':null);if(e&&i)flash(`Und noch etwas: ${e.title}`,'bad',1300)}
   const due=S.scheduled.filter(x=>x.round<=S.round);S.scheduled=S.scheduled.filter(x=>x.round>S.round);
@@ -124,7 +141,7 @@ function drawRound(){
 }
 function schedule(cardId,delay){const r=S.round+delay;S.scheduled.push({round:r,card:cardId});logSys(`Folge: „${CARD(cardId).title}“ kommt in Woche ${r}.`);return r}
 function resolveEvent(e,byKey,byText){
-  S.open=S.open.filter(x=>x!==e);if(e.id<100)S.discard.push(e);
+  S.open=S.open.filter(x=>x!==e);if(e.id<100)S.discard.push(e);S.weekResolved=(S.weekResolved||0)+1;
   L('act',byKey,`${P(byKey).name}: „${e.title}“ erledigt${byText?' ('+byText+')':''}.`,`${nm(byKey)}: <b>„${esc(e.title)}“ erledigt</b>${byText?' ('+esc(byText)+')':''}.`);
 }
 function afterRoll(p,r){
@@ -140,20 +157,17 @@ function wagBase(p,e){
   const parts=[];const k=eigOf(p);
   if(e&&e.type!=='Bereit'){if(FOCUS_MATCH[p.focus].includes(e.type))parts.push({v:2,l:'Schwerpunkt'});else if(p.abilityKey==='standby'&&e.type==='Störung')parts.push({v:2,l:'Störungsbereitschaft'})}
   if(!e){if(p.focus==='Projekt')parts.push({v:2,l:'Schwerpunkt'});const st=openStoerungen();if(st)parts.push({v:-st,l:st>1?st+' offene Störungen':'offene Störung'});if(S.settings.kopplung&&S.standing<=SKEPSIS)parts.push({v:-1,l:'Vorstand skeptisch'})}
-  if(k==='perfekt')parts.push({v:-1,l:'Perfektionist:in'});
-  if(k==='folien'&&e&&e.type==='Störung')parts.push({v:-1,l:'Folienkönig:in'});
-  if(k==='sinn'&&e&&e.type==='Störung')parts.push({v:-1,l:'Sinnsucher:in'});
-  if(k==='hase'&&e&&e.id>=100)parts.push({v:2,l:'Alter Hase'});
-  if(k==='hase'&&e&&e.type==='Chance')parts.push({v:-1,l:'Alter Hase'});
-  if(k==='zahlen'&&e){if(e.type==='Politik')parts.push({v:1,l:'Zahlenmensch'});if(e.type==='Team')parts.push({v:-2,l:'Zahlenmensch'})}
-  if(k==='kaffee'&&e){if(e.type==='Team')parts.push({v:2,l:'Kaffeeküche'});if(e.type==='Politik')parts.push({v:-1,l:'Kaffeeküche'})}
+  // Rolle, Eigenart und Szenario aus ihren wurf-Tabellen
+  const rv=wurfVal(p.wurf,e);if(rv)parts.push({v:rv,l:'Rolle'});
+  const g=k&&EIG(k);const gv=g?wurfVal(g.wurf,e):0;if(gv)parts.push({v:gv,l:g.name});
+  const sz=szen();const sv=wurfVal(sz.wurf,e);if(sv)parts.push({v:sv,l:sz.name});
   return parts;
 }
 const sumParts=a=>a.reduce((s,x)=>s+x.v,0);
 function mods(p,opt,parts){
   let b=0;
   if(opt.reason&&!has(p,'bauch')){b+=1;parts.push({v:1,l:'Begründung'});MO.note('begruendung',{p})}
-  (opt.helpers||[]).forEach(k=>{const h=P(k);if(!h||h.chips<1||h.side!==p.side||h.noPair||h.out)return;h.chips--;helped(h,p);const v=helpVal(h);b+=v;parts.push({v,l:h.name});MO.note('helfer',{p,h,v})});
+  (opt.helpers||[]).forEach(k=>{const h=P(k);if(!h||h.chips<1||h.side!==p.side||h.noPair||h.out)return;h.chips--;helped(h,p);const v=helpVal(h,p);b+=v;parts.push({v,l:h.name});MO.note('helfer',{p,h,v})});
   if(opt.lern&&canLern(p)){const k=S.lern.find(x=>!x.used);k.used=true;p.lernUsed=true;b+=1;parts.push({v:1,l:'Lernkarte'});MO.note('lern',{p,text:k.text,wag:true})}
   return b;
 }
@@ -179,7 +193,7 @@ function applyEffects(p,o,e,label){
   if(o.project)setProject(S.project+o.project,why);
   if(o.chipsAll){S.players.forEach(x=>x.chips+=o.chipsAll);logSys(`Alle erhalten ${o.chipsAll} Chip.`);MO.note('chipsall',{})}
   if(o.later){const r=schedule(o.later.card,o.later.delay);MO.note('folge-geplant',{title:CARD(o.later.card).title,round:r})}
-  if(o.nachbar){S.nachbarDebt++;const c8=S.open.find(x=>x.id===8);if(c8)c8.diff++;logSys(`Süd merkt sich das (${S.nachbarDebt}×).`);if(!S.deck.some(x=>x.id===8)&&!c8&&!S.scheduled.some(x=>x.card===109))schedule(109,1);MO.note('sued',{debt:S.nachbarDebt})}
+  if(o.nachbar){const n=has(p,'netzwerk')?2:1;S.nachbarDebt+=n;const c8=S.open.find(x=>x.id===8);if(c8)c8.diff+=n;logSys(`Süd merkt sich das (${S.nachbarDebt}×)${n>1?', doppelt: Netzwerker:in':''}.`);if(!S.deck.some(x=>x.id===8)&&!c8&&!S.scheduled.some(x=>x.card===109))schedule(109,1);MO.note('sued',{debt:S.nachbarDebt})}
   if(o.noPair){const t=P(o.noPair);t.noPair=true;logSys(`${t.name} ist diese Woche gebunden und kann nicht helfen.`);MO.note('gebunden',{t})}
   if(o.endRound){p.endRound=true;logSys(`${p.name} ist danach für diese Woche fertig.`);MO.note('endround',{p})}
   if(o.nextChips){p.extraChips+=o.nextChips;logSys(`${p.name} hat nächste Woche ${o.nextChips} Chip.`);MO.note('nextchips',{p})}
@@ -189,10 +203,14 @@ function applyEffects(p,o,e,label){
 }
 // Kosten einer Option und wer zahlt. e = Ereigniskarte (null beim Projekt)
 function optCost(p,o,a,e){
-  let cost=o.chips||1;const payer=o.payer&&o.payer!==p.key?P(o.payer):p;const notes=[];
-  if(payer===p&&e){
-    if(has(p,'delegier')&&e.to===p.key&&!o.roll){cost++;notes.push('Delegier-Weltmeister:in +1')}
-      }
+  let cost=o.chips??1;const payer=o.payer&&o.payer!==p.key?P(o.payer):p;const notes=[];
+  // Preise der Handlungen: Eigenart und Szenario verschieben sie je Art, nie unter 1 Chip
+  if(e&&!o.roll&&o.art){
+    const sg=d=>(d>0?'+':'−')+Math.abs(d);const g=eigOf(p)&&EIG(eigOf(p));const sz=szen();
+    const dg=(g&&g.preis&&g.preis[o.art])||0;if(dg){cost+=dg;notes.push(`${g.name} ${sg(dg)}`)}
+    const ds=(sz.preis&&sz.preis[o.art])||0;if(ds){cost+=ds;notes.push(`${sz.name} ${sg(ds)}`)}
+    cost=Math.max(1,cost);
+  }
   let lernSave=false;if(a?.lern&&canLern(p)&&cost>=2&&!o.roll){cost--;lernSave=true}
   const helper=(a?.helpers||[])[0]?P(a.helpers[0]):null;
   const helperPays=!o.roll&&helper&&helper.chips>0&&helper.side===p.side&&!helper.noPair&&!helper.out&&cost>=2?1:0;
@@ -280,12 +298,12 @@ function doAction(p,kind,opt={}){
     if(o.roll){
       const wd=wagDiff(e);const w=wagnisRoll(p,opt,wd,'Wagnis',wagBase(p,e));
       UI.lastRoll={e:e.id,total:w.total,ok:w.ok,bonus:w.bonus,optId:o.id,diff:wd};
-      MO.note('wagnis',{p,e,o,w,wd,pen:basePen()});
+      MO.note('wagnis',{p,e,o,w,wd,pen:penFor(e)});
       if(w.ok){flash(`Das Wagnis geht auf!`,'good');applyEffects(p,o,e,o.label)}
       else{flash(`Das Wagnis geht schief.`,'bad');applyEffects(p,{...o.roll.fail},e,null);if(!o.roll.fail.escalateNow)logSys(`„${e.title}“ bleibt liegen.`)}
       afterRoll(p,w.r);
       if(!w.ok&&canReroll(p)&&S.open.includes(e)){S.waitReroll=true;UI.act=null;render();return}
-    } else {S.stats.sicher++;MO.note('sicher',{p,e,o,c,pen:basePen()});flash(`${o.label}: ${consText(o)||'erledigt'}`,'');applyEffects(p,o,e,o.label)}
+    } else {S.stats.sicher++;MO.note('sicher',{p,e,o,c,pen:penFor(e)});flash(`${o.label}: ${consText(o)||'erledigt'}`,'');applyEffects(p,o,e,o.label)}
     if(o.out)logNarr(o.out);
     ends=true;
   }
@@ -326,11 +344,11 @@ function doAction(p,kind,opt={}){
   }
   if(kind==='keep'){S.waitReroll=false;ends=true}
   if(kind==='puffer'){if(!S.settings.puffer||S.puffer<1||has(p,'feierabend'))return startTurnTimer();S.puffer--;p.chips++;logAct(p.key,'nimmt einen Chip aus dem gemeinsamen Puffer.');flash(`${p.name} nimmt sich Zeit aus dem Puffer.`,'');MO.note('puffer',{p})}
-  if(kind==='overtime'){if(!S.settings.overtime||p.overtimeUsed||p.chips>0||has(p,'feierabend'))return startTurnTimer();p.chips++;p.debt=1;p.erschoepfung++;p.overtimeUsed=true;logAct(p.key,`macht Überstunden (Erschöpfung ${p.erschoepfung}/3). Nächste Woche ein Chip weniger.`);flash(p.erschoepfung>=3?`${p.name} macht Überstunden. Nächste Woche fällt ${p.name} aus.`:`${p.name} macht Überstunden. Nächste Woche fehlt die Zeit.`,p.erschoepfung>=2?'bad':'');MO.note('ueberstunden',{p})}
+  if(kind==='overtime'){if(!S.settings.overtime||p.overtimeUsed||p.chips>0||has(p,'feierabend'))return startTurnTimer();p.chips++;p.debt=1;p.erschoepfung+=has(p,'erreichbar')?2:1;p.overtimeUsed=true;logAct(p.key,`macht Überstunden (Erschöpfung ${p.erschoepfung}/3). Nächste Woche ein Chip weniger.`);flash(p.erschoepfung>=3?`${p.name} macht Überstunden. Nächste Woche fällt ${p.name} aus.`:`${p.name} macht Überstunden. Nächste Woche fehlt die Zeit.`,p.erschoepfung>=2?'bad':'');MO.note('ueberstunden',{p})}
   if(kind==='ability'){
     if(optBlock(p,{},false))return startTurnTimer();
     if(p.abilityKey==='help'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||p.chips<1||p.helpUsed||p.side!=='standing')return startTurnTimer();p.chips--;p.helpUsed=true;p.rolled=true;e.diff=Math.max(1,e.diff-1);logAct(p.key,`holt Hilfe von außen. „${e.title}“: Wagnis jetzt ab ${wagDiff(e)}.`);flash(`Hilfe von außen! „${e.title}“ wird leichter.`,'good');MO.note('f-help',{p,e});ends=true}
-    if(p.abilityKey==='solve'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||e.type!=='Störung'||p.chips<2||p.abilityUsed||p.side!=='standing')return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.standingActed=true;flash(`${p.name} zieht „${e.title}“ durch!`,'good');resolveEvent(e,p.key,'Fähigkeit, ohne Nebenwirkung');MO.note('f-solve',{p,e,pen:basePen()});ends=true}
+    if(p.abilityKey==='solve'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||e.type!=='Störung'||p.chips<2||p.abilityUsed||p.side!=='standing')return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.standingActed=true;flash(`${p.name} zieht „${e.title}“ durch!`,'good');resolveEvent(e,p.key,'Fähigkeit, ohne Nebenwirkung');MO.note('f-solve',{p,e,pen:penFor(e)});ends=true}
     if(p.abilityKey==='push'){if(p.chips<2||p.abilityUsed||p.side!=='project')return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.projectActed=true;logAct(p.key,'setzt den Projektschub ein.');MO.note('f-push',{p});setProject(S.project+3,'Projektschub');ends=true}
   }
   if(kind==='eig'){
@@ -355,7 +373,7 @@ function escalate(){
   S.open.forEach(e=>{
     if(e.type==='Chance'){if(e.id<100)S.discard.push(e);logSys(`Chance „${e.title}“ ungenutzt.`);logNarr(e.esc);return}
     if(e.protected){e.protected=false;e.diff+=2;logSys(`„${e.title}“ bleibt liegen, ohne Vertrauensverlust. Dafür doppelt schwerer: Wagnis jetzt ab ${wagDiff(e)}.`)}
-    else{e.diff++;logSys(`„${e.title}“ eskaliert. Wagnis jetzt ab ${wagDiff(e)}.`);setStanding(S.standing-pen,`„${e.title}“ bleibt liegen`);if(e.peeked){setStanding(S.standing-1,`Flurfunk: „Sie wussten es doch!“`);e.peeked=false}}
+    else{e.diff++;logSys(`„${e.title}“ eskaliert. Wagnis jetzt ab ${wagDiff(e)}.`);setStanding(S.standing-pen-((szen().escTyp||{})[e.type]||0),`„${e.title}“ bleibt liegen`);if(e.peeked){setStanding(S.standing-1,`Flurfunk: „Sie wussten es doch!“`);e.peeked=false}}
     logNarr(e.esc);keep.push(e);
   });
   S.open=keep;
@@ -364,6 +382,11 @@ function escalate(){
     if(!S.standingActed){const d=S.prio==='standing'?2:1;logNarr('Niemand hat sich diese Woche um die Linie gekümmert. Das Depot merkt es, der Vorstand auch.');setStanding(S.standing-d,'Stillstand: niemand war in der Linie');MO.note('stillstand',{was:'Linie'})}
   }
   if(S.prio==='project'&&S.project<=S.projectAtStart){logNarr(`${SCENARIO.vorstand} wollte Fortschritt sehen. Es gab keinen.`);setStanding(S.standing-1,'Priorität Projekt, aber kein Fortschritt')}
+  // Wochenziel abrechnen
+  if(S.settings.wochenziel&&S.ziel){const z=zielStand();const okL=z.l>=S.ziel.l,okP=z.p>=S.ziel.p;S.zielErgebnis={okL,okP,l:z.l,p:z.p};
+    logSys(`Wochenziel: Linie ${z.l}/${S.ziel.l} ${okL?'erreicht':'verfehlt'}, Projekt ${sgn(z.p)}/+${S.ziel.p} ${okP?'erreicht':'verfehlt'}.`);
+    if(okL&&okP){logNarr(`${SCENARIO.vorstand}: „Ziel erreicht. So stelle ich mir das vor.“`);if(S.settings.zielBonus)setStanding(S.standing+S.settings.zielBonus,'Wochenziel erreicht')}
+    MO.note('ziel-ende',{okL,okP,z,ziel:S.ziel})}
   S.phase='abrechnung';MO.note('abrechnung',{start:S.weekStart,v:S.standing,p:S.project,n:S.week.length});render();
 }
 function toCall(){S.phase='call';UI.call={q:pickQuestion(),done:false};logPhase('Vorstands-Call');MO.note('call',{});render()}

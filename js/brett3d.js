@@ -1,5 +1,5 @@
 // 3D-Spielbrett für die Vorstellungsseite: langsam rotierender Tisch mit Brett, Karten, Figuren, Chips und Würfeln.
-// Beschriftungen und Karten kommen aus SZENARIEN (js/website.js) und werden beim Szenario-Wechsel neu gezeichnet.
+// Beschriftungen und Karten kommen aus BRANCHEN (js/website.js) und werden beim Szenario-Wechsel neu gezeichnet.
 // Three.js r128 (global THREE). Ohne WebGL zeigt die Seite einen Hinweis statt der Szene.
 
 window.Brett3D=(function(){
@@ -185,4 +185,4 @@ window.Brett3D=(function(){
   return api;
 })();
 // Falls website.js schon ein Szenario gesetzt hat, bevor die Szene stand:
-if(window.Brett3D&&typeof SZENARIEN!=='undefined'&&typeof currentScene!=='undefined')Brett3D.setScene(SZ(currentScene));
+if(window.Brett3D&&typeof BRANCHEN!=='undefined'&&typeof currentScene!=='undefined')Brett3D.setScene(BR(currentScene));

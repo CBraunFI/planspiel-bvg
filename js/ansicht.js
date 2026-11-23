@@ -15,12 +15,13 @@ function render(){
 function renderBoard(){
   const st=S.settings;
   const weeks=Array.from({length:st.rounds},(_,i)=>{const r=i+1;const sch=S.scheduled.filter(x=>x.round===r);
-    return `<div class="wk ${r===S.round?'cur':r<S.round?'past':''}"><div class="wn">W${r}</div>${r===S.round&&S.prio?`<div class="wp" title="Priorität der Woche">☎ ${SIDE[S.prio]}</div>`:''}<div class="wf">${sch.map(x=>`<span class="mini-back" title="Folgekarte kommt in Woche ${r}: ${esc(CARD(x.card).title)}">${cardBackSVG(20,'!')}<i>${esc(CARD(x.card).title)}</i></span>`).join('')}</div></div>`}).join('');
+    const zr=S.settings.wochenziel?zielFor(r):null;
+    return `<div class="wk ${r===S.round?'cur':r<S.round?'past':''}"><div class="wn">W${r}</div>${zr?`<div class="wz" title="Gruppenziel: Linie ${zr.l} Karten, Projekt +${zr.p}">L${zr.l} · P+${zr.p}</div>`:''}${r===S.round&&S.prio?`<div class="wp" title="Priorität der Woche">☎ ${SIDE[S.prio]}</div>`:''}<div class="wf">${sch.map(x=>`<span class="mini-back" title="Folgekarte kommt in Woche ${r}: ${esc(CARD(x.card).title)}">${cardBackSVG(20,'!')}<i>${esc(CARD(x.card).title)}</i></span>`).join('')}</div></div>`}).join('');
   const ph=PHASES.map(([k,l])=>`<span class="${S.phase===k?'on':''}">${l}</span>`).join('');
   const sued=S.nachbarDebt?Array.from({length:S.nachbarDebt},()=>glyph('sued',20)).join(''):'<span class="muted">nichts</span>';
   const bowl=Array.from({length:2},(_,k)=>`<i class="tok puf ${k<S.puffer?'':'off'}"></i>`).join('');
   $('board').innerHTML=`<div class="b-left"><div class="bh">Wochenleiste</div><div class="weeks">${weeks}</div></div>
-    <div class="b-tracks">${trackHtml('v')}${trackHtml('p')}</div>
+    <div class="b-tracks">${zielHtml()}${trackHtml('v')}${trackHtml('p')}</div>
     <div class="b-right">
       <div class="mat"><div class="stack" title="Ereignisstapel">${cardBackSVG(40,'NO')}<b class="num">${S.deck.length}</b></div><div class="ml">Stapel<br><span class="muted">Ablage ${S.discard.length}</span></div></div>
       <div class="mat sued" title="Schuld bei Süd: Frau Brandt merkt sich jeden Gefallen"><div class="tokrow">${sued}</div><div class="ml">Süd</div></div>
@@ -33,6 +34,20 @@ function renderBoard(){
   $('btn-druck').addEventListener('click',()=>window.open('druckbogen.html','_blank'));
   $('btn-ed').addEventListener('click',toggleEdition);
   $('btn-mo').addEventListener('click',()=>{const m=['jeder','erst','aus'];S.settings.makingOf=m[(m.indexOf(S.settings.makingOf)+1)%3];setupSettings.makingOf=S.settings.makingOf;renderBoard()});
+}
+// Gruppenziel der Woche, gut sichtbar über den Leisten, mit Stand
+function zielHtml(){
+  if(!S.settings.wochenziel||!S.ziel)return S.settings.wochenziel?`<div class="ziel pend"><b>Gruppenziel Woche ${S.round}</b><span>kommt mit dem Anruf beim Ziehen</span></div>`:'';
+  const z=S.zielErgebnis||zielStand();const okL=z.l>=S.ziel.l,okP=z.p>=S.ziel.p;
+  const sz=szen();
+  return `<div class="ziel ${okL&&okP?'done':''}"><b>Gruppenziel Woche ${S.round}</b>
+    <span class="zg ${okL?'ok':''}">${glyph('v',18)} Linie: <b>${S.ziel.l}</b> ${S.ziel.l===1?'Karte':'Karten'} vom Tisch <i class="num">${z.l}/${S.ziel.l}${okL?' ✓':''}</i></span>
+    <span class="zg ${okP?'ok':''}">${glyph('p',18)} Projekt: <b>+${S.ziel.p}</b> <i class="num">${sgn(z.p)}/+${S.ziel.p}${okP?' ✓':''}</i></span>
+    ${S.settings.zielBonus?`<span class="muted">beides erreicht: ${pill('v','+'+S.settings.zielBonus)}</span>`:''}${sz.key!=='standard'?`<span class="zsz" title="${esc(sz.regeln.join(' '))}">Szenario: ${esc(sz.name)}</span>`:''}</div>`;
+}
+function zielBox(){
+  if(!S.settings.wochenziel||!S.ziel)return '';
+  return `<div class="zielbox"><div class="h">Gruppenziel Woche ${S.round} · ${esc(SCENARIO.vorstand)} gibt vor</div><div class="zz"><span>Linie<b>${S.ziel.l}</b><small>${S.ziel.l===1?'Karte':'Karten'} vom Tisch</small></span><span>Projekt<b>+${S.ziel.p}</b><small>Felder Fortschritt</small></span></div>${S.settings.zielBonus?`<div class="muted">Schafft ihr beides, gibt es am Wochenende ${pill('v','+'+S.settings.zielBonus)} Vertrauen.</div>`:''}</div>`;
 }
 function trackHtml(k){
   const v=k==='v';const max=v?S.settings.standingMax:S.settings.projectTarget;const cur=v?S.standing:S.project;
@@ -64,7 +79,7 @@ function renderTimer(){
 // ---------- Karten ----------
 function fxList(o,isProj,e){
   const t=[];const f=(g,v,txt,title)=>t.push(`<span class="fx">${pill(g,v,title||txt)}${txt?` ${esc(txt)}`:''}</span>`);
-  if(o.resolve&&!isProj){f('ok','','erledigt');if(e&&e.type!=='Chance'&&!e.protected)t.push(`<span class="fx" title="Diesen Vertrauensverlust am Wochenende gibt es dann nicht">${pill('shield','')} verhindert ${pill('v',sgn(-(basePen()+(e.peeked?1:0))))}</span>`)}
+  if(o.resolve&&!isProj){f('ok','','erledigt');if(e&&e.type!=='Chance'&&!e.protected)t.push(`<span class="fx" title="Diesen Vertrauensverlust am Wochenende gibt es dann nicht">${pill('shield','')} verhindert ${pill('v',sgn(-penFor(e)))}</span>`)}
   if(o.project)f('p',sgn(o.project),'','Projekt');
   if(o.standing)f('v',sgn(o.standing),'','Vertrauen');
   if(o.chipsAll)f('chip','+'+o.chipsAll,'für alle','Chips');
@@ -79,9 +94,9 @@ function fxList(o,isProj,e){
   return t.length?`<span class="fxl">${t.join('')}</span>`:'';
 }
 function gameCard(e,o){
-  o=o||{};const to=P(e.to);const pen=basePen()+(e.peeked?1:0);
+  o=o||{};const to=P(e.to);const pen=penFor(e);
   return `<div class="gcard t-${e.type} ${o.cls||''}" data-ev="${e.id}" ${o.pick?'tabindex="0" role="button"':''}>
-    <div class="gc-head"><span class="gc-type">${e.type}${e.id>=100?' · Folge':''}</span><span class="gc-h" title="Wagnis gelingt ab dieser Augenzahl">${hurdleSVG(wagDiff(e),28)}</span></div>
+    <div class="gc-head"><span class="gc-type">${e.type}${e.id>=200?' · Szenario':e.id>=100?' · Folge':''}</span><span class="gc-h" title="Wagnis gelingt ab dieser Augenzahl">${hurdleSVG(wagDiff(e),28)}</span></div>
     <div class="gc-art">${iconSVG(e.icon,o.big?84:54)}</div>
     <div class="gc-title">${esc(e.title)}</div>
     ${o.big?'':`<div class="gc-text">${esc(fill(e.text))}</div>`}
@@ -102,9 +117,9 @@ function renderTable(){
 function dmBox(e){return `<div class="dmbox"><div class="h">Spielleitung liest vor</div><div class="r">${esc(fill(e.read||e.text))}</div>${e.qa?`<div class="q">Rückfragen: ${esc(fill(e.qa))}</div>`:''}</div>`}
 function eigCard(p,small){
   const g=EIG(p.eig);if(!g||!S.settings.eigenarten)return '';
-  return `<div class="kcard eig ${small?'small':''}"><div class="kh">Eigenart · ${g.nr}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>${p.eigUsed&&g.aktiv?'<div class="used">diese Woche genutzt</div>':''}</div>`;
+  return `<div class="kcard eig ${small?'small':''}"><div class="kh">Eigenart · ${g.nr}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>${g.preis?`<div class="kp">${pill('chip','')} Preise: ${esc(preisText(g))}</div>`:''}${p.eigUsed&&g.aktiv?'<div class="used">diese Woche genutzt</div>':''}</div>`;
 }
-function roleCard(p){return `<div class="kcard role" style="--pc:var(${p.color})"><div class="kh">Rolle · ${esc(p.focus)}</div><div class="kt">${esc(p.role)}</div><div class="kb"><b>Fähigkeit:</b> ${esc(p.ability)}${p.abilityUsed?' <span class="used">verbraucht</span>':''}</div></div>`}
+function roleCard(p){return `<div class="kcard role" style="--pc:var(${p.color})"><div class="kh">Rolle · ${esc(p.focus)}</div><div class="kt">${esc(p.role)}</div><div class="kb"><b>Schwerpunkt:</b> +2 bei ${esc(FOCUS_MATCH[p.focus].join(', '))}</div><div class="kb"><b>Fähigkeit:</b> ${esc(p.ability)}${p.abilityUsed?' <span class="used">verbraucht</span>':''}</div>${p.malus?`<div class="km">${pill('boom','')} ${esc(p.malus)}</div>`:''}</div>`}
 function secretCard(p){return `<button class="kcard secret ${UI.secretOpen?'open':''}" id="s-secret" aria-pressed="${UI.secretOpen}"><span class="inner"><span class="front"><span class="kh">Verdeckte Seite</span><span class="kt">nur für ${esc(p.name)}</span><span class="muted">antippen zum Umdrehen</span></span><span class="back"><span class="kh">Geheimes Ziel</span><span class="kb">${esc(fill(p.goal))}</span><span class="kh">Geheiminfo</span><span class="kb">${esc(fill(p.info))}</span></span></span></button>`}
 function exhaust(p){return `<span class="exh" title="Erschöpfung ${p.erschoepfung}/3">${[0,1,2].map(i=>`<i class="${i<p.erschoepfung?'on':''}"></i>`).join('')}</span>`}
 
@@ -117,7 +132,7 @@ function renderStage(){
     const p=S.players[S.turn];el.style.setProperty('--pc',`var(${p.color})`);
     const n=S.open.filter(e=>e.type!=='Chance').length;const pen=basePen();
     el.innerHTML=`<div class="who">${pf(p)}<div><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)} · Ansage</div></div>${chipRow(p.chips,S.settings.chips,'big')}</div><div class="body">
-      ${S.prio?`<div class="prompt narr">${SCENARIO.vorstand} will diese Woche vor allem: ${SIDE[S.prio]}.</div>`:''}
+      ${zielBox()}${S.prio?`<div class="prompt narr">${SCENARIO.vorstand} will diese Woche vor allem: ${SIDE[S.prio]}.</div>`:''}
       <div class="prompt">Worauf setzt du diese Woche? Leg deine Ansagekarte offen.</div>
       <div class="sides">
         <button class="side st" id="c-standing"><span class="kh">Ansagekarte</span><span class="big">Linie</span><span>${S.open.length} Karte${S.open.length===1?'':'n'} auf dem Tisch${n?` · ${n}× ${pill('v',sgn(-pen))} wenn sie liegen bleiben`:''}</span><span class="muted">bisher ${sideCount('standing')}${S.settings.stillstand&&!sideCount('standing')?` · ohne Linie: ${pill('v',sgn(-(S.prio==='standing'?2:1)))}`:''}</span></button>
@@ -133,17 +148,18 @@ function renderStage(){
   if(S.phase==='event'){
     const n=eventsFor(S.round);const due=S.scheduled.filter(x=>x.round<=S.round).length;
     if(S.eventDone){
-      h+=`<div class="drawn">${S.open.map(e=>`<div class="drawrow">${gameCard(e,{cls:'flip'})}${dmBox(e)}</div>`).join('')}</div>`;
+      h+=zielBox()+`<div class="drawn">${S.open.map(e=>`<div class="drawrow">${gameCard(e,{cls:'flip'})}${dmBox(e)}</div>`).join('')}</div>`;
       const first=S.open.find(x=>x.id===UI.focus)||S.open[0];
       h+=`<div class="row"><button class="big primary" id="s-next">Zur Ansage</button>${first?`<span class="muted">${esc(P(first.to).name)} ist adressiert und sagt zuerst an.</span>`:''}</div>`;
     } else {
-      h+=S.round===1?`<div class="dmbox"><div class="h">Spielleitung liest vor</div><div class="r">${esc(SCENARIO.intro)}</div></div>`:'';
+      h+=S.round===1?`<div class="dmbox"><div class="h">Spielleitung liest vor</div><div class="r">${esc(SCENARIO.intro)}</div>${szen().intro?`<div class="r" style="margin-top:6px"><b>${esc(szen().name)}.</b> ${esc(szen().intro)}</div><ul class="szr">${szen().regeln.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`:'';
+      if(S.settings.wochenziel){const z=zielFor(S.round);h+=`<div class="prompt">Gleich ruft ${esc(SCENARIO.vorstand)} an und gibt das Gruppenziel vor: Linie ${z.l} Karten, Projekt +${z.p}.</div>`}
       h+=`<div class="row" style="gap:18px"><div class="stack big">${cardBackSVG(70,'NO')}</div><div><div class="prompt">Woche ${S.round}: ${n} Ereignis${n>1?'se':''}${due?` und ${due} Folge${due>1?'n':''} von früher`:''}.</div><div class="muted">Zieh die Karten vom Stapel, lies sie vor, leg sie auf den Tisch.</div></div></div><div class="row"><button class="big primary" id="s-draw">Ziehen</button></div>`;
     }
   }
   if(S.phase==='escalation'){
     const pen=basePen();const lying=S.open.filter(e=>e.type!=='Chance');const fc=forecast(null);
-    const rows=lying.map(e=>`<tr><td>${esc(e.title)}</td><td>${e.protected?pill('shield','','darf liegen bleiben')+' Hürde +2':pill('v',sgn(-(pen+(e.peeked?1:0))))+' · Hürde +1'}</td></tr>`).join('');
+    const rows=lying.map(e=>`<tr><td>${esc(e.title)}</td><td>${e.protected?pill('shield','','darf liegen bleiben')+' Hürde +2':pill('v',sgn(-penFor(e)))+' · Hürde +1'}</td></tr>`).join('');
     const still=[];if(S.settings.stillstand){if(!S.projectActed)still.push(`<tr><td>Niemand war am Projekt</td><td>${pill('p',sgn(-(S.prio==='project'?2:1)))}</td></tr>`);if(!S.standingActed)still.push(`<tr><td>Niemand war in der Linie</td><td>${pill('v',sgn(-(S.prio==='standing'?2:1)))}</td></tr>`)}
     if(S.prio==='project'&&S.project<=S.projectAtStart)still.push(`<tr><td>Priorität Projekt, kein Fortschritt</td><td>${pill('v','−1')}</td></tr>`);
     h+=`<div class="prompt">Die Woche ist um. Was noch liegt, kommt jetzt auf die Rechnung.</div>
@@ -156,6 +172,7 @@ function renderStage(){
     const w=S.week;const dv=S.standing-S.weekStart.v,dp=S.project-S.weekStart.p;
     h+=`<div class="receipt"><div class="rh">Wochenabrechnung · Woche ${S.round}</div>
       ${w.length?w.map(x=>`<div class="rl2">${pill(x.k,sgn(x.d))}<span>${esc(x.why)}</span></div>`).join(''):'<div class="rl2 muted">Keine Bewegung auf den Leisten.</div>'}
+      ${S.zielErgebnis?`<div class="rl2 zr"><b>Gruppenziel</b> <span class="${S.zielErgebnis.okL?'ok':'fail'}">Linie ${S.zielErgebnis.l}/${S.ziel.l} ${S.zielErgebnis.okL?'✓':'✗'}</span> · <span class="${S.zielErgebnis.okP?'ok':'fail'}">Projekt ${sgn(S.zielErgebnis.p)}/+${S.ziel.p} ${S.zielErgebnis.okP?'✓':'✗'}</span></div>`:''}
       <div class="rsum"><span>${pill('v',`${S.weekStart.v} → ${S.standing}`)} ${dv?'('+sgn(dv)+')':''}</span><span>${pill('p',`${S.weekStart.p} → ${S.project}`)} ${dp?'('+sgn(dp)+')':''}</span></div></div>
       <div class="muted">Jede Zeile ist eine Entscheidung oder eine Unterlassung dieser Woche.</div>
       <div class="row"><button class="big primary" id="s-next">Zum Vorstands-Call</button></div>`;
@@ -200,14 +217,14 @@ function renderPlayerStage(p){
   }
   return h+`</div></div>`;
 }
-function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});a.helpers.forEach(k=>r.push({v:helpVal(P(k)),l:P(k).name}));return r}
-function extraBonus(p){const a=UI.act;if(!a)return 0;return (a.reason&&!has(p,'bauch')?1:0)+(a.lern&&canLern(p)?1:0)+a.helpers.reduce((s,k)=>s+helpVal(P(k)),0)}
+function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));return r}
+function extraBonus(p){const a=UI.act;if(!a)return 0;return (a.reason&&!has(p,'bauch')?1:0)+(a.lern&&canLern(p)?1:0)+a.helpers.reduce((s,k)=>s+helpVal(P(k),p),0)}
 function options(p){
   const o=[];const c=p.chips;const bauch=has(p,'bauch')&&!p.rolled;
   if(p.side==='standing'){
     S.open.forEach(e=>{
-      const cheapest=Math.min(...e.opts.map(x=>x.chips||1));
-      o.push({id:'ev:'+e.id,kind:'event',eventId:e.id,icon:e.icon,title:e.title,sub:`${e.type} · ${e.opts.length} Wege`,cost:`ab ${cheapest} ${glyph('chip',14)}`,ok:e.type!=='Chance'?`liegen lassen ${pill('v',sgn(-(basePen()+(e.peeked?1:0))))}`:'verfällt sonst',neutral:true,cls:'t-'+e.type,disabled:c<1&&!e.opts.some(x=>x.payer&&x.payer!==p.key&&P(x.payer).chips>0)});
+      const cheapest=Math.min(...e.opts.map(x=>optCost(p,x,null,e).cost));
+      o.push({id:'ev:'+e.id,kind:'event',eventId:e.id,icon:e.icon,title:e.title,sub:`${e.type} · ${e.opts.length} Handlungen`,cost:`ab ${cheapest} ${glyph('chip',14)}`,ok:e.type!=='Chance'?`liegen lassen ${pill('v',sgn(-penFor(e)))}`:'verfällt sonst',neutral:true,cls:'t-'+e.type,disabled:c<1&&!e.opts.some(x=>x.payer&&x.payer!==p.key&&P(x.payer).chips>0)});
     });
     if(!S.open.length)o.push({id:'bereit',kind:'bereit',title:'Bereitschaft',sub:'Tisch frei: die Linie am Laufen halten (Wagnis)',cost:`1 ${glyph('chip',14)}`,ok:`Wurf ≥ ${bereitDiff()}: ${pill('v','+1')}`,fail:'sonst nichts',disabled:c<1});
     if(p.abilityKey==='help'&&!p.helpUsed)o.push({id:'help',kind:'help',title:'Hilfe von außen',sub:'Fähigkeit · ein Wagnis wird um 1 leichter',cost:`1 ${glyph('chip',14)}`,ok:'Wagnis-Hürde −1',disabled:c<1||!S.open.length||bauch});
@@ -231,19 +248,19 @@ function options(p){
 function modRow(p,a,hasLern,extra){
   const helpers=S.players.filter(h=>h.key!==p.key&&h.side===p.side&&!h.noPair&&!h.out);
   return `<div class="opts">${has(p,'bauch')?'<span class="muted">Bauchmensch: Begründen zählt bei dir nicht</span>':`<label><input type="checkbox" id="o-reason" ${a.reason?'checked':''}> Begründet (laut sagen, warum) +1 auf Wagnisse</label>`}${hasLern?`<label><input type="checkbox" id="o-lern" ${a.lern?'checked':''}> Lernkarte: +1 auf Wagnis oder 1 Chip sparen</label>`:''}
-    <span class="muted">Zu zweit:</span>${helpers.length?helpers.map(h=>`<label><input type="radio" name="helper" data-h="${h.key}" ${a.helpers.includes(h.key)?'checked':''} ${h.chips<1?'disabled':''}> <span style="color:var(${h.color})">${esc(h.name)}</span> +${helpVal(h)} oder zahlt 1 Chip</label>`).join('')+`<label><input type="radio" name="helper" data-h="" ${!a.helpers.length?'checked':''}> allein</label>`:'<span class="muted">niemand auf deiner Seite</span>'}${extra||''}</div>`;
+    <span class="muted">Zu zweit:</span>${helpers.length?helpers.map(h=>`<label><input type="radio" name="helper" data-h="${h.key}" ${a.helpers.includes(h.key)?'checked':''} ${h.chips<1?'disabled':''}> <span style="color:var(${h.color})">${esc(h.name)}</span> +${helpVal(h,p)} oder zahlt 1 Chip</label>`).join('')+`<label><input type="radio" name="helper" data-h="" ${!a.helpers.length?'checked':''}> allein</label>`:'<span class="muted">niemand auf deiner Seite</span>'}${extra||''}</div>`;
 }
 // Eine Option als Zeile (Ereigniskarte) oder als Aktionskarte (Projekt)
 function optRow(p,x,e,isProj){
   const a=UI.act;const c=optCost(p,x,a,e);const block=optBlock(p,x,isProj);const avail=!block&&c.payer.chips>=c.payerCost&&!(c.payer!==p&&c.payer.out);
   const wag=!!x.roll;const parts=wag?[...wagBase(p,e),...extraParts(p)]:[];const diff=e?wagDiff(e):projectDiff();const bonus=sumParts(parts);const ch=wag?pSuccess(diff,bonus):null;
   const toks=`<span class="ctoks">${Array.from({length:c.payerCost},()=>glyph('chip',18)).join('')}</span>`;
-  const costTxt=c.payer!==p?`${toks}<small>von ${esc(c.payer.name)}</small>`:`${toks}${c.helperPays?`<small>+1 von ${esc(c.helper.name)}</small>`:''}${c.notes.length?`<small>${esc(c.notes.join(', '))}</small>`:''}`;
+  const costTxt=c.payer!==p?`${toks}<small>von ${esc(c.payer.name)}</small>`:`${toks}${c.helperPays?`<small>+1 von ${esc(c.helper.name)}</small>`:''}${c.notes.length?`<small class="pn">${esc(c.notes.join(', '))}</small>`:''}`;
   const okFx=fxList(wag?{...x,roll:null}:x,isProj,e)||(isProj?'':fxList({resolve:true},false,e));
   const failFx=wag?(Object.keys(x.roll.fail||{}).length?fxList(x.roll.fail,isProj,e):'<span class="fx">Chip weg, Karte bleibt</span>'):'';
   const bonusTxt=parts.length?` <span class="calc" title="${esc(partsTxt(parts))}">${sgn(bonus)}</span>`:'';
   return `<div class="orow ${isProj?'acard':''} ${wag?'wag':''} ${avail?'':'dis'}" data-prev="${x.id}" tabindex="-1">
-    <div class="om">${isProj?'<div class="kh">Aktionskarte · Projekt</div>':''}<div class="ol">${esc(fill(x.label))}${wag?` <span class="wtag">${dieSVG(5,16)} Wagnis</span>`:''}</div><div class="ox">${esc(fill(x.text))}</div>
+    <div class="om">${isProj?'<div class="kh">Aktionskarte · Projekt</div>':''}<div class="ol">${esc(fill(x.label))}${wag?` <span class="wtag">${dieSVG(5,16)} Wagnis</span>`:x.art&&ARTEN[x.art]?` <span class="atag a-${x.art}" title="Art der Handlung: Eigenarten und Szenario verschieben ihren Preis">${esc(ARTEN[x.art].l)}</span>`:''}</div><div class="ox">${esc(fill(x.text))}</div>
       <div class="oce">${wag?`<div class="wl">${hurdleSVG(diff,24)} Wurf${bonusTxt} → <b>${pct(ch)}</b>${parts.length?` <span class="muted">(${esc(partsTxt(parts))})</span>`:''}</div><div>Erfolg: ${okFx}</div><div>Fehlschlag: ${failFx}</div>`:okFx}</div>
       ${block?`<div class="blk">${esc(block)}</div>`:''}</div>
     <div class="ocost">${costTxt}</div><button class="small ${wag?'':'primary'}" data-opt="${x.id}" ${avail?'':'disabled'}>Wählen</button></div>`;
@@ -367,32 +384,37 @@ function settingsHtml(s){
     <label class="ck"><input id="s-prio" type="checkbox" ${s.prio?'checked':''}> Priorität der Woche</label>
     <label class="ck"><input id="s-callfail" type="checkbox" ${s.callFail?'checked':''}> Call-Fehlschlag kostet Vertrauen</label>
     <label class="ck"><input id="s-critonce" type="checkbox" ${s.critOnce?'checked':''}> Glanzwurf nur 1× pro Woche</label>
-    <label class="ck"><input id="s-turntimer" type="checkbox" ${s.turnTimer?'checked':''}> Zugtimer</label></div>`;
+    <label class="ck"><input id="s-turntimer" type="checkbox" ${s.turnTimer?'checked':''}> Zugtimer (Stoppuhr)</label>
+    <label class="ck"><input id="s-wz" type="checkbox" ${s.wochenziel?'checked':''}> Gruppenziel je Woche</label>
+    <label>Wochenziele Linie/Projekt<input id="s-ziele" value="${esc(s.ziele)}" placeholder="2/2,2/2,3/2,3/2"></label>
+    <label>Bonus bei erreichtem Ziel<input id="s-zbonus" type="number" min="0" max="3" value="${s.zielBonus}"></label></div>`;
 }
 function readSettings(){
   const g=id=>$(id);const s={...DEFAULT_SETTINGS,...setupSettings};if(!g('s-dice'))return s;
   s.dice=g('s-dice').value;s.makingOf=g('s-mo').value;s.chips=+g('s-chips').value;s.rounds=+g('s-rounds').value;s.standingStart=+g('s-standing').value;s.standingMax=+g('s-standingmax').value;s.projectTarget=+g('s-project').value;
   s.diffMin=+g('s-diffmin').value;s.diffMax=+g('s-diffmax').value;s.turnSec=+g('s-turnsec').value;s.timeoutMode=g('s-timeout').value;s.turnTimer=g('s-turntimer').checked;s.eigenarten=g('s-eig').checked;s.kopplung=g('s-kopplung').checked;
-  s.events=g('s-events').value||'2,3,3,4';s.pd=g('s-pd').value||'4,5,7';s.escPen=+g('s-escpen').value||1;s.bereit=+g('s-bereit').value||5;s.helpB=+g('s-helpb').value||1;s.callFail=g('s-callfail').checked;s.critOnce=g('s-critonce').checked;s.wagnisPlus=+g('s-wagplus').value||0;s.puffer=g('s-puffer').checked;s.overtime=g('s-overtime').checked;s.stillstand=g('s-stillstand').checked;s.prio=g('s-prio').checked;return s;
+  s.events=g('s-events').value||'2,3,3,4';s.pd=g('s-pd').value||'4,5,7';s.escPen=+g('s-escpen').value||1;s.bereit=+g('s-bereit').value||5;s.helpB=+g('s-helpb').value||1;s.callFail=g('s-callfail').checked;s.critOnce=g('s-critonce').checked;s.wagnisPlus=+g('s-wagplus').value||0;s.puffer=g('s-puffer').checked;s.overtime=g('s-overtime').checked;s.stillstand=g('s-stillstand').checked;s.prio=g('s-prio').checked;s.wochenziel=g('s-wz').checked;s.ziele=g('s-ziele').value||'2/2,2/2,3/2,3/2';s.zielBonus=+g('s-zbonus').value||0;if(g('s-szen'))s.szenario=g('s-szen').value;return s;
 }
 function bindDice(){$('s-dice')?.addEventListener('change',e=>{if(e.target.value==='2d6'){$('s-diffmin').value=7;$('s-diffmax').value=9}else{$('s-diffmin').value=4;$('s-diffmax').value=6}})}
 function simHtml(){return `<details><summary>Balancing: Auto-Sim</summary><div class="row" style="margin-top:8px"><label class="muted">Partien <input id="sim-n" type="number" value="500" min="10" max="5000" style="width:80px"></label>
   <select id="sim-strat"><option value="klug">klug (Wagnis bei ≥ 67 %, billig wenn verkraftbar, sonst sicher)</option><option value="sicher">immer der sichere, teure Weg</option><option value="billig">immer der billige Weg, Nebenwirkungen egal</option><option value="wagnis">immer Wagnis</option><option value="mix">sicher wenn möglich, sonst billig</option></select><button class="primary" id="btn-sim">Simulieren</button></div><div id="simres" class="tiles sim"></div></details>`}
 function bindSim(){$('btn-sim')?.addEventListener('click',()=>{const s=readSettings();const r=simulate(Math.max(10,Math.min(5000,+$('sim-n').value||500)),$('sim-strat').value,s);const pc=x=>Math.round(100*x/r.games)+'%';
-  $('simres').innerHTML=`<div class="tile"><div class="v">${pc(r.won)}</div><div class="k">Teamziel</div></div><div class="tile"><div class="v">${pc(r.projectReached)}</div><div class="k">Projekt voll</div></div><div class="tile"><div class="v">${pc(r.lostStanding)}</div><div class="k">Vertrauen 0</div></div><div class="tile"><div class="v num">${r.avgProject.toFixed(1)}</div><div class="k">Ø Projekt</div></div><div class="tile"><div class="v num">${r.avgStanding.toFixed(1)}</div><div class="k">Ø Vertrauen</div></div><div class="tile"><div class="v num">${(r.follow/r.games).toFixed(1)}</div><div class="k">Folgekarten/Partie</div></div><div class="tile"><div class="v num">${(r.rolls/r.games).toFixed(0)}</div><div class="k">Würfe/Partie</div></div>`})}
+  $('simres').innerHTML=`<div class="tile"><div class="v">${pc(r.won)}</div><div class="k">Teamziel</div></div><div class="tile"><div class="v">${pc(r.projectReached)}</div><div class="k">Projekt voll</div></div><div class="tile"><div class="v">${pc(r.lostStanding)}</div><div class="k">Vertrauen 0</div></div><div class="tile"><div class="v num">${r.avgProject.toFixed(1)}</div><div class="k">Ø Projekt</div></div><div class="tile"><div class="v num">${r.avgStanding.toFixed(1)}</div><div class="k">Ø Vertrauen</div></div><div class="tile"><div class="v num">${(r.follow/r.games).toFixed(1)}</div><div class="k">Folgekarten/Partie</div></div><div class="tile"><div class="v num">${(r.rolls/r.games).toFixed(0)}</div><div class="k">Würfe/Partie</div></div><div class="tile"><div class="v">${Math.round(100*r.zielRate)}%</div><div class="k">Wochenziel erreicht</div></div>`})}
 function eigOptions(sel){return EIGENARTEN.map(g=>`<option value="${g.key}" ${sel===g.key?'selected':''}>${g.nr} · ${g.name}</option>`).join('')}
-function eigPreview(k){const g=EIG(k);return `<div class="kcard eig small"><div class="kh">Eigenart · ${g.nr} · steckt dahinter: ${esc(g.staerke)}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div></div>`}
-// Würfeln auf dem W12. Ist die Eigenart schon vergeben: nochmal.
-function rollEig(i){const taken=setupPlayers.filter((x,j)=>j!==i).map(x=>x.eig);let n,g,t=0;do{n=1+Math.floor(Math.random()*12);g=EIGENARTEN.find(x=>x.nr===n);t++}while(taken.includes(g.key)&&t<50);return {n,g}}
+function eigPreview(k){const g=EIG(k);return `<div class="kcard eig small"><div class="kh">Eigenart · ${g.nr} · steckt dahinter: ${esc(g.staerke)}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>${g.preis?`<div class="kp">${pill('chip','')} Preise: ${esc(preisText(g))}</div>`:''}</div>`}
+// Zufällig aus dem Eigenart-Stapel. Ist die Eigenart schon vergeben: nochmal.
+function rollEig(i){const taken=setupPlayers.filter((x,j)=>j!==i).map(x=>x.eig);let n,g,t=0;do{n=1+Math.floor(Math.random()*EIGENARTEN.length);g=EIGENARTEN.find(x=>x.nr===n);t++}while(taken.includes(g.key)&&t<50);return {n,g}}
+function szInfo(k){const z=SZEN(k);return `<div class="muted">${esc(z.kurz)}</div>${z.regeln.length?`<ul class="szr">${z.regeln.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${z.ziele?`<div class="muted">Wochenziele (Linie/Projekt): ${esc(z.ziele.split(',').join(' · '))}${z.projectTarget?` · Projektziel ${z.projectTarget}`:''}</div>`:''}`}
 function showSetup(){
   const ov=$('ov');ov.hidden=false;$('app').style.visibility='hidden';
-  ov.innerHTML=`<div class="box"><h1>Planspiel Hot-Seat</h1><div class="muted">Vier Rollen, eine Spielleitung, ein Bildschirm. Figur wählen, Namen eintragen, Eigenart wählen oder auswürfeln, los. Regelstand v3.0, Prototyp für die Brettspielfassung.</div>
+  ov.innerHTML=`<div class="box"><h1>Planspiel Hot-Seat</h1><div class="muted">Vier Rollen, eine Spielleitung, ein Bildschirm. Figur wählen, Namen eintragen, Eigenart wählen oder ziehen, Szenario wählen, los. Regelstand v3.1, Prototyp für die Brettspielfassung.</div>
     <div class="scen">${esc(SCENARIO.intro)}</div>
-    <div class="row"><button id="btn-rollall">${d12SVG(12,22)} Alle Eigenarten auswürfeln</button><span class="muted">12 Eigenart-Karten, jede mit Bonus und Malus. Doppelt gewürfelt? Nochmal.</span></div>
+    <div class="szpick"><label><b>Szenario</b> <select id="s-szen">${SZENARIEN.map(z=>`<option value="${z.key}" ${setupSettings.szenario===z.key?'selected':''}>${esc(z.name)}</option>`).join('')}</select></label><div id="sz-info">${szInfo(setupSettings.szenario)}</div></div>
+    <div class="row"><button id="btn-rollall">${d12SVG(EIGENARTEN.length,22)} Alle Eigenarten ziehen</button><span class="muted">${EIGENARTEN.length} Eigenart-Karten, jede mit Bonus, Malus und Preisen. Doppelt gezogen? Nochmal.</span></div>
     <div class="seats">${ROLES.map((r,i)=>{const sp=setupPlayers[i];sp.portrait=sp.portrait||PORTRAITS[i].id;return `<div class="seat" style="--pc:var(${r.color})"><div class="r">${r.role}</div>
       <div class="pick"><div class="pf" id="pf-${i}">${portraitSVG(PORT(sp.portrait),150)}</div><div><input data-n="${i}" value="${esc(sp.name)}" aria-label="Name" style="width:120px"><div class="muted" style="font-size:12px" id="pl-${i}">${esc(PORT(sp.portrait).line)}</div></div></div>
       <div class="pgrid" data-pg="${i}">${PORTRAITS.map(pt=>`<div class="pp ${sp.portrait===pt.id?'on':''}" data-pid="${pt.id}" title="${esc(pt.name)}: ${esc(pt.line)}">${portraitSVG(pt,44)}</div>`).join('')}</div>
-      <div class="eigpick"><select data-s="${i}" aria-label="Eigenart">${eigOptions(sp.eig)}</select><button class="small" data-roll="${i}" title="Mit dem W12 auswürfeln" aria-label="Eigenart auswürfeln">${d12SVG(sp.eig?EIG(sp.eig).nr:12,22)}</button></div>
+      <div class="eigpick"><select data-s="${i}" aria-label="Eigenart">${eigOptions(sp.eig)}</select><button class="small" data-roll="${i}" title="Zufällig ziehen" aria-label="Eigenart zufällig ziehen">${d12SVG(sp.eig?EIG(sp.eig).nr:EIGENARTEN.length,22)}</button></div>
       <div id="sd-${i}">${eigPreview(sp.eig)}</div></div>`}).join('')}</div>
     <details><summary>Regeln anpassen</summary><div style="margin-top:8px">${settingsHtml({...DEFAULT_SETTINGS,...setupSettings})}</div></details>${simHtml()}
     <div class="row"><button class="big primary" id="btn-start">Spiel starten</button>${hasSaved()?'<button id="btn-resume">Spielstand fortsetzen</button>':''}<button class="ghost" id="btn-komp0">Making-of lesen</button><button class="ghost" id="btn-druck0">Druckvorlagen</button><button class="ghost ed-btn" id="btn-ed0" title="Gestaltung umschalten: Grunddesign oder BVG-Edition">${edLabel()}</button></div></div>`;
@@ -402,6 +424,7 @@ function showSetup(){
   ov.querySelectorAll('[data-s]').forEach(i=>i.addEventListener('change',e=>setEig(+i.dataset.s,e.target.value)));
   ov.querySelectorAll('[data-roll]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.roll;const r=rollEig(i);setEig(i,r.g.key,true)}));
   $('btn-rollall').addEventListener('click',()=>{setupPlayers.forEach(x=>x.eig=null);ROLES.forEach((r,i)=>{const x=rollEig(i);setEig(i,x.g.key,true)})});
+  $('s-szen').addEventListener('change',e=>{setupSettings.szenario=e.target.value;$('sz-info').innerHTML=szInfo(e.target.value)});
   bindDice();bindSim();
   $('btn-start').addEventListener('click',startGame);
   $('btn-komp0').addEventListener('click',()=>MO.kompendium());
@@ -411,7 +434,7 @@ function showSetup(){
 }
 function showSettings(){
   const ov=$('ov');ov.hidden=false;
-  ov.innerHTML=`<div class="box"><h1>Einstellungen</h1><div class="muted">Regeländerungen gelten ab dem nächsten Spiel, die Making-of-Einstellung sofort. Regelstand v3.0.</div>${settingsHtml({...DEFAULT_SETTINGS,...(S?S.settings:setupSettings)})}${simHtml()}
+  ov.innerHTML=`<div class="box"><h1>Einstellungen</h1><div class="muted">Regeländerungen gelten ab dem nächsten Spiel, die Making-of-Einstellung sofort. Regelstand v3.1. Das Szenario wählt ihr beim Aufbau.</div>${settingsHtml({...DEFAULT_SETTINGS,...(S?S.settings:setupSettings)})}${simHtml()}
     <div class="row"><button class="primary" id="btn-apply">Übernehmen</button><button id="btn-copy">Protokoll kopieren</button><button id="btn-new">Neues Spiel</button><button class="ghost" id="btn-close">Schließen</button></div></div>`;
   bindDice();bindSim();
   $('btn-apply').addEventListener('click',()=>{setupSettings=readSettings();if(S){S.settings.makingOf=setupSettings.makingOf;render()}closeOverlay()});
@@ -422,13 +445,13 @@ function showSettings(){
 }
 function closeOverlay(){$('ov').hidden=true;$('app').style.visibility=''}
 function hasSaved(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');return s&&!s.over&&s.scheduled}catch(e){return false}}
-function migrate(){if(S){S.settings={...DEFAULT_SETTINGS,...S.settings};S.milestones=S.milestones||[];S.week=S.week||[];S.weekStart=S.weekStart||{v:S.standing,p:S.project}}}
+function migrate(){if(S){S.settings={...DEFAULT_SETTINGS,...S.settings};S.weekResolved=S.weekResolved||0;S.ziel=S.ziel||null;S.zielErgebnis=S.zielErgebnis||null;S.milestones=S.milestones||[];S.week=S.week||[];S.weekStart=S.weekStart||{v:S.standing,p:S.project}}}
 function startGame(){
   setupSettings=readSettings();setupPlayers.forEach((sp,i)=>{if(!sp.eig)sp.eig=rollEig(i).g.key});
   S=newState(setupSettings,setupPlayers);MO.reset();
   UI={...UI,act:null,lastRoll:null,peek:null,timerId:null,turnEnd:null,call:{q:CALL_QUESTIONS[0],done:false},refl:['',''],flashQ:[],flashBusy:false,secretOpen:false,focus:null,preview:null,deltas:[]};
   logRound(1);logNarr(SCENARIO.intro);
-  logSys(`Am Tisch: ${S.players.map(p=>`${p.name} (${p.role}${S.settings.eigenarten?', '+EIG(p.eig).name:''})`).join(', ')}.`);logPhase('Ereignis');
+  logSys(`Am Tisch: ${S.players.map(p=>`${p.name} (${p.role}${S.settings.eigenarten?', '+EIG(p.eig).name:''})`).join(', ')}.`);if(szen().key!=='standard')logSys(`Szenario: ${szen().name}.`);logPhase('Ereignis');
   MO.note('start',{players:S.players});
   closeOverlay();flash('Woche 1','round',2000);render();
 }

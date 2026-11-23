@@ -366,3 +366,33 @@ textarea.lernkarte{min-height:90px;background:#fffbe8;border-radius:4px;box-shad
 .grid label.ck{grid-template-columns:auto 1fr;align-items:center;align-self:end}
 details summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--ink-soft)}
 .scen{font-size:14.5px;line-height:1.45;max-width:78ch;background:var(--paper);border:2px dashed var(--line);padding:10px 12px;border-radius:8px}
+
+/* ---------- v3.1: Gruppenziel, Art der Handlung, Preise, Szenario ---------- */
+.wk .wz{font-size:10.5px;font-weight:800;color:var(--ink-soft);line-height:1.1;white-space:nowrap}
+.wk.cur .wz{color:var(--ink)}
+.ziel{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fffdf6;border:3px solid var(--ink);border-radius:8px 3px 9px 4px;padding:6px 12px;box-shadow:3px 3px 0 var(--ink);font-size:15px}
+.ziel>b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--mustard);padding:2px 8px;border-radius:4px}
+.ziel .zg{display:inline-flex;align-items:center;gap:5px}
+.ziel .zg i{font-style:normal;font-weight:800;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:0 6px;font-size:13px}
+.ziel .zg.ok i{background:#dfe3c2}
+.ziel.done{background:#eef0da}
+.ziel.pend span{color:var(--ink-soft)}
+.ziel .zsz{font-size:12px;font-weight:700;color:var(--rust);margin-left:auto}
+.zielbox{border:3px solid var(--ink);background:#fffdf6;border-radius:10px;padding:10px 14px;box-shadow:4px 4px 0 var(--ink);display:grid;gap:6px;max-width:560px}
+.zielbox .h{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.zielbox .zz{display:flex;gap:12px;flex-wrap:wrap}
+.zielbox .zz span{display:grid;justify-items:center;min-width:130px;padding:6px 14px;border:2.5px solid var(--ink);border-radius:8px;background:var(--mustard);font-weight:800}
+.zielbox .zz span:last-child{background:#dfe3c2}
+.zielbox .zz b{font-size:34px;line-height:1}
+.zielbox .zz small{font-weight:600;font-size:12px}
+.flash>div.ziel{background:var(--mustard);display:grid;gap:8px;justify-items:center;font-size:28px}
+.flash .zl{display:flex;gap:28px}
+.flash .zl b{font-size:44px}
+.receipt .zr .ok{color:var(--good);font-weight:800}.receipt .zr .fail{color:var(--crit);font-weight:800}
+.atag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;border:2px solid var(--ink);border-radius:999px;padding:0 7px;vertical-align:middle;background:var(--paper)}
+.atag.a-selbst{background:#f2d9b8}.atag.a-team{background:#dce6d0}.atag.a-gespraech{background:#f4e1a6}.atag.a-dienstweg{background:#d9dde6}.atag.a-extern{background:#e9d3d9}.atag.a-gruendlich{background:#cfe2df}
+.ocost .pn{color:var(--rust);font-weight:700}
+.kcard .kp{display:block;font-weight:600}
+.szpick{display:grid;gap:4px;border:2.5px dashed var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper-2);margin:6px 0}
+.szpick select{font-weight:700}
+.szr{margin:2px 0 0;padding-left:18px;font-size:13px;display:grid;gap:2px}

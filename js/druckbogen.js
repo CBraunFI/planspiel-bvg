@@ -9,6 +9,7 @@ const ROLE=k=>ROLES.find(r=>r.key===k);
 const wag=e=>e.diff+WPLUS;
 const PROJ_HURDLES=String(ST.pd).split(',').map(n=>+n+WPLUS);
 const EV_COUNTS=String(ST.events).split(',').map(Number);
+const ZIELE=String(ST.ziele).split(',').map(x=>x.split('/').map(Number));
 const chips=n=>`<span class="ctoks">${Array.from({length:n},()=>glyph('chip',13)).join('')}</span>`;
 
 // Zusätzliche Symbole nur für Plättchen und Brett
@@ -46,7 +47,7 @@ function optP(x,e){
   const payer=x.payer?`<small>von ${esc(ROLE(x.payer).role)}</small>`:'';
   const hurdle=isProj?PROJ_HURDLES.map(n=>hurdleSVG(n,14)).join(''):hurdleSVG(wag(e),14);
   return `<div class="po ${w?'wag':''}"><div class="pcost">${chips(x.chips)}${payer}</div><div class="pm">
-    <div class="pl">${esc(fill(x.label))}${w?` <span class="wtag">${dieSVG(5,11)} Wagnis</span>`:''}</div>
+    <div class="pl">${esc(fill(x.label))}${w?` <span class="wtag">${dieSVG(5,11)} Wagnis</span>`:x.art&&ARTEN[x.art]?` <span class="atag a-${x.art}">${esc(ARTEN[x.art].l)}</span>`:''}</div>
     <div class="px">${esc(fill(x.text))}</div>
     ${w?`<div class="pw">${hurdle}<span>Erfolg: ${okFx}</span><span>Fehlschlag: ${failFx}</span></div>`:`<div class="pw">${okFx}</div>`}
   </div></div>`;
@@ -54,11 +55,11 @@ function optP(x,e){
 
 // ---------- Ereignis- und Folgekarten ----------
 function evFront(e){
-  const r=ROLE(e.to);const folge=e.id>=100;
+  const r=ROLE(e.to);const folge=e.id>=100&&e.id<200;const sz=e.id>=200?SZENARIEN.find(z=>z.plus[0]===e.id):null;
   const foot=e.type==='Chance'?'<span>verfällt am Wochenende</span>':
     `<span>liegen lassen</span> ${pill('v',sgn(-PEN))} <span class="muted">bei ${xg('phone',11)} Linie</span> ${pill('v',sgn(-(PEN+1)))} <span class="muted">· Hürde +1</span>`;
-  return `<div class="pc gcard t-${e.type} ${folge?'folge':''}">
-    <div class="gc-head"><span class="gc-type">${e.type}${folge?' · Folge':''}</span><span class="nr">${e.id}</span><span class="gc-h" title="Wagnis gelingt ab dieser Augenzahl">${hurdleSVG(wag(e),26)}</span></div>
+  return `<div class="pc gcard t-${e.type} ${folge?'folge':''} ${e.opts.length>3?'o4':''}">
+    <div class="gc-head"><span class="gc-type">${e.type}${folge?' · Folge':''}${sz?' · '+esc(sz.name):''}</span><span class="nr">${e.id}</span><span class="gc-h" title="Wagnis gelingt ab dieser Augenzahl">${hurdleSVG(wag(e),26)}</span></div>
     <div class="gc-art">${iconSVG(e.icon,66)}</div>
     <div class="gc-title">${esc(e.title)}</div>
     <div class="gc-text">${esc(fill(e.text))}</div>
@@ -76,16 +77,18 @@ function eigFront(g){
   return `<div class="pc kc eig"><div class="kh"><span>Eigenart</span>${d12SVG(g.nr,30)}</div>
     <div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div>
     <div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>
+    ${g.preis?`<div class="kp">${pill('chip','')} Preise: ${esc(preisText(g))}</div>`:''}
     <div class="kf">steckt dahinter: <b>${esc(g.staerke)}</b>${g.aktiv?' · aktiv':''}</div></div>`;
 }
-const eigBack=()=>`<div class="pc back b-eig"><div class="bf"><div class="bk">Eigenart</div>${d12SVG('W12',70)}<div class="bt">Eine Stärke,<br>die zu weit geht</div><div class="bs">wählen oder mit dem W12 würfeln</div></div></div>`;
+const eigBack=()=>`<div class="pc back b-eig"><div class="bf"><div class="bk">Eigenart</div>${d12SVG(EIGENARTEN.length,70)}<div class="bt">Eine Stärke,<br>die zu weit geht</div><div class="bs">wählen oder verdeckt ziehen</div></div></div>`;
 function roleFront(r){
   const types=FOCUS_MATCH[r.focus].join(', ');
   return `<div class="pc kc role" style="--pc:var(${r.color})"><div class="kh"><span>Rolle · ${esc(r.focus)}</span></div>
     <div class="kt">${esc(r.role)}</div>
     <div class="kb"><b>Schwerpunkt:</b> +2 auf Wagnisse bei ${esc(types)}-Karten</div>
     <div class="kb"><b>Fähigkeit:</b> ${esc(fill(r.ability))}</div>
-    <div class="kf">Die Fähigkeit ist der einzige saubere Weg im Spiel.</div></div>`;
+    ${r.malus?`<div class="km">${pill('boom','')} ${esc(r.malus)}</div>`:''}
+    <div class="kf">Die Fähigkeit ist der günstigste saubere Weg im Spiel.</div></div>`;
 }
 const roleBack=r=>`<div class="pc back b-role" style="--pc:var(${r.color})"><div class="bf"><div class="bk">Rollenkarte</div><div class="bt big">${esc(r.role)}</div><div class="bs">offen auf das Tableau</div></div></div>`;
 function goalFront(r){
@@ -131,7 +134,7 @@ const kessBack=()=>`<div class="pc back b-kess"><div class="bf"><div class="bk">
 function hilfeFront(){
   const step=(n,t,x)=>`<li><b>${n} · ${t}</b><span>${x}</span></li>`;
   return `<div class="pc hilfe"><div class="hh"><span>Spielhilfe</span><b>Eine Woche</b></div><ol class="hsteps">
-    ${step(1,'Ereignis',`Dr. Kessler ruft an, W6: 1–3 ${xg('phone',10)} Linie, 4–6 Projekt. Die Spielleitung deckt die Ereignisse der Woche auf (${EV_COUNTS.join(' / ')}) und die fälligen Folgekarten.`)}
+    ${step(1,'Ereignis',`Dr. Kessler ruft an, W6: 1–3 ${xg('phone',10)} Linie, 4–6 Projekt. Die Spielleitung deckt die Ereignisse der Woche auf (${EV_COUNTS.join(' / ')}) und die fälligen Folgekarten. Dann das Gruppenziel der Woche auf die Zieltafel: Linie so viele Karten vom Tisch, Projekt so viele Felder.`)}
     ${step(2,'Ansage','Alle legen verdeckt Linie oder Projekt und decken gleichzeitig auf. Helfen darf nur, wer dieselbe Ansage hat.')}
     ${step(3,'Spielphase',`Reihum je ein Zug, ${ST.turnSec} Sekunden Sanduhr, ${ST.chips} Chips Führungszeit. Wer fertig ist, dreht die Ansage auf ${glyph('moon',10)}.`)}
     ${step(4,'Wochenende',`Jede liegen gebliebene Karte ${pill('v',sgn(-PEN))} (bei Linie ${pill('v',sgn(-(PEN+1)))}) und Hürde +1. Niemand am Projekt ${pill('p','−1')}, niemand in der Linie ${pill('v','−1')}. Chancen verfallen. 2 übrige Chips = 1 Puffer-Chip.`)}
@@ -193,7 +196,7 @@ function diceHtml(){
   const prio=[prioFace(1),prioFace(0),prioFace(1),prioFace(0),prioFace(1),prioFace(0)];
   return `<div class="dice-page"><h2>Würfel zum Basteln</h2>
     <p>Auf Karton (160–250 g/m²) drucken. Außen an der durchgezogenen Linie schneiden, die Innenkanten mit Lineal und stumpfem Messer anritzen und falten, dann die grauen Laschen innen verkleben. Gekaufte Würfel tun es genauso.</p>
-    <div class="nets">${d6Net(std,'W6 · Wagnis')}${d6Net(std,'W6 · zweiter Würfel')}${d6Net(prio,'W6 · Priorität der Woche')}${d12Net(15)}</div></div>`;
+    <div class="nets">${d6Net(std,'W6 · Wagnis')}${d6Net(std,'W6 · zweiter Würfel')}${d6Net(prio,'W6 · Priorität der Woche')}</div></div>`;
 }
 
 // ---------- Schachtel: Deckel und Inventar ----------
@@ -205,7 +208,7 @@ function coverHtml(){
     <div class="cv-s">Vorstudie „Depot der Zukunft“</div>
     <div class="cv-art">${ROLES.map(r=>`<span><i class="rdot" style="background:var(${r.color})"></i>${esc(r.role)}</span>`).join('')}</div>
     <div class="cv-meta"><span><b>4</b> Spielende + Spielleitung</span><span><b>${ST.rounds}</b> Wochen</span><span>Führen zwischen Linie und Projekt</span></div>
-    <div class="cv-f">JUMP-Programm · Prototyp · Regelstand v3.0</div></div></div>`;
+    <div class="cv-f">JUMP-Programm · Prototyp · Regelstand v3.1</div></div></div>`;
 }
 function inventoryHtml(){
   const row=(n,t,who)=>`<tr><td class="cb">☐</td><td class="n">${n}</td><td>${t}</td><td class="muted">${who||''}</td></tr>`;
@@ -215,6 +218,9 @@ function inventoryHtml(){
     ${row(2,'Spielfiguren Vertrauen und Projekt','Leisten')}
     ${row(EVENTS.length,'Ereigniskarten (Grundstapel)','Spielleitung')}
     ${row(FOLLOW.length,'Folgekarten, eigene Rückseite','Spielleitung')}
+    ${row(SZEN_CARDS.length,'Szenario-Karten (je Szenario eine)','Spielleitung')}
+    ${row(SZENARIEN.length-1,'Szenario-Tafeln','Spielleitung')}
+    ${row(1,'Zieltafel fürs Gruppenziel, abwischbar','neben dem Brett')}
     ${row(CALL_QUESTIONS.length,'Fragekarten Vorstands-Call','Spielleitung')}
     ${row(ROLES.length,'Tableaus','je Person 1')}
     ${row(ROLES.length,'Rollenkarten','je Person 1')}
@@ -232,9 +238,8 @@ function inventoryHtml(){
     ${row(4,'Telefon-Plättchen Priorität','Wochenleiste')}
     ${row(2,'Meilenstein-Sterne','Projektleiste')}
     ${row(1,'Scheibe „Süd übernimmt“','Vorrat')}
-    ${row(1,'W12','Aufbau')}
     ${row(2,'W6, dazu der Prioritätswürfel','Tischmitte')}
-    ${row(1,'60-Sekunden-Sanduhr','Spielleitung')}
+    ${row(1,'60-Sekunden-Sanduhr (optional, Grundregel: ohne)','Spielleitung')}
     ${row(1,'Abrechnungsblock','Spielleitung')}
     ${row(1,'Spielleitungsheft','Spielleitung')}
     ${row('','Stifte','')}
@@ -244,7 +249,7 @@ function inventoryHtml(){
 // ---------- Bögen mit Schneidemarken ----------
 const SIZES={a4p:[210,297],a4l:[297,210],a3l:[420,297]};
 function sheet(sec,size,inner,label,extra){
-  return `<section class="sheet ${size} ${extra||''}" data-sec="${sec}">${inner}<div class="slabel">Planspiel BVG · Regelstand v3.0 · ${esc(label)}</div></section>`;
+  return `<section class="sheet ${size} ${extra||''}" data-sec="${sec}">${inner}<div class="slabel">Planspiel BVG · Regelstand v3.1 · ${esc(label)}</div></section>`;
 }
 function grid(cells,cols,rows,w,h,size){
   const [W,H]=SIZES[size];const x0=(W-cols*w)/2,y0=(H-rows*h)/2;const gw=cols*w,gh=rows*h;
@@ -280,7 +285,7 @@ function boardHtml(){
     return `<div class="bc ${phase(i)} ${i===pmax?'goal':''}"><b>${i}</b>${star}${tag?`<span>${tag}</span>`:''}</div>`}).join('');
   const ph=[['Anlauf',0,3,PROJ_HURDLES[0]],['Kernarbeit',3,6,PROJ_HURDLES[1]],['Abschluss',6,pmax+1,PROJ_HURDLES[2]]]
     .map(([n,a,b,hd])=>`<div class="phb ${phase(a)}" style="grid-column:${a+1}/${b+1}">${n} · Projekt-Wagnis ab ${hd}${a>=6?' · Gründlich 3 Chips':''}</div>`).join('');
-  const weeks=Array.from({length:ST.rounds},(_,i)=>`<div class="bwk"><div class="wkh"><div><div class="bwn">Woche ${i+1}</div><div class="wc">${EV_COUNTS[i]||''} Ereignisse ziehen</div></div>
+  const weeks=Array.from({length:ST.rounds},(_,i)=>`<div class="bwk"><div class="wkh"><div><div class="bwn">Woche ${i+1}</div><div class="wc">${EV_COUNTS[i]||''} Ereignisse ziehen</div>${ST.wochenziel?`<div class="wz">Gruppenziel: Linie ${(ZIELE[i]||ZIELE[ZIELE.length-1])[0]} · Projekt +${(ZIELE[i]||ZIELE[ZIELE.length-1])[1]}</div>`:''}</div>
     <div class="spot phone">${xg('phone',22)}<small>Priorität</small></div></div>
     <div class="spot folge">${glyph('folge',18)}<small>Folgekarten dieser Woche<br>verdeckt hierher</small></div></div>`).join('');
   return `<div class="brd">
@@ -359,7 +364,7 @@ function ledgerHtml(){
 function overviewHtml(){
   return `<div class="ovw">
     <h1>Druckbogen · Brett- und Kartenfassung</h1>
-    <p class="lead">Alle Spielmaterialien für einen Papier-Prototyp, erzeugt aus denselben Daten wie der Simulator (Regelstand v3.0). Ändert sich eine Karte in <code>js/daten.js</code>, ändert sie sich hier mit.</p>
+    <p class="lead">Alle Spielmaterialien für einen Papier-Prototyp, erzeugt aus denselben Daten wie der Simulator (Regelstand v3.1). Ändert sich eine Karte in <code>js/daten.js</code>, ändert sie sich hier mit.</p>
     <h2>Inhalt</h2>
     <table><tr><th>Material</th><th>Stück</th><th>Format</th></tr>
       <tr><td>Ereigniskarten (Grundstapel)</td><td>${EVENTS.length}</td><td>90 × 128 mm, 4 je Bogen</td></tr>
@@ -375,9 +380,9 @@ function overviewHtml(){
       <tr><td>Spielbrett</td><td>1</td><td>A3 quer (oder verkleinert A4 quer)</td></tr>
       <tr><td>Plättchen, Chips, Spielfiguren</td><td>2 Bögen</td><td>Ø 20 mm</td></tr>
       <tr><td>Abrechnungsblock</td><td>1 Blatt je Partie</td><td>A4 quer</td></tr>
-      <tr><td>Würfel zum Basteln: 2 × W6, Prioritätswürfel, W12</td><td>1 Bogen</td><td>A4, Karton</td></tr>
+      <tr><td>Würfel zum Basteln: 2 × W6, Prioritätswürfel</td><td>1 Bogen</td><td>A4, Karton</td></tr>
       <tr><td>Schachtel: Deckel-Etikett und Inventar</td><td>2</td><td>A4 quer, A4 hoch</td></tr></table>
-    <p>Dazu kaufen: eine 60-Sekunden-Sanduhr und Stifte. Die Würfel (ein W12, zwei W6) gibt es als Bastelbogen oder gekauft.</p>
+    <p>Dazu kaufen: eine 60-Sekunden-Sanduhr und Stifte. Die Würfel (zwei W6 und der Prioritätswürfel) gibt es als Bastelbogen oder gekauft. Die Sanduhr ist optional, ohne sie wird in Ruhe gespielt.</p>
     <h2>So druckst du</h2>
     <ul>
       <li>Im Druckdialog: Ränder „Keine“, Skalierung 100 %, Hintergrundgrafiken an.</li>
@@ -388,13 +393,32 @@ function overviewHtml(){
       <li>Druckt euer Drucker kein A3: Brett als PDF speichern und im Copyshop drucken lassen.</li>
     </ul>
     <h2>Wer bekommt was</h2>
-    <p>Jede Person: Tableau, Rollenkarte, Eigenart-Karte (wählen oder W12), verdeckte Zielkarte, zwei Ansagekarten, drei Chips. Die Spielleitung: Ereignisstapel gemischt, Folgekarten getrennt, Spielleitungsheft, Abrechnungsblock, W6 für die Priorität.</p>
+    <p>Jede Person: Tableau, Rollenkarte, Eigenart-Karte (wählen oder verdeckt ziehen), verdeckte Zielkarte, zwei Ansagekarten, drei Chips. Die Spielleitung: Ereignisstapel gemischt, Folgekarten getrennt, Spielleitungsheft, Abrechnungsblock, W6 für die Priorität.</p>
   </div>`;
+}
+
+// ---------- Szenario-Tafeln und Zieltafel (95 × 135 mm) ----------
+function szFront(z){
+  const plus=z.plus.filter(id=>id<200).map(id=>CARD(id)).filter(Boolean),minus=z.minus.map(id=>CARD(id)).filter(Boolean),k=CARD(z.plus[0]);
+  return `<div class="pc szk"><div class="hh"><span>Szenario</span><b>${esc(z.name)}</b></div>
+    <div class="szi">${esc(z.intro)}</div>
+    <div class="szh">Sonderregeln</div><ul>${z.regeln.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="szh">Gruppenziele je Woche</div><div class="szz">${z.ziele.split(',').map((x,i)=>{const [l,p]=x.split('/');return `<span><b>W${i+1}</b> Linie ${l} · Projekt +${p}</span>`}).join('')}</div>
+    <div class="szh">Stapel</div><div class="szs">Zuerst: <b>${esc(k.title)}</b> (Nr. ${k.id}). Früh einmischen: ${plus.map(c=>esc(c.title)+' ('+c.id+')').join(', ')}. Heraus: ${minus.map(c=>esc(c.title)+' ('+c.id+')').join(', ')}.</div></div>`;
+}
+const szBack=()=>`<div class="pc back b-sz"><div class="bf"><div class="bk">Szenario</div><div class="bno">B</div><div class="bt">Lage in Berlin</div><div class="bs">vor dem Spiel aufdecken</div></div></div>`;
+function zielFront(){
+  return `<div class="pc szk ziel"><div class="hh"><span>Zieltafel</span><b>Gruppenziel der Woche</b></div>
+    <div class="szi">Zu Beginn jeder Woche gibt Dr. Kessler das Ziel vor. Die Spielleitung trägt es hier ein und stellt die Tafel neben das Brett.</div>
+    <div class="zt"><div><span>Linie</span><i></i><small>Karten vom Tisch</small></div><div><span>Projekt</span><i></i><small>Felder Fortschritt</small></div></div>
+    <div class="szs">Am Wochenende abhaken. Beides erreicht: Vertrauen +${ST.zielBonus}. Standard: ${ZIELE.map((z,i)=>`W${i+1} ${z[0]}/+${z[1]}`).join(' · ')}.</div></div>`;
 }
 
 // ---------- Zusammenbau ----------
 function build(){
-  const evCards=[...EVENTS,...FOLLOW].map(e=>({front:evFront(e),back:evBack(e.id>=100)}));
+  const evCards=[...EVENTS,...FOLLOW,...SZEN_CARDS].map(e=>({front:evFront(e),back:evBack(e.id>=100&&e.id<200)}));
+  const szCards=SZENARIEN.filter(z=>z.key!=='standard').map(z=>({front:szFront(z),back:szBack()}));
+  szCards.push({front:zielFront(),back:szBack()});
   const small=[
     ...EIGENARTEN.map(g=>({front:eigFront(g),back:eigBack()})),
     ...ROLES.map(r=>({front:roleFront(r),back:roleBack(r)})),
@@ -410,6 +434,7 @@ function build(){
     cardSheets('ev',evCards,2,2,90,128,'Ereignis- und Folgekarten')+
     cardSheets('kc',small,3,3,63,88,'Eigenart, Rolle, Ziel, Projekt, Ansage, Lernkarten')+
     cardSheets('sh',Array.from({length:4},()=>({front:hilfeFront(),back:hilfeBack()})),2,2,95,135,'Spielhilfe')+
+    cardSheets('sz',szCards,2,2,95,135,'Szenario-Tafeln und Zieltafel')+
     tabs.join('')+
     sheet('brett','a3l',`<div class="bwrap">${boardHtml()}</div>`,'Spielbrett · A3 quer','brett')+
     tokensHtml().map((t,i,all)=>sheet('pl','a4p',t,`Plättchen, Chips, Spielfiguren · Bogen ${i+1}/${all.length} · auf Karton drucken, an den gestrichelten Linien ausschneiden`)).join('')+
@@ -421,7 +446,7 @@ function build(){
 }
 
 // ---------- Werkzeugleiste (nur am Bildschirm) ----------
-const SECS=[['ov','Übersicht'],['ev','Ereignis- und Folgekarten'],['kc','Kleine Karten'],['sh','Spielhilfe'],['tab','Tableaus'],['brett','Spielbrett'],['pl','Plättchen'],['ab','Abrechnungsblock'],['wu','Würfel'],['box','Schachtel']];
+const SECS=[['ov','Übersicht'],['ev','Ereignis- und Folgekarten'],['kc','Kleine Karten'],['sh','Spielhilfe'],['sz','Szenarien'],['tab','Tableaus'],['brett','Spielbrett'],['pl','Plättchen'],['ab','Abrechnungsblock'],['wu','Würfel'],['box','Schachtel']];
 function bindToolbar(){
   const box=$('secs');
   box.innerHTML=SECS.map(([k,l])=>`<label><input type="checkbox" data-sec="${k}" checked> ${l}</label>`).join('');
@@ -431,7 +456,7 @@ function bindToolbar(){
     document.body.classList.toggle('no-marks',!$('opt-marks').checked);
     const a4=$('opt-brett').value==='a4';const b=document.querySelector('.sheet.brett');
     b.classList.toggle('a3l',!a4);b.classList.toggle('a4l',a4);
-    b.querySelector('.slabel').textContent=`Planspiel BVG · Regelstand v3.0 · Spielbrett · ${a4?'A4 quer, verkleinert auf 71 %':'A3 quer'}`;
+    b.querySelector('.slabel').textContent=`Planspiel BVG · Regelstand v3.1 · Spielbrett · ${a4?'A4 quer, verkleinert auf 71 %':'A3 quer'}`;
     const n=[...document.querySelectorAll('.sheet')].filter(s=>getComputedStyle(s).display!=='none').length;
     $('count').textContent=`${n} Seiten`;
   };

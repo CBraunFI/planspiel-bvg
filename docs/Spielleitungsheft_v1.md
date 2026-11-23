@@ -1,87 +1,202 @@
 # Spielleitungs-Heft – Fachgebiet Nord-Ost
 
-Stand: 17.10.2026 · Regelstand v3.0 · zum Vorlesen und Nachschlagen während des Spiels
+Stand: 20.11.2026 · Regelstand v3.1 · zum Vorlesen und Nachschlagen während des Spiels
 
 ## Szenario (zu Beginn vorlesen)
 
 Ihr seid das Fachgebiet Nord-Ost: zwei Straßenbahnlinien, ein Betriebshof, 140 Leute. Seit Montag liegt die Vorstudie „Depot der Zukunft“ auf eurem Tisch, Abgabe in vier Wochen, Dr. Kessler aus dem Vorstand hat sie persönlich bestellt. Gleichzeitig läuft die Linie weiter: Frühschicht, Störungen, Dienstpläne, Presse. Fachgebiet Süd unter Frau Brandt hat Kapazität übrig und ein Auge auf euer Thema. Euer Vertrauen beim Vorstand ist solide, nicht mehr. Jede Woche ist eine Runde. Jede Runde ruft Dr. Kessler an.
 
-**Figuren der Welt:** Dr. Kessler (Vorstand, ruft jede Woche an) · Frau Brandt (Leitung Fachgebiet Süd, freundlich, merkt sich alles) · der Vorsitzende der Arbeitnehmervertretung (lächelt, hat immer einen Zettel) · die Redakteurin vom „Nahverkehr“.
+**Figuren der Welt:** Dr. Kessler (Vorstand, ruft jede Woche an) · Frau Brandt (Leitung Fachgebiet Süd, freundlich, merkt sich alles) · der Vorsitzende der Arbeitnehmervertretung (lächelt, hat immer einen Zettel) · die Redakteurin einer Fachzeitschrift.
+
+Vor dem Spiel wählt die Spielleitung die **Lage in Berlin** (siehe „Szenarien“). Ohne besondere Lage spielt ihr „Ganz normale Wochen“.
 
 ## Die Rollen (offene Seite und verdeckte Seite)
 
-| Rolle | Fähigkeit | Geheimes Ziel | Geheiminfo |
-|---|---|---|---|
-| Bereichsleitung | Hilfe von außen: 1 Chip, ein Wagnis wird um 1 leichter (1×/Runde) | Das Vertrauen des Vorstands darf nie unter 4 fallen | Dr. Kessler plant eine Umstrukturierung, falls die Vorstudie kippt. Nord-Ost würde unter Süd aufgehen |
-| Teamleitung Linie | Störung durchziehen: 2 Chips, ohne Wurf und ohne Nebenwirkung (1×/Spiel) | Jede Störung in der Runde lösen, in der sie kommt | Mitarbeitende:r hat ein Angebot von Frau Brandt aus Süd und hat es dir im Vertrauen gesagt |
-| Teamleitung Projekt | Projektschub: 2 Chips für +3 Projekt, ohne Nebenwirkung (1×/Spiel) | Das Projekt darf nie zwei Runden in Folge stehen bleiben | Frau Brandt will die Vorstudie nach Süd holen. Es gab schon ein Gespräch mit Dr. Kessler |
-| Mitarbeitende:r | Störungsbereitschaft: +2 auf Wagnisse bei Störungen (passiv) | Du hast ein Angebot aus Süd. Du bleibst, wenn du bis Ende Runde 3 zweimal „zu zweit“ gespielt hast. Sonst: Runde 4 nur ein Chip | Flurfunk: Süd hat gerade Kapazität übrig und sucht Aufgaben |
+Jede Rolle hat einen Schwerpunkt (+2 auf Wagnisse bei passenden Karten), eine Fähigkeit und einen Malus.
 
-## Eigenart-Karten (12 Stück, W12)
+| Rolle | Schwerpunkt | Fähigkeit | Malus | Geheimes Ziel | Geheiminfo |
+|---|---|---|---|---|---|
+| Bereichsleitung | +2 bei Politik | Hilfe von außen: 1 Chip, ein Wagnis wird um 1 leichter (1×/Runde) | Weit weg vom Gleis: Bei Störungen sind deine Wagnisse −1. | Das Vertrauen des Vorstands darf nie unter 4 fallen | Dr. Kessler plant eine Umstrukturierung, falls die Vorstudie kippt. Nord-Ost würde unter Süd aufgehen |
+| Teamleitung Linie | +2 bei Störung | Störung durchziehen: 2 Chips, ohne Wurf und ohne Nebenwirkung (1×/Spiel) | Der Tagesbetrieb geht vor: Projekt-Wagnisse sind bei dir −1. | Jede Störung in der Runde lösen, in der sie kommt | Mitarbeitende:r hat ein Angebot von Frau Brandt aus Süd und hat es dir im Vertrauen gesagt |
+| Teamleitung Projekt | +2 bei Chance | Projektschub: 2 Chips für +3 Projekt, ohne Nebenwirkung (1×/Spiel) | Du denkst in Arbeitspaketen: Bei Team-Karten sind deine Wagnisse −1. | Das Projekt darf nie zwei Runden in Folge stehen bleiben | Frau Brandt will die Vorstudie nach Süd holen. Es gab schon ein Gespräch mit Dr. Kessler |
+| Mitarbeitende:r | +2 bei Team | Störungsbereitschaft: +2 auf Wagnisse bei Störungen (passiv) | In der Vorstandsetage kennt dich keiner: Bei Politik-Karten sind deine Wagnisse −1. | Du hast ein Angebot aus Süd. Du bleibst, wenn du bis Ende Runde 3 zweimal „zu zweit“ gespielt hast. Sonst: Runde 4 nur ein Chip | Flurfunk: Süd hat gerade Kapazität übrig und sucht Aufgaben |
 
-Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit dem W12 aus. Doppelt gewürfelt: nochmal. Jede Eigenart ist eine Stärke, die zu weit geht: Bonus und Malus kommen aus derselben Eigenschaft. In der Reflexion fragt die Spielleitung: Wo hat dir deine Eigenart geholfen, wo hat sie dir geschadet?
+## Handlungen und ihre Preise
 
-| Nr. | Eigenart | Bonus | Malus | Stärke dahinter |
-|---|---|---|---|---|
-| 1 | **Kann nicht Nein sagen** „Klar mach ich das noch.“ | Wenn du hilfst, zählst du +3 statt +2. | Jedes zweite Helfen in einer Woche: ein Strich auf deinem Erschöpfungsmarker. | Hilfsbereitschaft |
-| 2 | **Perfektionist:in** „Das geht noch besser.“ | „Gründlich“ bringt dir Projekt +2, kostet dich aber einen Chip mehr. | „Schnell“ ist für dich gesperrt, und deine Wagnisse sind −1. | Qualitätsbewusstsein |
-| 3 | **Bauchmensch** „Wird schon.“ | Nach einem misslungenen Wagnis darfst du nachlegen: 1 Chip, Nachwurf mit denselben Boni (1× pro Woche). | Deine erste Handlung jeder Woche muss ein Wagnis sein. Und Begründen bringt dir nichts, du entscheidest ja aus dem Bauch. | Mut |
-| 4 | **Flurfunk-Antenne** „Ich hab da was gehört …“ | Du darfst die oberste Ereigniskarte ansehen (1× pro Woche, kostet keinen Zug). | Kommt genau diese Karte und bleibt liegen, kostet sie 1 Vertrauen extra: „Sie wussten es doch!“ | Neugier |
-| 5 | **Die Ruhe selbst** „Abwarten und Tee trinken.“ | Eine Karte darf liegen bleiben, ohne Vertrauen zu kosten (1× pro Woche, kostet keinen Zug). | Diese Karte wird dafür doppelt schwerer: Hürde +2 statt +1. | Gelassenheit |
-| 6 | **Folienkönig:in** „Ich hab da mal was vorbereitet.“ | Im Vorstands-Call darfst du statt der Bereichsleitung antworten, mit +2. | Bei Störungen sind deine Wagnisse −1. Im Leitstand helfen keine Folien. | Begeisterung |
-| 7 | **Delegier-Weltmeister:in** „Kannst du das mal eben übernehmen?“ | Du darfst einen Chip an jemanden weitergeben (1× pro Woche, ist ein Zug). | Sichere Wege auf Karten, die an dich adressiert sind, kosten dich 1 Chip mehr. | Führungsvermögen |
-| 8 | **Feierabend ist heilig** „Um vier ist Schluss.“ | Bleibt dir am Wochenende ein Chip übrig, nimmst du ihn mit in die nächste Woche. | Keine Überstunden, und aus dem Puffer nimmst du nichts. | Besonnenheit |
-| 9 | **Sinnsucher:in** „Aber wozu machen wir das eigentlich?“ | In der Reflexion schreibt ihr zwei Lernkarten statt einer. | Bei Störungen sind deine Wagnisse −1. Im Notfall ist keine Zeit für das Warum. | Sinnstiftung |
-| 10 | **Alter Hase** „Hab ich alles schon gesehen.“ | Bei Folgekarten, den Rechnungen von früher, sind deine Wagnisse +2. | Lernkarten wirken bei dir nicht, und bei Chancen sind deine Wagnisse −1. „Haben wir immer so gemacht.“ | Erfahrung |
-| 11 | **Zahlenmensch** „Haben Sie dafür eine Quelle?“ | Bei Politik-Karten sind deine Wagnisse +1. | Bei Team-Karten sind deine Wagnisse −2. Menschen sind keine Zellen. | Klarsicht |
-| 12 | **Kaffeeküchen-Diplomat:in** „Erst mal einen Kaffee.“ | Bei Team-Karten sind deine Wagnisse +2. | Bei Politik-Karten sind deine Wagnisse −1. Zu nett für die Vorstandsetage. | Menschengespür |
+Jede Ereigniskarte hat zwei bis vier Handlungen. Jede kostet 1, 2 oder 3 Chips: Der billige Weg hat eine Nebenwirkung, der mittlere kostet Zeit, das Vollprogramm (3 Chips) ist sauber und kostet die Woche. Dazu kommt meist ein Wagnis für 1 Chip, bei dem der Würfel entscheidet.
+
+Jede Handlung (außer dem Wagnis) hat eine **Art**. Eigenarten und Szenario verschieben den Preis je Art um einen Chip, nie unter 1 Chip:
+
+- **Selbst anpacken**
+- **Abgeben**
+- **Gespräch**
+- **Dienstweg**
+- **Hilfe holen**
+- **Vollprogramm**
+
+Wer sich helfen lässt („zu zweit“), lässt bei Handlungen ab 2 Chips einen Chip von der helfenden Person bezahlen. Eine Lernkarte spart ebenfalls einen Chip.
+
+## Eigenart-Karten (25 Stück)
+
+Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder zieht sie verdeckt vom gemischten Stapel. Doppelt gezogen: nochmal. Jede Eigenart ist eine Stärke, die zu weit geht: Bonus, Malus und Preise kommen aus derselben Eigenschaft. In der Reflexion fragt die Spielleitung: Wo hat dir deine Eigenart geholfen, wo hat sie dir geschadet?
+
+| Nr. | Eigenart | Bonus | Malus | Preise | Stärke dahinter |
+|---|---|---|---|---|---|
+| 1 | **Kann nicht Nein sagen** „Klar mach ich das noch.“ | Wenn du hilfst, zählst du +3 statt +2. | Jedes zweite Helfen in einer Woche: ein Strich auf deinem Erschöpfungsmarker. | Selbst anpacken −1 · Hilfe holen +1 | Hilfsbereitschaft |
+| 2 | **Perfektionist:in** „Das geht noch besser.“ | „Gründlich“ bringt dir Projekt +2, kostet dich aber einen Chip mehr. | „Schnell“ ist für dich gesperrt, und deine Wagnisse sind −1. | Vollprogramm −1 · Abgeben +1 | Qualitätsbewusstsein |
+| 3 | **Bauchmensch** „Wird schon.“ | Nach einem misslungenen Wagnis darfst du nachlegen: 1 Chip, Nachwurf mit denselben Boni (1× pro Woche). | Deine erste Handlung jeder Woche muss ein Wagnis sein. Und Begründen bringt dir nichts, du entscheidest ja aus dem Bauch. | Selbst anpacken −1 · Dienstweg +1 | Mut |
+| 4 | **Flurfunk-Antenne** „Ich hab da was gehört …“ | Du darfst die oberste Ereigniskarte ansehen (1× pro Woche, kostet keinen Zug). | Kommt genau diese Karte und bleibt liegen, kostet sie 1 Vertrauen extra: „Sie wussten es doch!“ | Hilfe holen −1 · Vollprogramm +1 | Neugier |
+| 5 | **Die Ruhe selbst** „Abwarten und Tee trinken.“ | Eine Karte darf liegen bleiben, ohne Vertrauen zu kosten (1× pro Woche, kostet keinen Zug). | Diese Karte wird dafür doppelt schwerer: Hürde +2 statt +1. | Dienstweg −1 · Selbst anpacken +1 | Gelassenheit |
+| 6 | **Folienkönig:in** „Ich hab da mal was vorbereitet.“ | Im Vorstands-Call darfst du statt der Bereichsleitung antworten, mit +2. | Bei Störungen sind deine Wagnisse −1. Im Leitstand helfen keine Folien. | Dienstweg −1 · Selbst anpacken +1 | Begeisterung |
+| 7 | **Delegier-Weltmeister:in** „Kannst du das mal eben übernehmen?“ | Du darfst einen Chip an jemanden weitergeben (1× pro Woche, ist ein Zug). | Selbst anpacken liegt dir nicht: Das kostet dich 1 Chip mehr. | Abgeben −1 · Selbst anpacken +1 | Führungsvermögen |
+| 8 | **Feierabend ist heilig** „Um vier ist Schluss.“ | Bleibt dir am Wochenende ein Chip übrig, nimmst du ihn mit in die nächste Woche. | Keine Überstunden, und aus dem Puffer nimmst du nichts. | Abgeben −1 · Vollprogramm +1 | Besonnenheit |
+| 9 | **Sinnsucher:in** „Aber wozu machen wir das eigentlich?“ | In der Reflexion schreibt ihr zwei Lernkarten statt einer. | Bei Störungen sind deine Wagnisse −1. Im Notfall ist keine Zeit für das Warum. | Gespräch −1 · Dienstweg +1 | Sinnstiftung |
+| 10 | **Alter Hase** „Hab ich alles schon gesehen.“ | Bei Folgekarten, den Rechnungen von früher, sind deine Wagnisse +2. | Lernkarten wirken bei dir nicht, und bei Chancen sind deine Wagnisse −1. „Haben wir immer so gemacht.“ | Selbst anpacken −1 · Hilfe holen +1 | Erfahrung |
+| 11 | **Zahlenmensch** „Haben Sie dafür eine Quelle?“ | Bei Politik-Karten sind deine Wagnisse +1. | Bei Team-Karten sind deine Wagnisse −2. Menschen sind keine Zellen. | Vollprogramm −1 · Gespräch +1 | Klarsicht |
+| 12 | **Kaffeeküchen-Diplomat:in** „Erst mal einen Kaffee.“ | Bei Team-Karten sind deine Wagnisse +2. | Bei Politik-Karten sind deine Wagnisse −1. Zu nett für die Vorstandsetage. | Gespräch −1 · Dienstweg +1 | Menschengespür |
+| 13 | **Krisenmodus** „Endlich passiert was.“ | Bei Störungen sind deine Wagnisse +2. | Bei Chancen sind deine Wagnisse −2. Ruhige Gelegenheiten langweilen dich. | Selbst anpacken −1 · Gespräch +1 | Entschlossenheit |
+| 14 | **Netzwerker:in** „Ich kenn da wen.“ | Bei Politik-Karten sind deine Wagnisse +1. | Jede Hilfe von außen merkt sich jemand: Holst du Süd, zählt die Schuld bei Süd doppelt. | Hilfe holen −1 · Selbst anpacken +1 | Beziehungspflege |
+| 15 | **Paragrafenreiter:in** „Steht so in der Dienstanweisung.“ | Der Dienstweg ist dein Revier. | Bei Team-Karten sind deine Wagnisse −1. Menschen lesen keine Anweisungen. | Dienstweg −1 · Gespräch +1 | Verlässlichkeit |
+| 16 | **Macher:in** „Nicht reden, machen.“ | Projekt-Wagnisse sind bei dir +1. | Bei Team-Karten sind deine Wagnisse −1. Wer redet, ist dir zu langsam. | Selbst anpacken −1 · Gespräch +1 | Tatkraft |
+| 17 | **Harmoniebedürftig** „Hauptsache, alle sind zufrieden.“ | Bei Team-Karten sind deine Wagnisse +1. | Bei Politik-Karten sind deine Wagnisse −2. Konflikte nach oben meidest du. | Gespräch −1 · Dienstweg +1 | Teamgeist |
+| 18 | **Kontrollfreak** „Ich schau da lieber nochmal drüber.“ | Das Vollprogramm kostet dich nur noch die halbe Nacht. | Aus der Hand geben fällt dir schwer: Abgeben und Hilfe holen kosten dich je 1 Chip mehr. | Vollprogramm −1 · Abgeben +1 · Hilfe holen +1 | Sorgfalt |
+| 19 | **Optimist:in** „Das wird super.“ | Bei Chancen sind deine Wagnisse +2, beim Projekt +1. | Bei Störungen −1, und Vorsorge findest du übertrieben. | Vollprogramm +1 | Zuversicht |
+| 20 | **Bedenkenträger:in** „Haben wir an alles gedacht?“ | Bei Folgekarten sind deine Wagnisse +1. | Bei Chancen −2, beim Projekt −1. Neues ist erst mal ein Risiko. | Vollprogramm −1 | Vorsicht |
+| 21 | **Einzelkämpfer:in** „Mach ich lieber selbst.“ | Allein bist du schnell. | Zu zweit zählt bei dir nur halb: Wer dir hilft, gibt nur +1, und Abgeben kostet dich 1 Chip mehr. | Selbst anpacken −1 · Abgeben +1 | Unabhängigkeit |
+| 22 | **Visionär:in** „Denken wir das mal größer.“ | Projekt-Wagnisse sind bei dir +2. | Bei Störungen sind deine Wagnisse −2. Das Klein-Klein ist nicht deins. | Dienstweg +1 | Weitblick |
+| 23 | **Immer erreichbar** „Ruf einfach an, auch nachts.“ | Bei Störungen sind deine Wagnisse +1. | Jede Überstunde bringt dir zwei Striche auf dem Erschöpfungsmarker. | Selbst anpacken −1 | Einsatzbereitschaft |
+| 24 | **Sparfuchs** „Geht das nicht günstiger?“ | Du findest immer einen Weg, das Vollprogramm billiger zu machen. | Fremde kosten Geld: Hilfe holen ist bei dir teurer, und Chancen sind dir verdächtig (−1). | Vollprogramm −1 · Hilfe holen +1 | Kostenbewusstsein |
+| 25 | **Klartext** „Das muss man doch mal sagen dürfen!“ | Bei Politik-Karten sind deine Wagnisse +2. | Bei Team-Karten −1. Nicht jeder verträgt deine Ehrlichkeit. | Dienstweg −1 · Gespräch +1 | Ehrlichkeit |
 
 ## Regeln, die die Spielleitung jede Woche ansagt
 
+- **Gruppenziel der Woche:** Zu Beginn jeder Woche gibt Dr. Kessler das Gruppenziel vor: **Linie X** (so viele Karten müssen in dieser Woche vom Tisch) und **Projekt Y** (so viele Felder Fortschritt). Die Spielleitung schreibt es groß auf die Zieltafel neben dem Brett. Standard: Woche 1: 2/+2 · Woche 2: 2/+2 · Woche 3: 3/+2 · Woche 4: 3/+2. Das Szenario kann andere Ziele setzen. Erreicht das Team beides, steigt das Vertrauen am Wochenende um 1.
 - **Priorität der Woche:** Zu Beginn jeder Woche ruft Dr. Kessler an und sagt, was zählt: Linie oder Projekt. Bei Priorität Linie kostet jede liegengebliebene Karte 3 statt 2 Vertrauen. Bei Priorität Projekt kostet Projektstillstand 2 statt 1, und ohne Projektfortschritt sinkt das Vertrauen um 1.
 - **Stillstand kostet:** Arbeitet in einer Woche niemand am Projekt: Projekt −1. Kümmert sich niemand um die Linie: Vertrauen −1.
-- **Kein sauberer Weg:** Jede Option auf jeder Karte hat einen Preis. Nur die Fähigkeiten der Rollen sind sauber.
+- **Jeder Weg hat seinen Preis:** Billige Handlungen haben Nebenwirkungen, das Vollprogramm kostet 3 Chips. Eigenarten und Szenario verschieben die Preise. Die Fähigkeiten der Rollen sind der günstigste saubere Weg.
 - **Chips sind Führungszeit:** drei pro Woche. Übrige Chips des Teams werden am Wochenende zu Puffer (zwei übrige = ein Puffer-Chip, höchstens zwei in der Schale, jeder darf nehmen). Wer keine Chips mehr hat, darf Überstunden machen: ein Chip jetzt, nächste Woche einer weniger, und ein Strich auf dem Erschöpfungsmarker. Beim dritten Strich fällt die Person eine Woche aus.
-- **Wagnis:** Die Hürde auf der Karte plus 1. Schwerpunkt +2, Begründung +1, Helfer +2, Lernkarte +1. Patzer bei der 1, Glanzwurf bei der 6 (Vertrauen +1, einmal pro Woche).
+- **Wagnis:** Die Hürde auf der Karte plus 1. Schwerpunkt +2, Begründung +1, Helfer +2, Lernkarte +1, dazu Rolle, Eigenart und Szenario je nach Kartentyp. Patzer bei der 1, Glanzwurf bei der 6 (Vertrauen +1, einmal pro Woche).
 - **Die Leisten hängen zusammen:** Erreicht das Projekt die Meilensteine 3 und 6, steigt das Vertrauen einmalig um 1 (Stern auf der Projektleiste umdrehen). Steht das Vertrauen bei 3 oder darunter, ist der Vorstand skeptisch: Projekt-Wagnisse −1, solange das so bleibt.
-- **Jede Karte zeigt ihren Preis:** Unten auf jeder Ereigniskarte steht, was sie kostet, wenn sie liegen bleibt. Wer sie erledigt, verhindert diesen Verlust. Im Simulator zeigt eine gestrichelte Markierung an der Vertrauensleiste die Prognose fürs Wochenende, und beim Überfahren eines Weges zeigt ein grüner Ring, wo ihr damit landet.
-- **Wochenabrechnung:** Nach der Eskalation liest die Spielleitung die Abrechnung vor: jede Bewegung auf einer Leiste mit ihrem Grund. Am echten Tisch führt sie dafür einen Abrechnungsblock.
+- **Ohne Stoppuhr:** In der Grundregel wird in Ruhe gespielt. Wer Tempo will, nimmt die 60-Sekunden-Sanduhr dazu (im Simulator: „Zugtimer“ in den Einstellungen).
+- **Wochenabrechnung:** Nach der Eskalation liest die Spielleitung die Abrechnung vor: jede Bewegung auf einer Leiste mit ihrem Grund, dazu das Gruppenziel, erreicht oder verfehlt.
 
 ## Spielmaterial der Brett- und Kartenfassung
 
-- Spielbrett: Wochenleiste (4 Wochen, mit Feldern für verdeckte Folgekarten und dem Telefon-Plättchen für die Priorität), Vertrauensleiste 0 bis 10 (Felder 1 bis 3 rot: Skepsis), Projektleiste 0 bis 8 (Anlauf, Kernarbeit, Abschluss, Sterne bei 3 und 6), Stapel- und Ablagefeld, Süd-Feld, Puffer-Schale
+- Spielbrett: Wochenleiste (4 Wochen, mit Gruppenziel je Woche, Feldern für verdeckte Folgekarten und dem Telefon-Plättchen für die Priorität), Vertrauensleiste 0 bis 10 (Felder 1 bis 3 rot: Skepsis), Projektleiste 0 bis 8 (Anlauf, Kernarbeit, Abschluss, Sterne bei 3 und 6), Süd-Feld, Puffer-Schale
+- Zieltafel (abwischbar) für das Gruppenziel der Woche
 - Zwei Spielfiguren für die Leisten
-- 22 Ereigniskarten, 9 Folgekarten (eigene Rückseite)
+- 30 Ereigniskarten, 9 Folgekarten (eigene Rückseite), 5 Szenario-Karten, 5 Szenario-Tafeln
 - Je Person: Tableau, Rollenkarte, Eigenart-Karte, verdeckte Zielkarte, zwei Ansagekarten (Linie, Projekt), Erschöpfungsmarker mit drei Feldern
 - 4 Projekt-Aktionskarten (Gründlich, Schnell, Süd einbinden, Wagnis)
-- 12 Eigenart-Karten, ein W12, zwei W6
+- 25 Eigenart-Karten, zwei W6 und der Prioritätswürfel
 - Chips (Führungszeit), Puffer-Chips, Süd-Marker, Plättchen: +1, −1, Schloss, Teetasse, Ohr, Mond
-- Blanko-Lernkarten, Abrechnungsblock, 60-Sekunden-Sanduhr
+- Blanko-Lernkarten, Abrechnungsblock, optional eine 60-Sekunden-Sanduhr
 
 ## Projektoptionen
 
 | Weg | Kosten | Folge | Ausgang |
 |---|---|---|---|
-| **Gründlich** · Sauber recherchiert, sauber geschrieben, und sonst diese Woche nichts. | 2 Chips (3 im Abschluss ab Projekt 6; Perfektionist:in je +1) | Projekt +1 (Perfektionist:in +2), Handelnde:r danach fertig für die Woche | Ein Kapitel steht. Du hast es ganz geschrieben, und sonst nichts. |
+| **Gründlich** · Sauber recherchiert, sauber geschrieben, und sonst diese Woche nichts. | 2 Chips (3 im Abschluss ab Projekt 6; Perfektionist:in je +1) | Projekt +1, danach fertig für die Woche | Ein Kapitel steht. Du hast es ganz geschrieben, und sonst nichts. |
 | **Schnell** · Erst mal etwas Vorzeigbares. | 1 Chip | Projekt +1, Folgekarte „Nacharbeit an der Vorstudie“ in 2 Wochen | Zehn Seiten in zwei Tagen. Sie sehen gut aus. |
 | **Süd einbinden** · Die haben Leute und Interesse. | 1 Chip | Projekt +1, Schuld bei Süd | Zwei Leute aus Süd schreiben mit. Frau Brandt bekommt den Entwurf in Kopie. |
-| **Wagnis** · Du setzt auf eine Idee, die entweder trägt oder nicht. | 1 Chip | Wurf gegen Projekt-Hürde 5/6/8 je Phase · Erfolg: Projekt +1 · Fehlschlag: Chip weg | Du schreibst die Idee auf und zeigst sie herum. |
+| **Wagnis** · Du setzt auf eine Idee, die entweder trägt oder nicht. | 1 Chip | Wurf gegen die Projekt-Hürde je Phase · Erfolg: Projekt +1 · Fehlschlag: Chip weg | Du schreibst die Idee auf und zeigst sie herum. |
 
-## Grundstapel (22 Karten)
+## Szenarien: die Lage in Berlin
+
+Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert den Stapel (eine eigene Szenario-Karte kommt in Woche 1 als erste, einige Karten werden früh eingemischt, andere fliegen raus), die Gruppenziele und gibt Sonderregeln für alle. Die Szenario-Tafel liegt offen neben dem Brett.
+
+### Staatsbesuch in Berlin
+
+*Vier Tage Sicherheitszonen, Kolonnen und Sperrungen. Der Vorstand will keine Schlagzeilen.*
+
+**Vorlesen:** Diese Woche kommt ein Staatsgast nach Berlin, vier Tage lang. Das Regierungsviertel ist Sicherheitszone, die Polizei sperrt kurzfristig, und eure Hauptlinie fährt mitten hindurch. Dr. Kessler sagt es knapp: „Die Welt schaut auf Berlin. Ich will keine Bilder von wartenden Fahrgästen.“
+
+**Sonderregeln:**
+- Alle Augen auf Berlin: Politik-Wagnisse sind für alle −1.
+- Die Behörden sind im Einsatzmodus: Der Dienstweg kostet 1 Chip weniger.
+- Projektziel 7 statt 8: Diese Woche gehört der Straße. Jede Politik-Karte, die liegen bleibt, kostet 1 Vertrauen extra.
+
+**Gruppenziele (Linie/Projekt):** W1 2/+1 · W2 3/+2 · W3 3/+2 · W4 3/+2 · Projektziel 7
+
+**Stapel:** zuerst „Kolonne quert die Linie“ (201); früh einmischen: Signalstörung im Berufsverkehr (13), Falschparker im Gleis (23), Großveranstaltung am Samstag (27), Zahlen in der Presse (9); heraus: Innovationsfonds ausgeschrieben (20), Pilot: digitaler Dienstplan (30), Erfahrene Kollegin zurück (12).
+
+### Pandemie in Berlin
+
+*Eine neue Welle. Personal fällt aus, Nähe wird zum Risiko, das Projekt muss trotzdem fertig werden.*
+
+**Vorlesen:** Eine neue Welle rollt durch die Stadt. Die Krankmeldungen verdoppeln sich, im Pausenraum sitzen alle mit Abstand, Besprechungen laufen per Video. Dr. Kessler: „Fahren hat Vorrang. Die Vorstudie bitte trotzdem.“
+
+**Sonderregeln:**
+- Abstand: Team-Wagnisse sind für alle −1.
+- Gespräche laufen per Video: Gespräch kostet 1 Chip mehr. Abgeben kostet 1 Chip weniger, aus der Ferne entscheiden alle mehr selbst.
+- Projektziel 7 statt 8. Jede Team-Karte, die liegen bleibt, kostet 1 Vertrauen extra.
+
+**Gruppenziele (Linie/Projekt):** W1 2/+1 · W2 2/+2 · W3 2/+2 · W4 3/+2 · Projektziel 7
+
+**Stapel:** zuerst „Die Hälfte der Werkstatt ist krank“ (202); früh einmischen: Krankheitswelle Frühschicht (2), Kündigung im Leitstand (15), Die Neue wird ausgegrenzt (17), Arbeitnehmervertretung fragt nach Überstunden (16); heraus: Besuch aus dem Vorstand (11), Interview-Anfrage Fachzeitschrift (19), Quereinstieg: freie Plätze (26).
+
+### Stromausfall in Berlin
+
+*Ein durchtrenntes Kabel legt den Nordosten lahm. Ohne Strom keine Straßenbahn.*
+
+**Vorlesen:** Bei Bauarbeiten ist ein Hochspannungskabel durchtrennt worden. Der Nordosten der Stadt hat keinen Strom, der Netzbetreiber spricht von Tagen. Eure Bahnen brauchen Fahrstrom. Dr. Kessler: „Sie halten die Leute mobil. Wie, ist Ihre Sache.“
+
+**Sonderregeln:**
+- Ohne Strom ist alles schwerer: Störungs-Wagnisse sind für alle −1.
+- Jede Hand zählt: Selbst anpacken kostet 1 Chip weniger. Das Vollprogramm kostet 1 Chip mehr, Notbetrieb ist teuer.
+- Projektziel 7 statt 8. Jede Störung, die liegen bleibt, kostet 1 Vertrauen extra.
+
+**Gruppenziele (Linie/Projekt):** W1 3/+1 · W2 3/+2 · W3 3/+2 · W4 4/+2 · Projektziel 7
+
+**Stapel:** zuerst „Unterwerk ohne Strom“ (203); früh einmischen: Oberleitungsschaden (1), Signalstörung im Berufsverkehr (13), Drei Bahnen in der Werkstatt (21), Hitzewelle (24); heraus: Interview-Anfrage Fachzeitschrift (19), Innovationsfonds ausgeschrieben (20), Freie Kapazität in Süd (10).
+
+### Fußball-Sommer
+
+*Ein Turnier, eine Fanmeile, Hunderttausende Gäste. Die Stadt feiert, die Linie fährt am Limit.*
+
+**Vorlesen:** Berlin ist Gastgeber eines großen Fußballturniers. Fanmeile, Public Viewing, Hunderttausende Gäste. Die Stimmung ist großartig, die Bahnen sind voll bis zum letzten Platz. Dr. Kessler: „Das ist unsere Visitenkarte. Und die Vorstudie ist die nächste.“
+
+**Sonderregeln:**
+- Rückenwind: Chance-Wagnisse sind für alle +1.
+- Alle helfen sich: Hilfe holen kostet 1 Chip weniger.
+- Jede Störung, die liegen bleibt, kostet 1 Vertrauen extra. Die Welt schaut zu.
+
+**Gruppenziele (Linie/Projekt):** W1 2/+2 · W2 3/+2 · W3 3/+2 · W4 3/+2
+
+**Stapel:** zuerst „Fanmeile verlegt“ (204); früh einmischen: Großveranstaltung am Samstag (27), Falschparker im Gleis (23), Video geht viral (29), Quereinstieg: freie Plätze (26); heraus: Arbeitnehmervertretung fragt nach Überstunden (16), Zentrale will Kennzahlen täglich (18), Zwei wollen in die Vorstudie (22).
+
+### Eiswinter
+
+*Zwei Wochen Frost, Eisregen, Schnee. Weichen frieren fest, Leute fallen aus.*
+
+**Vorlesen:** Der Wetterdienst sagt zwei Wochen Dauerfrost voraus, mit Eisregen zum Auftakt. Weichen frieren fest, Fahrdraht vereist, und wer morgens zur Frühschicht muss, rutscht auf dem Weg dahin. Dr. Kessler: „Winter ist kein Ausnahmezustand. Zeigen Sie das.“
+
+**Sonderregeln:**
+- Glatteis: Störungs-Wagnisse sind für alle −1.
+- Im Winter rückt das Team zusammen: Team-Wagnisse sind für alle +1.
+- Wer abgibt, schickt jemanden in die Kälte: Abgeben kostet 1 Chip mehr.
+- Projektziel 7 statt 8.
+
+**Gruppenziele (Linie/Projekt):** W1 2/+1 · W2 3/+2 · W3 3/+2 · W4 3/+2 · Projektziel 7
+
+**Stapel:** zuerst „Eisregen über Nacht“ (205); früh einmischen: Sturmwarnung (14), Krankheitswelle Frühschicht (2), Drei Bahnen in der Werkstatt (21), Lkw blockiert die Ausfahrt (3); heraus: Besuch aus dem Vorstand (11), Interview-Anfrage Fachzeitschrift (19), Pilot: digitaler Dienstplan (30).
+
+## Grundstapel (30 Karten)
 
 ### 1 · Oberleitungsschaden (Störung, an TL Linie, Wagnis-Hürde 6)
 
-**Vorlesen:** Dienstag, 6:40 Uhr. Die Leitstelle meldet: Auf dem Hauptabschnitt hängt die Oberleitung durch, ein Pantograph hat sie erwischt. Zwei Linien stehen, auf den Bahnsteigen wird es voll. Die Werkstatt braucht mindestens den Vormittag.
+**Vorlesen:** Dienstag, 6:40 Uhr. Die Leitstelle meldet: Auf dem Hauptabschnitt hängt die Oberleitung durch, ein Stromabnehmer hat sie erwischt. Zwei Linien stehen, an den Haltestellen wird es voll. Die Werkstatt braucht mindestens den Vormittag.
 
 **Rückfragen:** „Wie lange dauert die Reparatur?“ Bis mittags, wenn nichts dazwischenkommt. „Haben wir Busse?“ Drei, alle anderen sind im Umlauf.
 
 **Wenn sie liegen bleibt:** Der Ersatzverkehr läuft chaotisch, die Presse ruft an.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Ersatzverkehr aus eigener Kraft** · Alle verfügbaren Busse, die Schicht bleibt länger. | 2 Chips | erledigt, Folgekarte „Erschöpfte Schicht“ in 2 Wochen | Bis mittags fahren eure Busse im Pendel. Die Frühschicht geht um 15 Uhr nach Hause, nicht um 13. Niemand beschwert sich. Noch nicht. |
-| **Süd um Busse bitten** · Ein Anruf bei Frau Brandt, zwanzig Minuten später rollen fremde Busse. | 1 Chip | erledigt, Schuld bei Süd | Frau Brandt sagt sofort zu. „Gern. Wir helfen uns doch.“ Sie sagt es so, dass du es dir merkst. |
-| **Provisorium** · Der Werkstattmeister sagt, er kriegt das mit Draht und Klemmen hin. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Der Meister steht auf der Leiter und flucht leise. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Süd um Busse bitten** · Ein Anruf bei Frau Brandt, zwanzig Minuten später rollen fremde Busse. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Frau Brandt sagt sofort zu. „Gern. Wir helfen uns doch.“ Sie sagt es so, dass du es dir merkst. |
+| **Ersatzverkehr aus eigener Kraft** · Alle verfügbaren Busse, die Schicht bleibt länger. | Selbst anpacken | 2 Chips | erledigt, Folgekarte „Erschöpfte Schicht“ in 2 Wochen | Bis mittags fahren eure Busse im Pendel. Die Frühschicht geht um 15 Uhr nach Hause, nicht um 13. Niemand beschwert sich. Noch nicht. |
+| **Großeinsatz mit Fahrgastlenkung** · Busse, Leute an jeder Haltestelle, Durchsagen im Minutentakt. | Vollprogramm | 3 Chips | erledigt | An jeder Haltestelle steht jemand in Warnweste und erklärt den Weg. Am Abend schreibt ein Fahrgast: „So muss das laufen.“ |
+| **Provisorium** · Der Werkstattmeister sagt, er kriegt das mit Draht und Klemmen hin. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Der Meister steht auf der Leiter und flucht leise. |
 
 ### 2 · Krankheitswelle Frühschicht (Störung, an TL Linie, Wagnis-Hürde 5)
 
@@ -91,25 +206,26 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Überstunden häufen sich, die Arbeitnehmervertretung beschwert sich.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Mitarbeitende:r springt ein** · Doppelschicht, ohne Diskussion. | 1 Chip von Mitarbeitende:r | erledigt, Mitarbeitende:r diese Woche gebunden | Mitarbeitende:r nickt, holt den Kaffee und fährt. Für Hilfe bei anderen Dingen ist Mitarbeitende:r diese Woche nicht mehr da. |
-| **Dienstplan neu schneiden** · Zwei Stunden am Plan, dann passt es, und du bist den Tag los. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Um 11 Uhr steht der Plan. Du hast den Rest der Woche keine Zeit mehr für anderes. |
-| **Leiharbeit anfordern** · Die Agentur verspricht Leute bis mittags. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Die Agentur schickt zwei Leute, die den Betriebshof noch nie gesehen haben. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Mitarbeitende:r springt ein** · Doppelschicht, ohne Diskussion. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r nickt, holt den Kaffee und fährt. Für Hilfe bei anderen Dingen ist Mitarbeitende:r diese Woche nicht mehr da. |
+| **Fahrten streichen** · Jede vierte Fahrt fällt aus, angekündigt. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Fahrgastinformation meldet „verringertes Angebot“. Dr. Kessler bekommt die Übersicht. |
+| **Dienstplan neu schneiden** · Zwei Stunden am Plan, dann passt es, und du bist den Tag los. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Um 11 Uhr steht der Plan. Du hast den Rest der Woche keine Zeit mehr für anderes. |
+| **Leiharbeit anfordern** · Die Agentur verspricht Leute bis mittags. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Die Agentur schickt zwei Leute, die den Betriebshof noch nie gesehen haben. |
 
-### 3 · Hindernis auf der Strecke (Störung, an Mitarbeitende:r, Wagnis-Hürde 5)
+### 3 · Lkw blockiert die Ausfahrt (Störung, an Mitarbeitende:r, Wagnis-Hürde 5)
 
-**Vorlesen:** Ein Sattelzug hat sich beim Rangieren auf die Trasse am Depotausgang gestellt und kommt nicht mehr vor und nicht zurück. Der Fahrer telefoniert, die erste Bahn wartet, die zweite auch.
+**Vorlesen:** Ein Sattelzug hat sich beim Rangieren auf die Gleise am Depotausgang gestellt und kommt nicht mehr vor und nicht zurück. Der Fahrer telefoniert, die erste Bahn wartet, die zweite auch.
 
 **Rückfragen:** „Können wir ihn abschleppen?“ Nicht ohne Polizei. „Wie lange steht er?“ Bis jemand entscheidet.
 
 **Wenn sie liegen bleibt:** Verspätungen summieren sich über den ganzen Tag.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Selbst hinfahren** · Du regelst das vor Ort, bist dafür den Rest des Tages weg. | 1 Chip | erledigt, Handelnde:r danach fertig für die Woche | Du stehst eine Stunde neben dem Lkw und redest. Es funktioniert. Der Tag ist trotzdem weg. |
-| **Polizei und Abschleppdienst** · Offizieller Weg, dauert, und der Vorstand liest den Bericht. | 2 Chips | erledigt, Vertrauen -1 | Nach neunzig Minuten ist die Trasse frei. Der Vorfall steht im Tagesbericht, mit eurem Namen. |
-| **Durchwinken lassen** · Der Fahrer meint, er kommt da noch vorbei. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Die Bahn schiebt sich Zentimeter für Zentimeter am Lkw vorbei. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Selbst hinfahren** · Du regelst das vor Ort, bist dafür den Rest des Tages weg. | Selbst anpacken | 1 Chip | erledigt, danach fertig für die Woche | Du stehst eine Stunde neben dem Lkw und redest. Es funktioniert. Der Tag ist trotzdem weg. |
+| **Polizei und Abschleppdienst** · Offizieller Weg, dauert, und der Vorstand liest den Bericht. | Dienstweg | 2 Chips | erledigt, Vertrauen −1 | Nach neunzig Minuten ist die Ausfahrt frei. Der Vorfall steht im Tagesbericht, mit eurem Namen. |
+| **Durchwinken lassen** · Der Fahrer meint, er kommt da noch vorbei. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Die Bahn schiebt sich Zentimeter für Zentimeter am Lkw vorbei. |
 
 ### 4 · Zuständigkeit unklar (Team, an TL Projekt, Wagnis-Hürde 6)
 
@@ -119,11 +235,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Beide Teams warten jetzt demonstrativ aufeinander.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Machtwort: Planung übernimmt** · Entschieden. Die Werkstatt hat es gehört. | 1 Chip | erledigt, Folgekarte „Werkstatt zieht sich zurück“ in 1 Woche | Die Planung freut sich. Die Werkstatt sagt nichts, und das ist das Problem. |
-| **Beide an einen Tisch** · Ein Nachmittag Moderation, danach ziehen sie gemeinsam. | 2 Chips | erledigt, Projekt +1, nächste Woche 1 Chip weniger | Nach vier Stunden gibt es eine Aufgabenliste und einen Kuchen. Das Projekt macht einen Schritt. Deine nächste Woche ist schon halb verplant. |
-| **Laufen lassen** · Das klärt sich von selbst, sagst du. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Du schaust in zwei Tagen wieder nach. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Machtwort: Planung übernimmt** · Entschieden. Die Werkstatt hat es gehört. | Dienstweg | 1 Chip | erledigt, Folgekarte „Werkstatt zieht sich zurück“ in 1 Woche | Die Planung freut sich. Die Werkstatt sagt nichts, und das ist das Problem. |
+| **Beide an einen Tisch** · Ein Nachmittag Moderation, danach ziehen sie gemeinsam. | Gespräch | 2 Chips | erledigt, Projekt +1, nächste Woche 1 Chip weniger | Nach vier Stunden gibt es eine Aufgabenliste und einen Kuchen. Das Projekt macht einen Schritt. Deine nächste Woche ist schon halb verplant. |
+| **Rollen und Schnittstellen festlegen** · Ein Workshop, ein Papier, das alle unterschreiben. | Vollprogramm | 3 Chips | erledigt, Projekt +1 | Am Ende hängt eine Tabelle an der Wand: Wer macht was, wer entscheidet was. Zum ersten Mal schaut niemand weg. |
+| **Laufen lassen** · Das klärt sich von selbst, sagst du. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Du schaust in zwei Tagen wieder nach. |
 
 ### 5 · Spezialwissen überlastet (Team, an Mitarbeitende:r, Wagnis-Hürde 5)
 
@@ -133,11 +250,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Sie meldet sich für die nächste Woche ab.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Aus den anderen Projekten rausziehen** · Die anderen Bereiche sind nicht begeistert. | 1 Chip | erledigt, Vertrauen -1 | Zwei Bereichsleiter rufen bei Dr. Kessler an. Er ruft bei dir an. |
-| **Tandem bilden, Wissen übergeben** · Dauert, aber danach hängt nichts mehr an einer Person. | 2 Chips | erledigt, nächste Woche 1 Chip weniger, zählt für Mitarbeitende:r als „zu zweit“ | Mitarbeitende:r sitzt zwei Tage daneben und schreibt mit. Das kostet dich nächste Woche Zeit, aber das Wissen hat jetzt zwei Köpfe. |
-| **Sie schafft das schon** · Sie hat es bisher immer geschafft. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Folgekarte „Ausfall Spezialwissen“ in 1 Woche | Sie sagt: „Geht schon.“ Du glaubst ihr. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Aus den anderen Projekten rausziehen** · Die anderen Bereiche sind nicht begeistert. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Zwei Bereichsleiter rufen bei Dr. Kessler an. Er ruft bei dir an. |
+| **Tandem bilden, Wissen übergeben** · Dauert, aber danach hängt nichts mehr an einer Person. | Abgeben | 2 Chips | erledigt, nächste Woche 1 Chip weniger, zählt als „zu zweit“ | Mitarbeitende:r sitzt zwei Tage daneben und schreibt mit. Das kostet dich nächste Woche Zeit, aber das Wissen hat jetzt zwei Köpfe. |
+| **Prioritäten mit allen drei Projekten klären** · Drei Gespräche, ein gemeinsamer Plan für ihre Woche. | Gespräch | 2 Chips | erledigt, danach fertig für die Woche | Sie bekommt zwei freie Tage für euch. Du hast dafür die Woche am Telefon verbracht. |
+| **Sie schafft das schon** · Sie hat es bisher immer geschafft. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Ausfall Spezialwissen“ in 1 Woche | Sie sagt: „Geht schon.“ Du glaubst ihr. |
 
 ### 6 · Konflikt in der Schicht (Team, an TL Linie, Wagnis-Hürde 6)
 
@@ -147,11 +265,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Der Streit ist jetzt Thema im ganzen Depot.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Trennen: andere Dienste** · Schnell gelöst, aber alle reden darüber. | 1 Chip | erledigt, Folgekarte „Gerücht im Depot“ in 1 Woche | Die beiden sehen sich nicht mehr. Der Rest redet umso mehr. |
-| **Klärungsgespräch zu dritt** · Eine Stunde, in der niemand gern sitzt, und die dich den Tag kostet. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Nach einer Stunde Schweigen sagt einer von beiden den ersten ganzen Satz. Dein Tag ist danach vorbei. |
-| **Anweisung: Ihr fahrt zusammen** · Dienst ist Dienst. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Du schickst die Anweisung per Mail. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Trennen: andere Dienste** · Schnell gelöst, aber alle reden darüber. | Dienstweg | 1 Chip | erledigt, Folgekarte „Gerücht im Depot“ in 1 Woche | Die beiden sehen sich nicht mehr. Der Rest redet umso mehr. |
+| **Klärungsgespräch zu dritt** · Eine Stunde, in der niemand gern sitzt, und die dich den Tag kostet. | Gespräch | 2 Chips | erledigt, danach fertig für die Woche | Nach einer Stunde Schweigen sagt einer von beiden den ersten ganzen Satz. Dein Tag ist danach vorbei. |
+| **Mediation mit der Arbeitnehmervertretung** · Zwei Termine, eine Vereinbarung, alle Beteiligten am Tisch. | Vollprogramm | 3 Chips | erledigt | Die Vereinbarung passt auf eine Seite. Beide haben unterschrieben, und Tomasz von der Arbeitnehmervertretung erzählt es überall herum. |
+| **Anweisung: Ihr fahrt zusammen** · Dienst ist Dienst. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Du schickst die Anweisung per Mail. |
 
 ### 7 · Prioritätenverschiebung (Politik, an Bereichsleitung, Wagnis-Hürde 7)
 
@@ -161,11 +280,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Die Nachfrage kommt jetzt direkt aus dem Vorstandsbüro.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Zwischenstand liefern** · Ihr nehmt die Zeit aus der Vorstudie selbst. | 1 Chip | erledigt, Projekt -1 | Die Folien sind am Freitag fertig. Die Vorstudie ist eine Woche zurück. |
-| **Termin verhandeln** · Zwei Telefonate, ein Kompromiss, und ein Gefallen, den du schuldest. | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Dr. Kessler gibt dir eine Woche mehr. Dafür sitzt du nächste Woche in seinem Lenkungskreis. |
-| **Schöner Foliensatz** · Viel Form, wenig Inhalt. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Die Folien sind bunt. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Zwischenstand liefern** · Ihr nehmt die Zeit aus der Vorstudie selbst. | Dienstweg | 1 Chip | erledigt, Projekt −1 | Die Folien sind am Freitag fertig. Die Vorstudie ist eine Woche zurück. |
+| **Termin verhandeln** · Zwei Telefonate, ein Kompromiss, und ein Gefallen, den du schuldest. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Dr. Kessler gibt dir eine Woche mehr. Dafür sitzt du nächste Woche in seinem Lenkungskreis. |
+| **Zwischenstand, der trägt** · Ehrliche Zahlen, klare Risiken, eine Nacht Arbeit. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Dr. Kessler blättert nicht weiter als bis Folie vier. „Das reicht mir. Endlich mal jemand, der Risiken nennt.“ |
+| **Schöner Foliensatz** · Viel Form, wenig Inhalt. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Die Folien sind bunt. |
 
 ### 8 · Süd greift zu (Politik, an Bereichsleitung, Wagnis-Hürde 6)
 
@@ -175,11 +295,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Es gibt ein Meeting dazu, ohne euch.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Thema teilen** · Gemeinsame Vorstudie, halbe Kontrolle. | 1 Chip | erledigt, Projekt -1 | Frau Brandt ist sehr freundlich. Ein Kapitel der Vorstudie gehört jetzt Süd. |
-| **Vorstand einschalten** · Man merkt sich, wer eskaliert. | 2 Chips | erledigt, Vertrauen -1 | Dr. Kessler entscheidet für euch. Beim Rausgehen sagt er: „Das hätte ich gern nicht entscheiden müssen.“ |
-| **Direkt konfrontieren** · Ein Gespräch unter vier Augen. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -2 | Du gehst rüber nach Süd. Frau Brandt hat Kaffee gekocht. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Thema teilen** · Gemeinsame Vorstudie, halbe Kontrolle. | Hilfe holen | 1 Chip | erledigt, Projekt −1 | Frau Brandt ist sehr freundlich. Ein Kapitel der Vorstudie gehört jetzt Süd. |
+| **Vorstand einschalten** · Man merkt sich, wer eskaliert. | Dienstweg | 2 Chips | erledigt, Vertrauen −1 | Dr. Kessler entscheidet für euch. Beim Rausgehen sagt er: „Das hätte ich gern nicht entscheiden müssen.“ |
+| **Gegenpapier mit Fahrplan** · Ihr zeigt, wie weit ihr seid, und wann ihr liefert. | Vollprogramm | 3 Chips | erledigt | Euer Papier hat einen Zeitplan, ihres nicht. Dr. Kessler antwortet Frau Brandt mit einem Satz. |
+| **Direkt konfrontieren** · Ein Gespräch unter vier Augen. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Du gehst rüber nach Süd. Frau Brandt hat Kaffee gekocht. |
 
 ### 9 · Zahlen in der Presse (Politik, an Bereichsleitung, Wagnis-Hürde 6)
 
@@ -189,11 +310,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Die Kommunikation will bis heute Abend eine Stellungnahme.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Fehler eingestehen** · Kurze, ehrliche Stellungnahme. | 1 Chip | erledigt, Vertrauen -1 | Die Zeitung druckt deinen Satz. Dr. Kessler liest ihn beim Frühstück. |
-| **Zahlen aufbereiten und erklären** · Der Kontext stimmt die Geschichte, und kostet dich die Nacht. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Um zwei Uhr nachts ist die Stellungnahme fertig. Sie ist gut. Du bist es nicht mehr. |
-| **Aussitzen** · Morgen ist es eine alte Zeitung. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -2 | Du antwortest nicht. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Fehler eingestehen** · Kurze, ehrliche Stellungnahme. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Zeitung druckt deinen Satz. Dr. Kessler liest ihn beim Frühstück. |
+| **Zahlen aufbereiten und erklären** · Der Kontext stimmt die Geschichte, und kostet dich die Nacht. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Um zwei Uhr nachts ist die Stellungnahme fertig. Sie ist gut. Du bist es nicht mehr. |
+| **Redaktion auf den Betriebshof einladen** · Ein Rundgang, ein Gespräch mit dem Leitstand. | Gespräch | 2 Chips | erledigt, Folgekarte „Gerücht im Depot“ in 2 Wochen | Die Redakteurin schreibt einen zweiten Artikel, freundlicher. Im Depot fragt man sich, warum die Chefetage plötzlich Zeit für Journalisten hat. |
+| **Aussitzen** · Morgen ist es eine alte Zeitung. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Du antwortest nicht. |
 
 ### 10 · Freie Kapazität in Süd (Chance, an Mitarbeitende:r, Wagnis-Hürde 5)
 
@@ -203,10 +325,13 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Das Angebot verfällt.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Sauber einbinden** · Briefing, Aufgabenpaket, Ansprechpartner. Und Süd hat einen Fuß in der Tür. | 2 Chips | erledigt, Projekt +1, Schuld bei Süd | Die beiden aus Süd arbeiten gut. Sie berichten auch nach Süd. |
-| **Einfach machen lassen** · Die werden schon wissen, was zu tun ist. | 1 Chip | Wagnis · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Ihr schickt ihnen den Ordner. |
+**Wenn sie gelingt:** Die Kapazität aus Süd bringt das Projekt voran!
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Sauber einbinden** · Briefing, Aufgabenpaket, Ansprechpartner. Und Süd hat einen Fuß in der Tür. | Hilfe holen | 2 Chips | erledigt, Projekt +1, Schuld bei Süd | Die beiden aus Süd arbeiten gut. Sie berichten auch nach Süd. |
+| **Tausch vereinbaren** · Ihr nehmt die Hilfe und gebt Süd dafür ein Kapitel zum Gegenlesen. | Gespräch | 3 Chips | erledigt, Projekt +1 | Frau Brandt liest das Kapitel und schickt drei kluge Anmerkungen. Quitt. |
+| **Einfach machen lassen** · Die werden schon wissen, was zu tun ist. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Ihr schickt ihnen den Ordner. |
 
 ### 11 · Besuch aus dem Vorstand (Chance, an Bereichsleitung, Wagnis-Hürde 6)
 
@@ -216,10 +341,13 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Der Termin wird abgesagt.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Vorbereiten wie eine Prüfung** · Probelauf, Zahlen, Rundgang. Die Woche ist damit durch. | 2 Chips | erledigt, Vertrauen +2, Handelnde:r danach fertig für die Woche | Dr. Kessler bleibt zwei Stunden statt einer. Beim Gehen sagt er: „Weiter so.“ |
-| **Spontan zeigen** · Authentisch, sagst du. | 1 Chip | Wagnis · Erfolg: erledigt, Vertrauen +2 · Fehlschlag: Vertrauen -1 | Ihr geht einfach los. |
+**Wenn sie gelingt:** Dr. Kessler ist beeindruckt!
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Das Team führt** · Mitarbeitende:r zeigt den Betriebshof, du hältst dich zurück. | Abgeben | 2 Chips | erledigt, Vertrauen +1, zählt als „zu zweit“ | Mitarbeitende:r erklärt die Halle, als wäre es die eigene. Dr. Kessler fragt dich hinterher, wo du solche Leute herhast. |
+| **Vorbereiten wie eine Prüfung** · Probelauf, Zahlen, Rundgang. Die Woche ist damit durch. | Vollprogramm | 3 Chips | erledigt, Vertrauen +2, danach fertig für die Woche | Dr. Kessler bleibt zwei Stunden statt einer. Beim Gehen sagt er: „Weiter so.“ |
+| **Spontan zeigen** · Authentisch, sagst du. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Vertrauen +2 · Fehlschlag: Vertrauen −1 | Ihr geht einfach los. |
 
 ### 12 · Erfahrene Kollegin zurück (Chance, an TL Projekt, Wagnis-Hürde 5)
 
@@ -229,38 +357,43 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Sie wird einem anderen Projekt zugeteilt.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Stelle sichern** · Du gehst durch die Personalabteilung, bevor Süd es tut. Das kostet dich den Tag. | 2 Chips | erledigt, alle +1 Chip, Handelnde:r danach fertig für die Woche | Drei Unterschriften, ein Telefonat mit Süd, das kurz war. Sie fängt Montag an. |
-| **Mündlich zusagen** · Formalien später. | 1 Chip | Wagnis · Erfolg: erledigt, alle +1 Chip · Fehlschlag: Chip weg, Karte bleibt | Ihr gebt euch die Hand. |
+**Wenn sie gelingt:** Verstärkung! Alle bekommen einen Chip.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Über die Personalabteilung** · Formal sauber, dauert eine Woche, Süd ist schneller im Gespräch. | Dienstweg | 1 Chip | erledigt, alle +1 Chip, Schuld bei Süd | Sie fängt an. Beim Einstand erzählt sie, wie nett Frau Brandt am Telefon war. |
+| **Stelle sichern** · Du gehst durch die Personalabteilung, bevor Süd es tut. Das kostet dich den Tag. | Selbst anpacken | 2 Chips | erledigt, alle +1 Chip, danach fertig für die Woche | Drei Unterschriften, ein Telefonat mit Süd, das kurz war. Sie fängt Montag an. |
+| **Mündlich zusagen** · Formalien später. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, alle +1 Chip · Fehlschlag: Chip weg, Karte bleibt | Ihr gebt euch die Hand. |
 
 ### 13 · Signalstörung im Berufsverkehr (Störung, an TL Linie, Wagnis-Hürde 6)
 
-**Vorlesen:** 7:50 Uhr, Berufsverkehr. Das Stellwerk meldet Fehler auf zwei Abschnitten, die Signale fallen auf Rot. Die Züge fahren auf Sicht, Schrittgeschwindigkeit, und hinter jedem Zug wird die Lücke größer.
+**Vorlesen:** 7:50 Uhr, Berufsverkehr. Das Stellwerk meldet Fehler auf zwei Abschnitten, die Signale fallen auf Halt. Die Bahnen fahren auf Sicht, Schrittgeschwindigkeit, und hinter jeder Bahn wird die Lücke größer.
 
 **Rückfragen:** „Was sagt die Technik?“ Vielleicht ein Reset, vielleicht eine Platine. „Wie lange?“ Bei einem Reset zehn Minuten. Sonst der Tag.
 
 **Wenn sie liegen bleibt:** Der Rückstau reicht bis in die Innenstadt.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Betriebsleitung übernimmt den Funk** · Du sitzt den Vormittag in der Leitstelle. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Vier Stunden Funk. Die Züge kommen durch. Du nicht mehr zu viel anderem. |
-| **Takt ausdünnen und ankündigen** · Weniger Züge, aber verlässlich. | 1 Chip | erledigt, Vertrauen -1 | Jede zweite Fahrt fällt aus, angekündigt. Die Fahrgäste sind sauer, aber informiert. Dr. Kessler liest es in der Zeitung. |
-| **Reset vom Tisch aus** · Die Technik sagt, ein Neustart reicht meistens. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Jemand drückt den Knopf. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Takt ausdünnen und ankündigen** · Weniger Bahnen, aber verlässlich. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Jede zweite Fahrt fällt aus, angekündigt. Die Fahrgäste sind sauer, aber informiert. Dr. Kessler liest es in der Zeitung. |
+| **Leitstelle übernimmt den Funk** · Du sitzt den Vormittag in der Leitstelle. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Vier Stunden Funk. Die Bahnen kommen durch. Du nicht mehr zu viel anderem. |
+| **Technik von Süd anfordern** · Süd hat einen Stellwerksspezialisten im Haus. | Hilfe holen | 2 Chips | erledigt, Schuld bei Süd | Der Spezialist aus Süd tauscht die Platine in zwanzig Minuten. Er lässt seine Visitenkarte liegen. |
+| **Reset vom Tisch aus** · Die Technik sagt, ein Neustart reicht meistens. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Jemand drückt den Knopf. |
 
-### 14 · Unwetterwarnung (Störung, an Mitarbeitende:r, Wagnis-Hürde 5)
+### 14 · Sturmwarnung (Störung, an Mitarbeitende:r, Wagnis-Hürde 5)
 
 **Vorlesen:** Der Wetterdienst warnt für die Nacht vor Sturm, Stufe drei. Entlang der Nordstrecke stehen alte Pappeln. Beim letzten Sturm lagen drei davon auf den Gleisen, bis mittags.
 
 **Rückfragen:** „Wie sicher ist die Warnung?“ So sicher wie Wetter. „Was kostet Bereitschaft?“ Leute, die nachts wach sind.
 
-**Wenn sie liegen bleibt:** Drei Linien stehen bis in den Vormittag.
+**Wenn sie liegen bleibt:** Beide Linien stehen bis in den Vormittag.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Bereitschaft aufstocken** · Zwei Trupps mehr, Material vorgelagert, und morgen fehlen sie. | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Um drei Uhr nachts fällt die erste Pappel. Um vier ist die Strecke frei. Die Trupps schlafen den Tag. |
-| **Mitarbeitende:r übernimmt die Nacht** · Freiwillig, sagt Mitarbeitende:r. | 1 Chip von Mitarbeitende:r | erledigt, Mitarbeitende:r diese Woche gebunden | Mitarbeitende:r sitzt mit Thermoskanne im Bereitschaftswagen. Es wird eine lange Nacht. |
-| **Wird schon nicht so schlimm** · Die Warnungen sind oft übertrieben. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -2 | Ihr geht schlafen. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Mitarbeitende:r übernimmt die Nacht** · Freiwillig, sagt Mitarbeitende:r. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r sitzt mit Thermoskanne im Bereitschaftswagen. Es wird eine lange Nacht. |
+| **Bereitschaft aufstocken** · Zwei Trupps mehr, Material vorgelagert, und morgen fehlen sie. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Um drei Uhr nachts fällt die erste Pappel. Um vier ist die Strecke frei. Die Trupps schlafen den Tag. |
+| **Grünflächenamt und Feuerwehr vorab** · Ein Anruf beim Bezirk, Bäume sichern lassen, Feuerwehr informieren. | Dienstweg | 2 Chips | erledigt, Folgekarte „Erschöpfte Schicht“ in 1 Woche | Das Amt schickt einen Trupp, der Bezirk will einen Bericht. Eure Leute stehen trotzdem die halbe Nacht an der Strecke. |
+| **Wird schon nicht so schlimm** · Die Warnungen sind oft übertrieben. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Ihr geht schlafen. |
 
 ### 15 · Kündigung im Leitstand (Team, an TL Linie, Wagnis-Hürde 6)
 
@@ -270,11 +403,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Die Nachtschichten sind nicht mehr besetzt.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Nachbesetzung aus Süd** · Frau Brandt leiht jemanden aus, nicht umsonst. | 1 Chip | erledigt, Schuld bei Süd | Ab Montag sitzt ein Disponent aus Süd im Leitstand. Er ist gut. Er grüßt von Frau Brandt. |
-| **Intern ausbilden** · Jemand aus dem Team wächst rein, langsam. | 2 Chips | erledigt, Folgekarte „Einarbeitung frisst Zeit“ in 1 Woche | Ein Fahrer will in den Leitstand. Er kann es lernen. Es wird dauern. |
-| **Ausschreiben und warten** · Vielleicht meldet sich schnell jemand. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Die Anzeige ist online. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Nachbesetzung aus Süd** · Frau Brandt leiht jemanden aus, nicht umsonst. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Ab Montag sitzt ein Disponent aus Süd im Leitstand. Er ist gut. Er grüßt von Frau Brandt. |
+| **Intern ausbilden** · Jemand aus dem Team wächst rein, langsam. | Abgeben | 2 Chips | erledigt, Folgekarte „Einarbeitung frisst Zeit“ in 1 Woche | Ein Fahrer will in den Leitstand. Er kann es lernen. Es wird dauern. |
+| **Übergabe und Ausbildung zugleich** · Er lernt seinen Nachfolger vier Wochen lang selbst an. | Vollprogramm | 3 Chips | erledigt | Die letzten vier Wochen sitzen zwei am Pult. Beim Abschied sagt er: „Der kann das jetzt.“ |
+| **Ausschreiben und warten** · Vielleicht meldet sich schnell jemand. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Die Anzeige ist online. |
 
 ### 16 · Arbeitnehmervertretung fragt nach Überstunden (Team, an Bereichsleitung, Wagnis-Hürde 6)
 
@@ -284,11 +418,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Es gibt eine förmliche Beschwerde.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Zahlen offenlegen** · Die Liste ist nicht schön. | 1 Chip | erledigt, Vertrauen -1 | Die Arbeitnehmervertretung bedankt sich. Die Liste geht an die Personalabteilung, und von dort weiter nach oben. |
-| **Gespräch mit Arbeitnehmervertretung und Team** · Ursachen statt Zahlen, und eine Zusage, die dich bindet. | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Nach dem Gespräch gibt es einen Plan für weniger Überstunden. Du hast versprochen, ihn selbst zu überwachen. |
-| **Formal korrekt antworten** · Alles im Rahmen, steht im Brief. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Folgekarte „Gerücht im Depot“ in 1 Woche | Der Brief ist juristisch einwandfrei. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Zahlen offenlegen** · Die Liste ist nicht schön. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Arbeitnehmervertretung bedankt sich. Die Liste geht an die Personalabteilung, und von dort weiter nach oben. |
+| **Gespräch mit Arbeitnehmervertretung und Team** · Ursachen statt Zahlen, und eine Zusage, die dich bindet. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Nach dem Gespräch gibt es einen Plan für weniger Überstunden. Du hast versprochen, ihn selbst zu überwachen. |
+| **Abbauplan mit Personalabteilung** · Liste, Ursachen, Plan, Termine. Alles schriftlich. | Vollprogramm | 3 Chips | erledigt | Die Arbeitnehmervertretung liest den Plan zweimal und findet nichts. Das ist bei ihr ein Lob. |
+| **Formal korrekt antworten** · Alles im Rahmen, steht im Brief. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Gerücht im Depot“ in 1 Woche | Der Brief ist juristisch einwandfrei. |
 
 ### 17 · Die Neue wird ausgegrenzt (Team, an Mitarbeitende:r, Wagnis-Hürde 6)
 
@@ -298,11 +433,12 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Sie hat sich krankgemeldet.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Mitarbeitende:r nimmt sie unter die Fittiche** · Pausen, Fahrten, Fragen: Mitarbeitende:r ist dran. | 1 Chip von Mitarbeitende:r | erledigt, Mitarbeitende:r diese Woche gebunden | Mitarbeitende:r setzt sich in der Pause zu ihr. Beim dritten Mal setzen sich andere dazu. |
-| **Teamrunde: Rollen klären** · Unangenehm, wirksam, und du bist den Nachmittag los. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Eine Stunde Schweigen, dann sagt jemand, was alle denken. Danach ist es besser. Der Nachmittag ist weg. |
-| **Das renkt sich ein** · Jeder war mal neu. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Folgekarte „Die Neue kündigt“ in 1 Woche | Du wartest. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Mitarbeitende:r nimmt sie unter die Fittiche** · Pausen, Fahrten, Fragen: Mitarbeitende:r ist dran. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r setzt sich in der Pause zu ihr. Beim dritten Mal setzen sich andere dazu. |
+| **Teamrunde: Rollen klären** · Unangenehm, wirksam, und du bist den Nachmittag los. | Gespräch | 2 Chips | erledigt, danach fertig für die Woche | Eine Stunde Schweigen, dann sagt jemand, was alle denken. Danach ist es besser. Der Nachmittag ist weg. |
+| **Dienstwechsel fair regeln** · Eine Regel für die Touren, die für alle gilt. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Regel steht im Aushang. Die Schicht murrt und beschwert sich bei der Arbeitnehmervertretung, die es nach oben trägt. |
+| **Das renkt sich ein** · Jeder war mal neu. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Die Neue kündigt“ in 1 Woche | Du wartest. |
 
 ### 18 · Zentrale will Kennzahlen täglich (Politik, an Bereichsleitung, Wagnis-Hürde 6)
 
@@ -312,24 +448,28 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Die Zentrale fragt, warum nichts kommt.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Liefern, Assistenz abstellen** · Jemand tippt ab jetzt jeden Morgen Zahlen. | 1 Chip | erledigt, nächste Woche 1 Chip weniger | Jeden Morgen um halb neun sitzt jemand an der Vorlage. Die Zahlen stimmen. Die Zeit fehlt woanders. |
-| **Auf wöchentlich hochverhandeln** · Zwei Termine, gute Argumente, und die Zentrale merkt sich den Namen. | 2 Chips | erledigt, Vertrauen -1 | Wöchentlich reicht, sagt die Zentrale schließlich. Dr. Kessler hört, dass Nord-Ost „Diskussionsbedarf“ hatte. |
-| **Ignorieren** · Das versandet, denkst du. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -2 | Die Mail bleibt ungelesen. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Liefern, jemanden abstellen** · Mitarbeitende:r tippt ab jetzt jeden Morgen Zahlen. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Jeden Morgen um halb neun sitzt Mitarbeitende:r an der Vorlage. Die Zahlen stimmen. Die Zeit fehlt woanders. |
+| **Auf wöchentlich hochverhandeln** · Zwei Termine, gute Argumente, und die Zentrale merkt sich den Namen. | Gespräch | 2 Chips | erledigt, Vertrauen −1 | Wöchentlich reicht, sagt die Zentrale schließlich. Dr. Kessler hört, dass Nord-Ost „Diskussionsbedarf“ hatte. |
+| **Report automatisieren** · Ein Abend mit der Tabellenkalkulation, dann läuft es von allein. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Der Report kommt jeden Morgen um 8:59 Uhr, automatisch. Du hast dafür zwei Abende gebraucht, nicht einen. |
+| **Ignorieren** · Das versandet, denkst du. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Die Mail bleibt ungelesen. |
 
 ### 19 · Interview-Anfrage Fachzeitschrift (Chance, an Bereichsleitung, Wagnis-Hürde 6)
 
-**Vorlesen:** „Der Nahverkehr“ plant ein Heft über Betriebshöfe im Umbruch. Die Redakteurin hat von eurer Vorstudie gehört und will ein Interview, nächste Woche, mit Fotos. Dr. Kessler liest das Heft.
+**Vorlesen:** Eine Fachzeitschrift für Nahverkehr plant ein Heft über Betriebshöfe im Umbruch. Die Redakteurin hat von eurer Vorstudie gehört und will ein Interview, nächste Woche, mit Fotos. Dr. Kessler liest das Heft.
 
 **Rückfragen:** „Dürfen wir das?“ Mit Freigabe der Kommunikation. „Was, wenn es schiefgeht?“ Dann steht es gedruckt.
 
 **Wenn sie liegen bleibt:** Die Redaktion nimmt einen anderen Bereich.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Vorbereitet antworten** · Kernbotschaften, Freigabe, Fotos. Die Woche ist voll damit. | 2 Chips | erledigt, Projekt +1, Vertrauen +1, Handelnde:r danach fertig für die Woche | Das Interview ist gut. Die Vorstudie steht auf Seite 12, mit Foto. Die Woche ist trotzdem vorbei. |
-| **Spontan zusagen** · Du redest gern. | 1 Chip | Wagnis · Erfolg: erledigt, Projekt +1, Vertrauen +1 · Fehlschlag: Vertrauen -1 | Die Redakteurin kommt am Mittwoch. |
+**Wenn sie gelingt:** Der Artikel erscheint, und die Vorstudie steht drin.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Über die Kommunikation** · Freigabe, Sprachregelung, ein Termin. Sauber, aber blass. | Dienstweg | 2 Chips | erledigt, Vertrauen +1 | Der Artikel ist korrekt. Euer Name steht im dritten Absatz. |
+| **Vorbereitet antworten** · Kernbotschaften, Freigabe, Fotos. Die Woche ist voll damit. | Vollprogramm | 3 Chips | erledigt, Projekt +1, Vertrauen +1, danach fertig für die Woche | Das Interview ist gut. Die Vorstudie steht auf Seite 12, mit Foto. Die Woche ist trotzdem vorbei. |
+| **Spontan zusagen** · Du redest gern. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Projekt +1, Vertrauen +1 · Fehlschlag: Vertrauen −1 | Die Redakteurin kommt am Mittwoch. |
 
 ### 20 · Innovationsfonds ausgeschrieben (Chance, an TL Projekt, Wagnis-Hürde 6)
 
@@ -339,24 +479,28 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Frist verpasst.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Antrag schreiben** · Zwei Abende, eine gute Chance, und zwei Abende weniger für alles andere. | 2 Chips | erledigt, Projekt +2, nächste Woche 1 Chip weniger | Der Antrag geht um 23:58 Uhr raus. Drei Wochen später kommt die Zusage. |
-| **Kurzantrag** · Eine Seite, Daumen drücken. | 1 Chip | Wagnis · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Eine Seite, ein Klick. |
+**Wenn sie gelingt:** Der Antrag ist durch, das Projekt hat Rückenwind.
 
-### 21 · Drei Züge in der Werkstatt (Störung, an TL Linie, Wagnis-Hürde 6)
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Gemeinsamer Antrag mit Süd** · Zwei Fachgebiete, ein Antrag, doppelte Chance, halber Ruhm. | Hilfe holen | 1 Chip | erledigt, Projekt +1, Schuld bei Süd | Der Antrag geht durch. Auf dem Bescheid steht Süd zuerst. |
+| **Antrag schreiben** · Zwei Abende, eine gute Chance, und zwei Abende weniger für alles andere. | Selbst anpacken | 2 Chips | erledigt, Projekt +2, nächste Woche 1 Chip weniger | Der Antrag geht um 23:58 Uhr raus. Drei Wochen später kommt die Zusage. |
+| **Kurzantrag** · Eine Seite, Daumen drücken. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Eine Seite, ein Klick. |
 
-**Vorlesen:** Drei Züge stehen gleichzeitig in der Werkstatt, zwei mit Radschäden, einer mit einem Kurzschluss. Die Reserve ist aufgebraucht. Ab morgen fehlen im Berufsverkehr zwei Umläufe.
+### 21 · Drei Bahnen in der Werkstatt (Störung, an TL Linie, Wagnis-Hürde 6)
 
-**Rückfragen:** „Wann sind die Züge zurück?“ Einer Donnerstag, die anderen nächste Woche. „Hat Süd Reserve?“ Süd hat immer Reserve.
+**Vorlesen:** Drei Bahnen stehen gleichzeitig in der Werkstatt, zwei mit Radschäden, eine mit einem Kurzschluss. Die Reserve ist aufgebraucht. Ab morgen fehlen im Berufsverkehr zwei Umläufe.
+
+**Rückfragen:** „Wann sind die Bahnen zurück?“ Eine Donnerstag, die anderen nächste Woche. „Hat Süd Reserve?“ Süd hat immer Reserve.
 
 **Wenn sie liegen bleibt:** Im Berufsverkehr fallen Fahrten aus.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Reserve aus Süd** · Zwei Züge geliehen, Rückgabe unklar. | 1 Chip | erledigt, Schuld bei Süd | Zwei Züge mit dem Logo von Süd fahren auf euren Linien. Alle sehen es. |
-| **Umlauf neu planen** · Mit weniger Fahrzeugen den vollen Takt halten. Die Planer sind danach durch. | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Der neue Umlauf hält. Die Planung hat zwei Nächte durchgearbeitet und nimmt nächste Woche frei. |
-| **Fahren, bis es knallt** · Die Werkstatt wird schon fertig. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Folgekarte „Zug mit Fahrgästen im Tunnel“ in 1 Woche | Ihr fahrt mit dem, was da ist. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Reserve aus Süd** · Zwei Bahnen geliehen, Rückgabe unklar. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Zwei Bahnen mit dem Kennzeichen von Süd fahren auf euren Linien. Alle sehen es. |
+| **Umlauf neu planen** · Mit weniger Fahrzeugen den vollen Takt halten. Die Planer sind danach durch. | Abgeben | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Der neue Umlauf hält. Die Planung hat zwei Nächte durchgearbeitet und nimmt nächste Woche frei. |
+| **Werkstatt im Dreischichtbetrieb** · Sonderschichten, Teile per Kurier, du koordinierst. | Vollprogramm | 3 Chips | erledigt | Donnerstag sind zwei Bahnen zurück, Freitag die dritte. Der Werkstattmeister bekommt einen Kuchen. |
+| **Fahren, bis es knallt** · Die Werkstatt wird schon fertig. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Bahn mit Fahrgästen liegen geblieben“ in 1 Woche | Ihr fahrt mit dem, was da ist. |
 
 ### 22 · Zwei wollen in die Vorstudie (Team, an TL Projekt, Wagnis-Hürde 6)
 
@@ -366,28 +510,152 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Beide fahren Dienst nach Vorschrift.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Beide reinholen** · Das Projekt freut sich, die Linie wird dünn. | 1 Chip | erledigt, Projekt +1, Vertrauen -1 | Die Vorstudie bekommt zwei kluge Köpfe. Die Planung in der Linie arbeitet ab jetzt zu zweit statt zu viert. |
-| **Eine Person, klar begründet** · Ein Gespräch, in dem jemand enttäuscht wird, und das dich Kraft kostet. | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Eine geht ins Projekt, eine bleibt. Die, die bleibt, sagt: „Verstehe ich.“ Sie meint es nicht so. |
-| **Entscheidung vertagen** · Nächste Woche, versprochen. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Ihr vertagt. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Beide reinholen** · Das Projekt freut sich, die Linie wird dünn. | Selbst anpacken | 1 Chip | erledigt, Projekt +1, Vertrauen −1 | Die Vorstudie bekommt zwei kluge Köpfe. Die Planung in der Linie arbeitet ab jetzt zu zweit statt zu viert. |
+| **Eine Person, klar begründet** · Ein Gespräch, in dem jemand enttäuscht wird, und das dich Kraft kostet. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Eine geht ins Projekt, eine bleibt. Die, die bleibt, sagt: „Verstehe ich.“ Sie meint es nicht so. |
+| **Rotation: beide im Wechsel** · Ein Plan, der allen etwas gibt und keinem alles. | Vollprogramm | 3 Chips | erledigt, Projekt +1 | Jede ist zwei Tage im Projekt, drei in der Linie. Es ist kompliziert. Es funktioniert. |
+| **Entscheidung vertagen** · Nächste Woche, versprochen. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Ihr vertagt. |
 
+### 23 · Falschparker im Gleis (Störung, an Mitarbeitende:r, Wagnis-Hürde 5)
+
+**Vorlesen:** Kurz nach acht, Hauptstraße. Ein Lieferwagen steht mit zwei Rädern im Gleisbereich, Warnblinker an, der Fahrer ist weg. Die Bahn steht davor und klingelt. Hinter ihr steht die nächste.
+
+**Rückfragen:** „Wo ist der Fahrer?“ Liefert irgendwo im dritten Stock. „Wer darf abschleppen?“ Die Polizei, auf Anforderung.
+
+**Wenn sie liegen bleibt:** Hinter der Bahn stauen sich vier weitere.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Abschleppen lassen** · Anruf bei der Polizei, Formular, warten. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Nach fünfzig Minuten hängt der Lieferwagen am Haken. In der Abendschau sieht man eure Bahnen in einer langen Reihe. |
+| **Mitarbeitende:r sucht den Fahrer** · Klingeln, fragen, rufen. Irgendwer weiß, wo er ist. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r findet ihn im Hinterhof. Er fährt weg, ohne sich zu entschuldigen. |
+| **Umleiten und Fahrgäste umsteigen lassen** · Kurzwende, Durchsagen, Leute an den Haltestellen. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Die Bahnen wenden an der Kurzwende, die Fahrgäste laufen zweihundert Meter. Du stehst den Vormittag am Funk. |
+| **Mit Schwung vorbei** · Der Fahrer meint, es passt, wenn er ganz langsam fährt. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Zwei Zentimeter. Vielleicht drei. |
+
+### 24 · Hitzewelle (Störung, an TL Linie, Wagnis-Hürde 6)
+
+**Vorlesen:** Dritter Tag über 35 Grad. In drei Bahnen ist die Klimaanlage ausgefallen, im Fahrerstand sind es 41 Grad. Das Personal fragt, ob es eine Hitzeregel gibt. Es gibt eine, von 2019, niemand findet sie.
+
+**Rückfragen:** „Können wir die Bahnen rausnehmen?“ Dann fehlen Fahrten. „Was sagt die Werkstatt?“ Kältemittel kommt Donnerstag.
+
+**Wenn sie liegen bleibt:** Ein Fahrgast kollabiert, das Video ist im Netz.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Bahnen rausnehmen** · Lieber weniger Fahrten als Kollaps im Fahrerstand. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Drei Umläufe fallen aus. Die Fahrgastinformation schreibt „wegen technischer Störung“. Alle wissen, dass es die Hitze ist. |
+| **Wasser und kurze Pausen** · Mitarbeitende:r fährt mit dem Kühlwagen die Endhaltestellen ab. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r verteilt Wasser an jeder Endhaltestelle. Die Fahrer:innen winken. Der Tag ist für Mitarbeitende:r damit voll. |
+| **Hitzeplan für das ganze Fachgebiet** · Pausen, Wasser, Umlauftausch, Werkstatt-Priorität. Mit allen abgestimmt. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Der Hitzeplan hängt am Donnerstag in jedem Pausenraum. Die Zentrale fragt, ob ihr ihn für alle Fachgebiete freigebt. |
+| **Durchhalten bis Donnerstag** · Noch zwei Tage, dann kommt das Kältemittel. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Ihr hofft auf ein Gewitter. |
+
+### 25 · Senat fragt nach Taktverdichtung (Politik, an Bereichsleitung, Wagnis-Hürde 6)
+
+**Vorlesen:** Ein Brief aus der Senatsverwaltung für Mobilität, über den Vorstand an euch: Ab Herbst wünscht man sich auf eurer Hauptlinie den 5-Minuten-Takt. „Ist das machbar? Antwort bis Monatsende.“ Ihr habt nicht genug Fahrpersonal für den heutigen Takt.
+
+**Rückfragen:** „Müssen wir Ja sagen?“ Nein. „Was passiert bei Nein?“ Das steht dann auch in einem Brief.
+
+**Wenn sie liegen bleibt:** Der Senat fragt jetzt direkt beim Vorstand nach.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Zusagen** · Ja, machbar. Wie, klärt ihr später. | Dienstweg | 1 Chip | erledigt, Folgekarte „Erschöpfte Schicht“ in 2 Wochen | Der Senat bedankt sich. Dr. Kessler auch. Der Dienstplaner schaut dich lange an. |
+| **Ehrlich absagen** · Mit Begründung: zu wenig Personal. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Absage ist sachlich. Dr. Kessler muss sie im nächsten Gespräch mit dem Senat erklären. |
+| **Machbarkeitsplan mit Bedingungen** · Ja, wenn: zwölf Fahrer:innen mehr, zwei Bahnen mehr. Durchgerechnet. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Der Senat liest die Bedingungen und lädt euch zu einem Gespräch ein. Dr. Kessler sagt: „So geht Verhandeln.“ |
+| **Ein Telefonat mit dem Referenten** · Du kennst da wen. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Du wählst die Durchwahl. |
+
+### 26 · Quereinstieg: freie Plätze (Chance, an TL Linie, Wagnis-Hürde 5)
+
+**Vorlesen:** Die Fahrschule meldet: Im Quereinsteiger-Kurs ab Montag sind vier Plätze frei. Wer sie bis Freitag belegt, bekommt die Leute in acht Wochen. Süd hat schon zwei angemeldet.
+
+**Rückfragen:** „Wer kommt in Frage?“ Ihr habt drei Bewerbungen auf dem Tisch. „Was kostet das?“ Paten aus eurer Schicht.
+
+**Wenn sie liegen bleibt:** Die Plätze gehen an andere Fachgebiete.
+
+**Wenn sie gelingt:** Vier neue Fahrer:innen ab nächstem Monat!
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Plätze belegen, Mitarbeitende:r wird Pate** · Drei Bewerbungen, ein Pate. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, alle +1 Chip, Mitarbeitende:r gebunden | Drei neue Leute in acht Wochen. Mitarbeitende:r hat ab jetzt jeden Dienstag eine Fahrstunde. |
+| **Auswahl und Patenprogramm** · Gespräche mit allen Bewerbungen, Paten aus jeder Schicht. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1, alle +1 Chip | Vier Plätze belegt, vier Paten gefunden. Die Fahrschule fragt, wie ihr das so schnell geschafft habt. |
+| **Einfach anmelden** · Die Fahrschule wird schon sortieren. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, alle +1 Chip · Fehlschlag: Chip weg, Karte bleibt | Drei Namen in ein Formular. |
+
+### 27 · Großveranstaltung am Samstag (Störung, an TL Linie, Wagnis-Hürde 6)
+
+**Vorlesen:** Die Polizei schickt die Sperrpläne für den Stadtlauf am Samstag: Eure Hauptlinie ist von 7 bis 18 Uhr unterbrochen. 40.000 Läufer:innen, doppelt so viele Zuschauer:innen. Die Pläne kommen vier Tage vorher.
+
+**Rückfragen:** „Gibt es eine Umleitung?“ Eine Kurzwende und einen Bus-Ersatz. „Wer plant das?“ Noch niemand.
+
+**Wenn sie liegen bleibt:** Fahrgäste stranden an gesperrten Haltestellen.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Standard-Umleitung** · Die vom letzten Jahr. Passt schon. | Dienstweg | 1 Chip | erledigt, Folgekarte „Gerücht im Depot“ in 1 Woche | Die Umleitung vom letzten Jahr hat eine Haltestelle, die es nicht mehr gibt. Im Depot wird gelacht. |
+| **Busse von Süd** · Süd stellt den Ersatzverkehr, ihr die Umleitung. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Der Ersatzverkehr läuft. Auf jedem Bus steht „Süd“. |
+| **Eigenes Sonderkonzept** · Neue Umleitung, Ersatzbusse, Leute an den Haltestellen. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Am Samstag funktioniert alles. Du warst die ganze Woche damit beschäftigt. |
+| **Spontan vor Ort entscheiden** · Der Leitstand regelt das am Tag. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Samstag, 6:45 Uhr, der Leitstand ist voll besetzt. |
+
+### 28 · Übergriff auf eine Fahrerin (Team, an Mitarbeitende:r, Wagnis-Hürde 6)
+
+**Vorlesen:** Nachts an der Endhaltestelle: Ein betrunkener Fahrgast hat eine Fahrerin angegriffen, sie ist leicht verletzt und krankgeschrieben. In der Spätschicht ist die Stimmung gekippt. Zwei sagen, sie fahren die letzte Runde nicht mehr allein.
+
+**Rückfragen:** „Gibt es Sicherheitspersonal?“ Auf Anforderung, nicht für jede Fahrt. „Wie geht es ihr?“ Ruf sie an.
+
+**Wenn sie liegen bleibt:** Die Spätschicht verlangt Begleitschutz, sonst fährt sie nicht.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Sicherheitsdienst anfordern** · Für die letzten Fahrten, zwei Wochen lang. | Hilfe holen | 1 Chip | erledigt, Vertrauen −1 | Der Sicherheitsdienst fährt mit. Die Rechnung geht nach oben, mit der Frage, ob das dauerhaft ist. |
+| **Anrufen und hinfahren** · Du rufst sie an, und dann fährst du die letzte Runde selbst mit. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Sie sagt am Telefon, es geht schon. Nachts sitzt du neben dem Fahrerstand. Die Schicht sieht es. |
+| **Schichtversammlung mit Sicherheitskonzept** · Alle reden, dann ein Plan mit Arbeitnehmervertretung und Sicherheit. | Vollprogramm | 3 Chips | erledigt, zählt als „zu zweit“ | Die Versammlung dauert zwei Stunden. Am Ende gibt es Notrufknöpfe, feste Begleitzeiten und einen Plan, den die Schicht selbst geschrieben hat. |
+| **Aushang und Hinweis** · Ein Aushang mit der Notrufnummer. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Erschöpfte Schicht“ in 1 Woche | Der Aushang hängt neben dem Kaffeeautomaten. |
+
+### 29 · Video geht viral (Politik, an Bereichsleitung, Wagnis-Hürde 6)
+
+**Vorlesen:** Ein Video, 40 Sekunden, seit gestern Abend 300.000 Mal gesehen: Eine Rollstuhlfahrerin an der Haltestelle, die Rampe kommt nicht, die Bahn fährt weiter. Die Kommentare sind laut. Die Wahrheit ist komplizierter: Die Rampe war defekt, gemeldet seit zwei Wochen.
+
+**Rückfragen:** „War der Fahrer schuld?“ Nicht nur. „Was will die Kommunikation?“ Eine Antwort bis Mittag.
+
+**Wenn sie liegen bleibt:** Der Fahrgastverband fordert eine Entschuldigung vom Vorstand.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Pressemitteilung über die Kommunikation** · Bedauern, Prüfung, Standardtext. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Mitteilung ist korrekt und klingt wie eine Mitteilung. Die Kommentare werden nicht leiser. |
+| **Den Fahrer schützen** · Du stellst dich vor ihn: Die Rampe war gemeldet. | Gespräch | 2 Chips | erledigt, Folgekarte „Gerücht im Depot“ in 1 Woche | Das Depot rechnet es dir hoch an. Oben fragt man, warum eine gemeldete Rampe zwei Wochen defekt war. |
+| **Entschuldigen und reparieren** · Anruf bei der Fahrgästin, Rampen-Check in der ganzen Flotte, öffentlich. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Die Rollstuhlfahrerin postet ein Foto mit dir an der reparierten Rampe. Der Fahrgastverband lobt euch. Das kommt nicht oft vor. |
+| **Nicht reagieren** · In drei Tagen kommt das nächste Video. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Ihr wartet auf das nächste Video. |
+
+### 30 · Pilot: digitaler Dienstplan (Chance, an TL Projekt, Wagnis-Hürde 6)
+
+**Vorlesen:** Die IT ruft an: Sie sucht ein Fachgebiet, das die neue Dienstplan-App testet, sechs Wochen, ab sofort. Tauschbörse für Dienste, Krankmeldung per Klick. Für die Vorstudie wäre das ein Geschenk. Für die Schicht erst mal Arbeit.
+
+**Rückfragen:** „Will die Schicht das?“ Die Jüngeren schon. „Was sagt die Arbeitnehmervertretung?“ Sie will gefragt werden.
+
+**Wenn sie liegen bleibt:** Der Pilot geht nach Süd.
+
+**Wenn sie gelingt:** Der Pilot läuft, und die Vorstudie hat ein Kapitel mehr.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Zusagen und loslegen** · Die IT kommt Montag, die Schicht erfährt es Montag. | Selbst anpacken | 1 Chip | erledigt, Projekt +1, Folgekarte „Gerücht im Depot“ in 1 Woche | Die App läuft. Im Pausenraum heißt es, die Chefetage teste jetzt Apps an Menschen. |
+| **Mit Arbeitnehmervertretung und Schicht** · Erst fragen, dann zusagen. | Gespräch | 2 Chips | erledigt, Projekt +1, nächste Woche 1 Chip weniger | Die Schicht stimmt zu, mit zwei Bedingungen. Die Gespräche ziehen sich in die nächste Woche. |
+| **Pilot mit Auswertung für die Vorstudie** · Gemeinsamer Plan, Messpunkte, ein Kapitel für die Vorstudie. | Vollprogramm | 3 Chips | erledigt, Projekt +2, danach fertig für die Woche | Nach zwei Wochen gibt es die ersten Zahlen: 30 Prozent weniger Telefonate im Leitstand. Das Kapitel schreibt sich fast von allein. |
+| **Die IT macht das schon** · Ihr sagt zu, die IT kümmert sich. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Die IT schickt eine Einladung mit 14 Anhängen. |
 
 ## Folgekarten (kommen nur über Entscheidungen)
 
 ### 101 · Erschöpfte Schicht (Störung, an TL Linie, Wagnis-Hürde 6)
 
-**Vorlesen:** Die Überstunden vom Oberleitungsschaden sind nicht vergessen. Drei Krankmeldungen in der Frühschicht, kurze Zündschnüre im Pausenraum, ein Fahrer hat am Steuer geweint. Das Team ist leer.
+**Vorlesen:** Die Überstunden der letzten Wochen sind nicht vergessen. Drei Krankmeldungen in der Frühschicht, kurze Zündschnüre im Pausenraum, ein Fahrer hat am Steuer geweint. Das Team ist leer.
 
 **Rückfragen:** „Ist das unsere Schuld?“ Ja. „Was hilft?“ Zeit, die ihr nicht habt.
 
 **Wenn sie liegen bleibt:** Zwei Fahrer:innen fallen länger aus.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Freizeitausgleich** · Alle bekommen ihre Stunden zurück, jetzt, und der Plan wird dünn. | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Eine Woche lang fährt die Frühschicht mit Mindestbesetzung. Es geht gerade so. |
-| **Durchhalten** · Noch zwei Wochen, dann wird es ruhiger. | 1 Chip | erledigt, Vertrauen -1 | Die Schicht hält durch. Die Arbeitnehmervertretung schreibt an Dr. Kessler. |
-| **Motivationsrede** · Kaffee und Kuchen im Pausenraum. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Du stellst dich in den Pausenraum. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Durchhalten** · Noch zwei Wochen, dann wird es ruhiger. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Schicht hält durch. Die Arbeitnehmervertretung schreibt an Dr. Kessler. |
+| **Freizeitausgleich** · Alle bekommen ihre Stunden zurück, jetzt, und der Plan wird dünn. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Eine Woche lang fährt die Frühschicht mit Mindestbesetzung. Es geht gerade so. |
+| **Entlastung mit Süd** · Süd übernimmt zwei Umläufe für eine Woche. | Hilfe holen | 2 Chips | erledigt, Schuld bei Süd | Die Frühschicht hat drei freie Tage. Süd hat zwei Umläufe mehr und erzählt es gern. |
+| **Motivationsrede** · Kaffee und Kuchen im Pausenraum. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Du stellst dich in den Pausenraum. |
 
 ### 102 · Werkstatt zieht sich zurück (Team, an TL Projekt, Wagnis-Hürde 6)
 
@@ -397,11 +665,11 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Die Werkstatt hat die Mitarbeit an der Vorstudie offiziell beendet.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Zurückholen** · Du gehst hin und hörst dir alles an. Das dauert. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Zwei Stunden in der Halle, der Meister redet, du hörst zu. Am Ende sagt er: „Na gut.“ |
-| **Ohne sie weiter** · Das Projekt verliert Wissen. | 1 Chip | erledigt, Projekt -1 | Das Depot-Kapitel wird vom Schreibtisch aus geschrieben. Man merkt es. |
-| **Mail an alle** · Appell an den Teamgeist. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Projekt -1 | Die Mail hat drei Absätze. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Ohne sie weiter** · Das Projekt verliert Wissen. | Selbst anpacken | 1 Chip | erledigt, Projekt −1 | Das Depot-Kapitel wird vom Schreibtisch aus geschrieben. Man merkt es. |
+| **Zurückholen** · Du gehst hin und hörst dir alles an. Das dauert. | Gespräch | 2 Chips | erledigt, danach fertig für die Woche | Zwei Stunden in der Halle, der Meister redet, du hörst zu. Am Ende sagt er: „Na gut.“ |
+| **Mail an alle** · Appell an den Teamgeist. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Projekt −1 | Die Mail hat drei Absätze. |
 
 ### 103 · Ausfall Spezialwissen (Störung, an Mitarbeitende:r, Wagnis-Hürde 7)
 
@@ -411,11 +679,11 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Ein Teilsystem steht still.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Externe holen** · Teuer, schnell, fremd, und der Vorstand fragt, warum ihr das nicht selbst könnt. | 2 Chips | erledigt, Vertrauen -1 | Ein Ingenieurbüro kommt am Dienstag. Die Rechnung geht nach oben. |
-| **Projekt pausieren** · Die Vorstudie wartet, bis jemand sich eingearbeitet hat. | 1 Chip | erledigt, Projekt -1 | Zwei Leute aus dem Projekt lesen die Doku von 2019. |
-| **Handbuch und Hoffnung** · Es gibt eine Doku von 2019. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Ihr blättert. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Projekt pausieren** · Die Vorstudie wartet, bis jemand sich eingearbeitet hat. | Abgeben | 1 Chip | erledigt, Projekt −1 | Zwei Leute aus dem Projekt lesen die Doku von 2019. |
+| **Externe holen** · Teuer, schnell, fremd, und der Vorstand fragt, warum ihr das nicht selbst könnt. | Hilfe holen | 2 Chips | erledigt, Vertrauen −1 | Ein Ingenieurbüro kommt am Dienstag. Die Rechnung geht nach oben. |
+| **Handbuch und Hoffnung** · Es gibt eine Doku von 2019. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Ihr blättert. |
 
 ### 104 · Gerücht im Depot (Politik, an Bereichsleitung, Wagnis-Hürde 6)
 
@@ -425,11 +693,11 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Das Gerücht hat Dr. Kessler erreicht.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Offen ansprechen** · Du stellst dich in die Kantine. | 1 Chip | erledigt, Vertrauen -1 | Du sagst, was du gehört hast, und fragst, was dran ist. Es wird still. Dann redet jemand. Dr. Kessler hört von der „Krisensitzung“. |
-| **Rundgang und Gespräche** · Drei Tage, viele Einzelgespräche, kaum Schreibtisch. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Drei Tage Pausenräume, Werkstatt, Leitstand. Am Ende weißt du mehr als vorher. Der Schreibtisch ist voll. |
-| **Aussitzen** · Gerüchte sterben von allein. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Du sagst nichts. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Offen ansprechen** · Du stellst dich in die Kantine. | Gespräch | 1 Chip | erledigt, Vertrauen −1 | Du sagst, was du gehört hast, und fragst, was dran ist. Es wird still. Dann redet jemand. Dr. Kessler hört von der „Krisensitzung“. |
+| **Rundgang und Gespräche** · Drei Tage, viele Einzelgespräche, kaum Schreibtisch. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Drei Tage Pausenräume, Werkstatt, Leitstand. Am Ende weißt du mehr als vorher. Der Schreibtisch ist voll. |
+| **Aussitzen** · Gerüchte sterben von allein. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Du sagst nichts. |
 
 ### 105 · Einarbeitung frisst Zeit (Team, an TL Linie, Wagnis-Hürde 5)
 
@@ -439,11 +707,11 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Fehler in der Disposition, zwei Ausfälle.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Mitarbeitende:r wird Pate** · Mitarbeitende:r erklärt, wie der Laden läuft. | 1 Chip von Mitarbeitende:r | erledigt, Mitarbeitende:r diese Woche gebunden | Mitarbeitende:r sitzt neben ihm, drei Wochen, und erklärt jede Entscheidung zweimal. |
-| **Selbst einarbeiten** · Du sitzt daneben, und sonst nirgends. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Du bist im Leitstand. Alles andere wartet. |
-| **Learning by doing** · Er wird es schon merken. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Er sitzt allein am Pult. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Mitarbeitende:r wird Pate** · Mitarbeitende:r erklärt, wie der Laden läuft. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r sitzt neben ihm, drei Wochen, und erklärt jede Entscheidung zweimal. |
+| **Selbst einarbeiten** · Du sitzt daneben, und sonst nirgends. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Du bist im Leitstand. Alles andere wartet. |
+| **Learning by doing** · Er wird es schon merken. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Er sitzt allein am Pult. |
 
 ### 106 · Die Neue kündigt (Team, an Mitarbeitende:r, Wagnis-Hürde 7)
 
@@ -453,25 +721,25 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Sie ist weg, die Schicht ist unterbesetzt.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Halten: Gespräch und Zusage** · Du versprichst, dass sich etwas ändert, und meinst es. Das bindet dich. | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Sie zieht die Kündigung zurück. Du hast versprochen, selbst hinzuschauen. Das wirst du jetzt müssen. |
-| **Gehen lassen** · Manche passen nicht. | 1 Chip | erledigt, Vertrauen -1 | Sie geht. Die Schicht fährt mit einer Person weniger, und Dr. Kessler fragt nach der Fluktuation. |
-| **Prämie anbieten** · Geld hilft, manchmal. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -1 | Du nennst eine Zahl. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Gehen lassen** · Manche passen nicht. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Sie geht. Die Schicht fährt mit einer Person weniger, und Dr. Kessler fragt nach der Fluktuation. |
+| **Halten: Gespräch und Zusage** · Du versprichst, dass sich etwas ändert, und meinst es. Das bindet dich. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Sie zieht die Kündigung zurück. Du hast versprochen, selbst hinzuschauen. Das wirst du jetzt müssen. |
+| **Prämie anbieten** · Geld hilft, manchmal. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Du nennst eine Zahl. |
 
-### 107 · Zug mit Fahrgästen im Tunnel (Störung, an TL Linie, Wagnis-Hürde 7)
+### 107 · Bahn mit Fahrgästen liegen geblieben (Störung, an TL Linie, Wagnis-Hürde 7)
 
-**Vorlesen:** Es hat geknallt. Ein Zug, der nicht in die Werkstatt durfte, steht im Tunnel unter dem Fluss, 200 Fahrgäste, Notlicht, kein Handyempfang. Die ersten Fotos sind trotzdem schon draußen.
+**Vorlesen:** Es hat geknallt. Eine Bahn, die nicht in die Werkstatt durfte, steht auf der Flussbrücke, 200 Fahrgäste, Türen zu, die Lüftung aus. Die ersten Fotos sind schon draußen.
 
-**Rückfragen:** „Gefahr für die Leute?“ Nein, nur Dunkelheit und Wut. „Wie lange bis zum Schleppzug?“ Vierzig Minuten.
+**Rückfragen:** „Gefahr für die Leute?“ Nein, nur Hitze und Wut. „Wie lange bis zum Abschleppfahrzeug?“ Vierzig Minuten.
 
-**Wenn sie liegen bleibt:** Bilder aus dem Tunnel sind in den Nachrichten.
+**Wenn sie liegen bleibt:** Bilder aus der Bahn sind in den Nachrichten.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Evakuierung, alle Mann** · Alles, was Beine hat, in den Tunnel. | 3 Chips | erledigt, Handelnde:r danach fertig für die Woche | Nach zwanzig Minuten gehen die Fahrgäste zu Fuß mit Taschenlampen zur Station. Sie klatschen sogar. Das Fachgebiet ist den Tag über leer. |
-| **Warten auf den Schleppzug** · Vierzig Minuten im Dunkeln. | 1 Chip | erledigt, Vertrauen -2 | Vierzig Minuten. Die Fotos aus dem Tunnel laufen am Abend in den Nachrichten. |
-| **Fahrer versucht Neustart** · Manchmal geht es wieder. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Vertrauen -2 | Der Fahrer dreht den Schlüssel. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Warten auf das Abschleppfahrzeug** · Vierzig Minuten mit geschlossenen Türen. | Dienstweg | 1 Chip | erledigt, Vertrauen −2 | Vierzig Minuten. Die Fotos aus der Bahn laufen am Abend in den Nachrichten. |
+| **Evakuierung, alle Mann** · Alles, was Beine hat, auf die Brücke. | Vollprogramm | 3 Chips | erledigt, danach fertig für die Woche | Nach zwanzig Minuten gehen die Fahrgäste begleitet über den Gleisweg zur Haltestelle. Sie klatschen sogar. Das Fachgebiet ist den Tag über leer. |
+| **Fahrer versucht Neustart** · Manchmal geht es wieder. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Der Fahrer dreht den Schlüssel. |
 
 ### 108 · Nacharbeit an der Vorstudie (Team, an TL Projekt, Wagnis-Hürde 6)
 
@@ -481,11 +749,11 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Der Fehler ist Dr. Kessler aufgefallen.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Nacharbeiten** · Diesmal gründlich, und diese Woche nichts anderes. | 2 Chips | erledigt, Handelnde:r danach fertig für die Woche | Das Kapitel wird neu geschrieben. Es ist jetzt gut. Die Woche ist vorbei. |
-| **So lassen** · Ein Kapitel fliegt raus. | 1 Chip | erledigt, Projekt -1 | Das Kapitel wird gestrichen. Die Vorstudie ist dünner. |
-| **Fußnote** · Eine Einschränkung im Kleingedruckten. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Projekt -1 | Ihr setzt eine Fußnote. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **So lassen** · Ein Kapitel fliegt raus. | Dienstweg | 1 Chip | erledigt, Projekt −1 | Das Kapitel wird gestrichen. Die Vorstudie ist dünner. |
+| **Nacharbeiten** · Diesmal gründlich, und diese Woche nichts anderes. | Vollprogramm | 2 Chips | erledigt, danach fertig für die Woche | Das Kapitel wird neu geschrieben. Es ist jetzt gut. Die Woche ist vorbei. |
+| **Fußnote** · Eine Einschränkung im Kleingedruckten. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Projekt −1 | Ihr setzt eine Fußnote. |
 
 ### 109 · Süd will mitreden (Politik, an TL Projekt, Wagnis-Hürde 6)
 
@@ -495,16 +763,92 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 
 **Wenn sie liegen bleibt:** Süd präsentiert eure Vorstudie als gemeinsame.
 
-| Weg | Kosten | Folge | Ausgang (vorlesen) |
-|---|---|---|---|
-| **Mitreden lassen** · Ein Kapitel geht in fremde Hände. | 1 Chip | erledigt, Projekt -1 | Das Deckblatt hat jetzt zwei Logos. |
-| **Freundlich abgrenzen** · Dank ja, Mitsprache nein. | 2 Chips | erledigt, Vertrauen -1 | Frau Brandt sagt: „Natürlich.“ Am Abend telefoniert sie mit Dr. Kessler. |
-| **Gegenangebot** · Ihr helft Süd beim nächsten Mal. | 1 Chip | Wagnis · Erfolg: erledigt · Fehlschlag: Projekt -1 | Du bietest einen Tausch an. |
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Mitreden lassen** · Ein Kapitel geht in fremde Hände. | Hilfe holen | 1 Chip | erledigt, Projekt −1 | Das Deckblatt hat jetzt zwei Logos. |
+| **Freundlich abgrenzen** · Dank ja, Mitsprache nein. | Gespräch | 2 Chips | erledigt, Vertrauen −1 | Frau Brandt sagt: „Natürlich.“ Am Abend telefoniert sie mit Dr. Kessler. |
+| **Gegenangebot** · Ihr helft Süd beim nächsten Mal. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Projekt −1 | Du bietest einen Tausch an. |
 
+## Szenario-Karten (je Szenario eine)
+
+### 201 · Kolonne quert die Linie (Politik, an Bereichsleitung, Wagnis-Hürde 6)
+
+**Vorlesen:** Das Lagezentrum der Polizei ruft an: Um 14 Uhr fährt die Kolonne des Staatsgasts vom Hotel zum Kanzleramt. Eure Hauptlinie wird an drei Kreuzungen für jeweils zwanzig Minuten gesperrt. Mehr wird nicht verraten. Es ist 12:05 Uhr.
+
+**Rückfragen:** „Dürfen wir es ankündigen?“ Nur „Behinderungen“, keine Uhrzeit. „Wie oft noch?“ Jeden Tag, solange der Besuch dauert.
+
+**Wenn sie liegen bleibt:** Fahrgäste stehen an gesperrten Haltestellen, die Presse hat Bilder.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Nach Vorschrift sperren** · Bahnen stehen lassen, wo die Polizei es sagt. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Bahnen stehen zwanzig Minuten an jeder Kreuzung. Die Abendschau zeigt volle Haltestellen. |
+| **Verbindungsperson ins Lagezentrum** · Mitarbeitende:r sitzt bei der Polizei und funkt jede Sperrung durch. | Abgeben | 2 Chips (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r funkt im Minutentakt. Die Bahnen warten an den Haltestellen statt auf der Kreuzung. |
+| **Sonderfahrplan für die Besuchstage** · Kurzwenden, Busbrücke, Fahrgastinfo, mit Polizei abgestimmt. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Der Sonderfahrplan hält. Das Protokoll schickt ein Dankesschreiben, über den Vorstand. |
+| **Durchfahren, solange es geht** · Die Polizei ist ja noch nicht da. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Die erste Bahn fährt über die Kreuzung, als die Motorräder kommen. |
+
+### 202 · Die Hälfte der Werkstatt ist krank (Team, an TL Linie, Wagnis-Hürde 6)
+
+**Vorlesen:** Die Welle ist jetzt in der Werkstatt angekommen: sieben von vierzehn krank, die anderen arbeiten in zwei getrennten Gruppen, damit es nicht alle trifft. Die Prüffristen laufen trotzdem.
+
+**Rückfragen:** „Dürfen wir Fristen verlängern?“ Mit Antrag bei der Aufsicht. „Und die anderen Fachgebiete?“ Haben dasselbe Problem.
+
+**Wenn sie liegen bleibt:** Zwei Bahnen müssen wegen überzogener Fristen abgestellt werden.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Fristverlängerung beantragen** · Antrag bei der Aufsicht, Begründung Pandemie. | Dienstweg | 1 Chip | erledigt, Folgekarte „Bahn mit Fahrgästen liegen geblieben“ in 2 Wochen | Die Aufsicht genehmigt vier Wochen. Danach wird es eng. |
+| **Wartung nach Dringlichkeit** · Ihr macht nur, was die Bahnen auf der Strecke hält. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Die Liste hat drei Farben. Grün wird verschoben, und du gehst sie jeden Morgen mit dem Meister durch. |
+| **Getrennte Teams und Leih-Mechaniker** · Feste Schichten, zwei Teams, Hilfe vom Hersteller. | Vollprogramm | 3 Chips | erledigt | Zwei Teams, die sich nie begegnen, plus zwei Mechaniker vom Hersteller. Nach zwei Wochen sind die Fristen wieder grün. |
+| **Die Gesunden machen es** · Wer da ist, schafft das schon. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Erschöpfte Schicht“ in 1 Woche | Sieben Leute, vierzehn Aufgaben. |
+
+### 203 · Unterwerk ohne Strom (Störung, an TL Linie, Wagnis-Hürde 7)
+
+**Vorlesen:** Seit 9:12 Uhr ist der Nordosten dunkel: Ampeln aus, Läden zu, und das Unterwerk Nord liefert keinen Strom mehr. Auf zwei Abschnitten stehen Bahnen mit Fahrgästen. Der Netzbetreiber sagt: „Heute Abend, vielleicht.“
+
+**Rückfragen:** „Gibt es Notstrom?“ Für den Leitstand, nicht für die Oberleitung. „Funk?“ Geht, solange die Akkus halten.
+
+**Wenn sie liegen bleibt:** Die Bahnen stehen bis zum Abend, Fahrgäste laufen über die Gleise.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Bahnen räumen, Busse auf die Strecke** · Alles, was rollt und keinen Fahrdraht braucht. | Selbst anpacken | 1 Chip | erledigt, Folgekarte „Erschöpfte Schicht“ in 1 Woche | Zwanzig Busse pendeln bis in die Nacht. Die Fahrer:innen auch. |
+| **Süd schickt Busse und Leute** · Süd hat Strom und freie Fahrer:innen. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Die Busse aus Süd sind in vierzig Minuten da. Frau Brandt ruft abends an und fragt, ob alles gut gegangen ist. |
+| **Notbetrieb mit Krisenstab** · Leitstand, Netzbetreiber, Polizei, Fahrgastinfo an einem Tisch. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Um 18 Uhr fließt der Strom wieder, und eure Bahnen fahren in zwanzig Minuten an. Der Krisenstab wird in der Zentrale zum Vorbild. |
+| **Auf den Netzbetreiber warten** · Die kriegen das schon wieder hin. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Ihr wartet. Die Akkus im Funk werden schwächer. |
+
+### 204 · Fanmeile verlegt (Störung, an Mitarbeitende:r, Wagnis-Hürde 6)
+
+**Vorlesen:** Wegen eines Unwetters an der alten Stelle zieht die Fanmeile für das Viertelfinale an den Park an eurer Endhaltestelle. Anpfiff 21 Uhr, erwartet werden 60.000 Menschen. Nach Abpfiff wollen alle gleichzeitig nach Hause.
+
+**Rückfragen:** „Wie viele passen in eine Bahn?“ 250, wenn alle freundlich sind. „Wer steuert die Massen?“ Die Polizei, wenn ihr euch einig seid.
+
+**Wenn sie liegen bleibt:** Die Haltestelle wird wegen Überfüllung von der Polizei gesperrt.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Verstärkerfahrten, so viele es gibt** · Jede freie Bahn, jede:r freie Fahrer:in, ab 22:30 Uhr. | Selbst anpacken | 1 Chip | erledigt, Folgekarte „Erschöpfte Schicht“ in 1 Woche | Bahnen im Drei-Minuten-Takt bis zwei Uhr nachts. Die Spätschicht fährt durch. |
+| **Fans auf Süd verteilen** · Süd fährt die andere Seite des Parks an. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Die Hälfte der Fans fährt mit Süd. Die Lokalzeitung lobt „die gute Zusammenarbeit im Süden“. |
+| **Lenkungskonzept mit Polizei und Veranstalter** · Absperrgitter, Wartezonen, Durchsagen, Personal an jeder Tür. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Nach Abpfiff läuft alles in Wellen. Um 0:40 Uhr ist der Park leer, und niemand musste über ein Gitter steigen. |
+| **Wird schon** · Fans sind geduldig, wenn ihr Team gewinnt. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Das Spiel geht in die Verlängerung. |
+
+### 205 · Eisregen über Nacht (Störung, an Mitarbeitende:r, Wagnis-Hürde 6)
+
+**Vorlesen:** 4:30 Uhr, minus drei Grad, Eisregen seit Mitternacht. Die Oberleitung hat eine Eisschicht, die Stromabnehmer funken, drei Weichen im Depot sind festgefroren. Die erste Bahn soll um 4:50 Uhr raus.
+
+**Rückfragen:** „Haben wir Enteiser?“ Ein Fahrzeug, es steht in Süd. „Weichenheizung?“ An zwei von drei Weichen.
+
+**Wenn sie liegen bleibt:** Die Linien fahren bis mittags nicht, Fahrgäste stürzen an Haltestellen.
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Mitarbeitende:r hackt die Weichen frei** · Mit Schaufel, Salz und Gasbrenner. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r steht zwei Stunden im Eisregen. Um 6:40 Uhr fährt die erste Bahn. |
+| **Enteiser aus Süd holen** · Süd hat das Fahrzeug, ihr habt das Problem. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Der Enteiser aus Süd fährt die Strecke zweimal ab. Frau Brandt lässt fragen, ob ihr euch nicht selbst einen anschaffen wollt. |
+| **Winterdienst mit Leerfahrten** · Leerfahrten im Viertelstundentakt die ganze Nacht, Weichen mit Heizlüftern. | Vollprogramm | 3 Chips | erledigt | Die Leerfahrten halten den Draht frei. Um 4:50 Uhr fährt die erste Bahn, pünktlich. |
+| **Langsam anfahren und hoffen** · Mit wenig Strom bricht das Eis vielleicht. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Der Stromabnehmer knistert. |
 
 ## Vorstands-Call: Fragen von Dr. Kessler
 
-4 Rollen, eine Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6. Fragen nach Spielstand wählen:
+Die Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6. Fragen nach Spielstand wählen:
 
 - „Warum stehen noch Karten offen, obwohl Sie vier Leute haben?“
 - „Wer hat entschieden, die Störung liegen zu lassen?“
@@ -515,7 +859,8 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder würfelt sie mit
 - „Wen in Ihrem Team haben Sie diese Woche überfordert?“
 - „Was hätten Sie anders gemacht?“
 - „Warum sehe ich keinen Fortschritt bei der Vorstudie?“
-- „Ich höre, bei Ihnen fahren Züge aus Süd. Stimmt das?“
+- „Ich höre, bei Ihnen fahren Bahnen aus Süd. Stimmt das?“
+- „Sie hatten ein Wochenziel. Haben Sie es erreicht?“
 
 ## Designnotizen (Making-of)
 
@@ -533,7 +878,7 @@ Das Spiel soll sich anfühlen wie eine echte Führungswoche: zu viel auf dem Tis
 
 Früher hießen sie Stärken und gaben nur Vorteile. Jetzt ist jede Eigenart eine Stärke, die zu weit geht: Der Bonus und der Malus kommen aus derselben Eigenschaft. Wer nie Nein sagt, hilft besser und brennt schneller aus. So wird die Reflexionsfrage interessant: Wo hat dir deine Eigenart geholfen, wo hat sie dir geschadet?
 
-*Am echten Tisch:* Zwölf Eigenart-Karten, nummeriert von 1 bis 12. Jede Person wählt eine oder würfelt mit dem W12. Doppelt gewürfelt: nochmal.
+*Am echten Tisch:* 25 Eigenart-Karten, nummeriert von 1 bis 25. Jede Person wählt eine oder zieht verdeckt vom gemischten Stapel. Doppelt gezogen: nochmal. Unten auf jeder Karte stehen ihre Preise: welche Art von Handlung dich weniger und welche mehr kostet.
 
 ### Die Woche beginnt: Ereignisse
 
@@ -542,6 +887,12 @@ Die Woche beginnt nie mit einem leeren Tisch. Die Zahl der Karten steigt (2, 3, 
 *Am echten Tisch:* Die Spielleitung zieht, liest den Vorlesetext und beantwortet Rückfragen mit den Sätzen auf der Karte. Dann legt sie die Karte offen in die Mitte. Oben rechts steht im gestrichelten Würfel die Augenzahl, ab der ein Wagnis gelingt. Unten steht, was die Karte kostet, wenn sie liegen bleibt.
 
 *Für die Spielleitung:* Lass Rückfragen zu, aber verrate nicht, welcher Weg der beste ist. Es gibt keinen.
+
+### Das Gruppenziel
+
+Zu Beginn jeder Woche gibt der Vorstand ein klares Ziel vor: so viele Karten vom Tisch, so viel Fortschritt im Projekt. Damit hat das Team einen gemeinsamen Maßstab, und niemand kann sagen, er habe nicht gewusst, was zählt. Ob ihr das Ziel ernst nehmt oder bewusst verfehlt, ist eure Entscheidung.
+
+*Am echten Tisch:* Die Spielleitung schreibt das Ziel zu Beginn der Woche groß auf die Zieltafel neben dem Brett und hakt am Wochenende ab.
 
 ### Dr. Kessler ruft an
 
@@ -559,7 +910,7 @@ Folgekarten sind unser wichtigstes Werkzeug gegen „billig gelöst und vergesse
 
 Bevor jemand handelt, legt sich jede Person fest: Kümmere ich mich diese Woche um die Linie oder um die Vorstudie? Die Ansage gilt die ganze Woche. Das ist die eigentliche Führungsentscheidung des Spiels: Wer macht was, und was bleibt dafür liegen?
 
-*Am echten Tisch:* Jede Person hat zwei Ansagekarten, Linie und Projekt, und legt eine davon offen vor sich. Am Tisch läuft dabei eine Sanduhr.
+*Am echten Tisch:* Jede Person hat zwei Ansagekarten, Linie und Projekt, und legt eine davon offen vor sich. Wer mit Sanduhr spielt (optional, Grundregel: ohne), dreht sie dabei um.
 
 *Für die Spielleitung:* Achte darauf, ob jemand ansagt, ohne zu fragen, was die anderen vorhaben. Das ist Stoff für die Reflexion.
 
@@ -577,7 +928,7 @@ Drei Chips pro Woche sind drei halbe Tage, an denen ihr wirklich führt statt re
 
 ### Ein sicherer Weg
 
-Jede Karte hat zwei oder drei Wege, und keiner ist sauber. Der teure Weg kostet Zeit, der billige hat eine Nebenwirkung. Wir wollten keine „richtige Antwort“ auf der Karte, sondern einen Preis, den ihr bewusst bezahlt.
+Jede Karte hat zwei bis vier Handlungen zu 1, 2 oder 3 Chips. Der billige Weg hat eine Nebenwirkung, der mittlere kostet Zeit, das Vollprogramm ist sauber und kostet die Woche. Jede Handlung hat eine Art (Selbst anpacken, Abgeben, Gespräch, Dienstweg, Hilfe holen, Vollprogramm), und eure Eigenarten verschieben deren Preis. Wir wollten keine „richtige Antwort“ auf der Karte, sondern einen Preis, den ihr bewusst bezahlt, und der für jede:n am Tisch anders ist.
 
 *Am echten Tisch:* Chips auf die Karte, Karte auf den Ablagestapel. Steht eine Nebenwirkung drauf, wird sie sofort ausgeführt: Figur auf der Leiste ziehen, Folgekarte auf die Wochenleiste, Marker aufs Süd-Feld.
 
@@ -729,7 +1080,7 @@ Gelassenheit schützt das Vertrauen kurzfristig. Das Problem verschwindet aber n
 
 ### Eigenart: Delegieren
 
-Delegieren schiebt Zeit dorthin, wo sie gebraucht wird. Der Malus: Was an dich adressiert ist, wird teurer, wenn du es am Ende doch selbst machst.
+Delegieren schiebt Zeit dorthin, wo sie gebraucht wird. Der Malus: Selbst anpacken kostet dich einen Chip mehr, Abgeben einen weniger.
 
 *Am echten Tisch:* Chip rüberschieben, Eigenart-Karte quer drehen.
 
@@ -744,6 +1095,12 @@ Hilfsbereitschaft ist der stärkste Bonus im Spiel. Wer nie Nein sagt, brennt au
 Eigenarten ändern Würfe je nach Kartentyp. Der Zahlenmensch glänzt bei Politik und tut sich mit Menschen schwer, die Kaffeeküchen-Diplomatin umgekehrt. Wer welche Karte nimmt, wird so zur Teamfrage.
 
 *Am echten Tisch:* Bonus und Malus stehen auf der Eigenart-Karte. Selbst dran denken, die Spielleitung erinnert.
+
+### Die Eigenart kostet mit
+
+Jede Eigenart verschiebt die Preise bestimmter Arten von Handlungen: Wer gern selbst anpackt, zahlt dort weniger, wer ungern um Hilfe bittet, zahlt dort mehr. So wählt nicht der Würfel, sondern der Charakter den Weg mit. Das Szenario kann Preise zusätzlich verschieben. Billiger als 1 Chip wird nichts.
+
+*Am echten Tisch:* Entsprechend mehr oder weniger Chips auf die Karte legen.
 
 ### Puffer
 
