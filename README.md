@@ -2,7 +2,7 @@
 
 Entwicklungsstand des Planspiels für das JUMP-Programm (SYNK / Leada). Die digitale Fassung ist der Prototyp für die spätere Brett- und Kartenfassung. Dieses Repository enthält den spielbaren Simulator, die Stilprobe und das Spielleitungs-Heft.
 
-- `index.html` – Simulator (Regelstand v3.2): eine Person spielt alle vier Rollen und die Spielleitung. Spielbrett mit Vertrauens- und Projektleiste, Ereigniskarten, Tableaus, Würfel. Making-of-Kommentare erklären jeden Zug aus Sicht der Entwicklerin (Schalter oben rechts, „?“ zum Nachlesen). Protokoll, Auto-Sim zum Balancing und alle Regelschalter sind hinter dem Zahnrad.
+- `index.html` – Simulator (Regelstand v3.3): eine Person spielt alle vier Rollen und die Spielleitung. Spielbrett mit Vertrauens- und Projektleiste, Ereigniskarten, Tableaus, Würfel. Making-of-Kommentare erklären jeden Zug aus Sicht der Entwicklerin (Schalter oben rechts, „?“ zum Nachlesen). Protokoll, Auto-Sim zum Balancing und alle Regelschalter sind hinter dem Zahnrad.
   - `css/spiel.css` – Gestaltung
   - `js/daten.js` – Szenario, Rollen (mit Malus), 25 Eigenart-Karten mit Preisregeln, 30 Ereigniskarten, 9 Folgekarten, 5 Berlin-Szenarien mit eigener Karte, Grundeinstellungen
   - `js/makingof.js` – Making-of-Texte und Kommentarfenster
@@ -17,6 +17,7 @@ Entwicklungsstand des Planspiels für das JUMP-Programm (SYNK / Leada). Die digi
 - `css/bvg.css` – BVG-Edition (Entwurf): Farben, Schrift, Kartenrücken und Brettrahmen im bunten Sitzmuster (Nachbau als SVG-Kachel, keine Originaldatei) als Skin über dem Grunddesign. Einschalten mit `?edition=bvg` oder dem Knopf „Edition“ im Simulator und im Druckbogen.
 - `stilprobe.html` – Stilprobe für Oberfläche, Portraits und Piktogramme.
 - `docs/Spielleitungsheft_v1.md` – Spielregel, Szenario, Rollen, Eigenarten, Handlungsarten und Preise, Szenarien, Spielmaterial, alle 44 Karten mit Vorlesetexten, Designnotizen. Wird mit `node tools/heft.js` aus `js/daten.js` und `js/makingof.js` erzeugt.
+- `docs/Aenderungen_v3.3.md` – Passen jederzeit, Zug-Menü, neue Kartentitel und Handlungsnamen.
 - `docs/Balancing_v3.2.md` – Was sich in v3.2 geändert hat, warum, und die Sim-Ergebnisse vorher und nachher.
 - `tools/` – Werkzeuge ohne Browser (Node): `balance.js` (Auto-Sim für alle Szenarien und Spielweisen, Regeln per `name=wert` änderbar), `why.js` (woher Vertrauen und Projekt kommen), `heft.js` (Spielleitungsheft erzeugen).
 

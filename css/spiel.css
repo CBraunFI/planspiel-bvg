@@ -397,3 +397,10 @@ details summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--ink-so
 .szpick{display:grid;gap:4px;border:2.5px dashed var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper-2);margin:6px 0}
 .szpick select{font-weight:700}
 .szr{margin:2px 0 0;padding-left:18px;font-size:13px;display:grid;gap:2px}
+
+/* v3.3: festes Zug-Menü. Gesperrte Züge bleiben lesbar und nennen ihren Grund. */
+.optc.dis{opacity:1;background:transparent;border-style:dashed;border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.optc.dis .ot{color:color-mix(in srgb,var(--ink) 50%,transparent)!important}
+.optc.dis .oc{opacity:.5}
+.optc .os.why{color:var(--rust);font-weight:700}
+.optc .onr{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;font-size:12px;margin-right:7px;vertical-align:2px;font-family:var(--hand,inherit)}

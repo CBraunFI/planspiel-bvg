@@ -29,7 +29,7 @@ Spielweisen der Bots: **klug** (begründen, zu zweit, Wagnis ab 67 %, sonst ein 
 | Projekt-Hürden (gedruckt) | 5 / 6 / 8 | 6 / 7 / 8 | Projektleiste, Aktionskarte Wagnis |
 | „Schnell“ (Projekt) | Nacharbeit in 2 Wochen | Nacharbeit nächste Woche | Aktionskarte |
 | Folgekarten | beliebig viele Exemplare | jede einmal; ein Weg mit Folgekarte ist gesperrt, solange sie unterwegs ist | Folgestapel, Spielhilfe |
-| Schuld bei Süd | ohne Folge, wenn „Süd greift zu“ durch war | Schlussrechnung: je 2 Süd-Marker Vertrauen −1 | Süd-Feld |
+| Schuld bei Süd | ohne Folge, wenn „Süd will die Vorstudie übernehmen“ durch war | Schlussrechnung: je 2 Süd-Marker Vertrauen −1 | Süd-Feld |
 | Rechnungen nach Woche 4 | verfielen | Schlussrechnung: je Folgekarte auf der Wochenleiste Vertrauen −1 | Spielregel, Abrechnungsblock |
 | Sieg | Projekt am Ziel, Vertrauen > 0 | Projekt am Ziel, Vertrauen mindestens 4 (außerhalb des roten Bereichs) | Vertrauensleiste „Ziel ab 4“ |
 | Vorstands-Call | Frage „keinen Fortschritt“ auch bei fertiger Vorstudie | nur, wenn das Projekt in der Woche nicht vorankam | Fragekarte |

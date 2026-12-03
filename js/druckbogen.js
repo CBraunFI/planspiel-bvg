@@ -143,25 +143,28 @@ function hilfeFront(){
   return `<div class="pc hilfe wide"><div class="hh"><span>Spielhilfe</span><b>Eine Woche</b></div><ol class="hsteps">
     ${step(1,'Anruf und Ereignisse',`Prioritätswürfel: 1–3 ${xg('phone',10)} Linie, 4–6 Projekt. Gruppenziel auf die Zieltafel. Wochenstein ${WCAP} Felder vor die Projektfigur. Ereignisse ziehen (Woche 1–${ST.rounds}: ${EV_COUNTS.join(' / ')}) und die fälligen Folgekarten aufdecken, vorlesen, offen auslegen.`)}
     ${step(2,'Ansage','Reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt offen hinlegen. Gilt die ganze Woche. Ist die Vorstudie abgegeben, sagen alle Linie an.')}
-    ${step(3,'Spielphase',`Reihum je eine Handlung (Rückseite), bis alle fertig sind. Jede Person handelt mindestens einmal. Fertig: Ansagekarte auf ${glyph('moon',10)} drehen.`)}
+    ${step(3,'Spielphase',`Reihum je ein Zug (Rückseite): eine Handlung oder passen. Wer passt, ist für die Woche fertig und dreht die Ansagekarte auf ${glyph('moon',10)}. Weiter, bis alle gepasst haben.`)}
     ${step(4,'Wochenende',`Jede offene Karte: ${V(sgnv(-PEN))} (bei ${xg('phone',10)} Linie ${V(sgnv(-PENL))}) und ein Hürde-Plättchen +1. Chancen verfallen. Niemand am Projekt: ${PP('−1')} (${xg('phone',10)} Projekt ${PP('−2')}). Niemand in der Linie: ${V('−1')} (${xg('phone',10)} Linie ${V('−2')}). ${xg('phone',10)} Projekt ohne Fortschritt: ${V('−1')}. Gruppenziel ganz erreicht: ${V('+'+ST.zielBonus)}. Je 2 übrige Chips: 1 Puffer-Chip (höchstens 2 in der Schale). Bereitschaftsfeld leeren.`)}
     ${step(5,'Abrechnung','Die Spielleitung liest jede Bewegung auf den Leisten mit ihrem Grund vor.')}
     ${step(6,'Vorstands-Call',`Eine Fragekarte. Die Bereichsleitung antwortet, dann W6: ab 4 ${V('+1')}, sonst ${V('−1')}. Wer offen widerspricht: ${V('−1')}, selbst nächste Woche +1 Chip.`)}
     ${step(7,'Reflexion','Ein Satz auf eine Lernkarte. Dann neue Woche: alle wieder '+ST.chips+' Chips, dazu oder ab, was auf „nächste Woche“ liegt.')}
   </ol><div class="hf">Ziel: Nach Woche ${ST.rounds} ist die Vorstudie fertig (Projekt ${ST.projectTarget}, im Szenario oft 7) und das Vertrauen mindestens ${WINV}, also außerhalb des roten Bereichs. Vertrauen 0: Süd übernimmt, noch eine Woche mit je einem Chip weniger, dann ist das Spiel verloren.</div></div>`;
 }
+// Dieselben sieben Züge in derselben Reihenfolge wie im Simulator (ZUG in ansicht.js)
+const ZUGMENU=()=>[
+  ['Karte bearbeiten','nur mit Ansage Linie',`Auf einer offenen Karte einen Weg wählen und seine Chips zahlen, Wirkung sofort. Oder ein <b>Wagnis</b> (siehe unten). Eigenart und Szenario ändern den Preis je Art, nie unter 1 Chip. Ab 2 Chips darf jemand mit gleicher Ansage 1 Chip mitzahlen.`],
+  ['Projekt voranbringen','nur mit Ansage Projekt',`Eine Aktionskarte. Wagnis-Hürde je Phase ${PROJ_HURDLES.join(' / ')}, je offene Störung −1, Vertrauen 1–${SKEPSIS} −1. Nie über den Wochenstein.`],
+  ['Bereitschaft','nur mit Ansage Linie und leerem Tisch',`1 Chip ins Bereitschaftsfeld, W6 ab ${ST.bereit}: ${V('+1')}. Einmal pro Woche fürs ganze Team.`],
+  ['Fähigkeit','steht auf deiner Rollenkarte','Mit eigener Ansage und eigenen Grenzen, z. B. einmal pro Spiel. Die Mitarbeitende:r hat keine Aktion: Ihre Fähigkeit wirkt von selbst.'],
+  ['Eigenart','nur 4 der 25 Eigenarten','Flurfunk, Die Ruhe selbst, Delegieren und Bauchmensch (nachlegen nach einem misslungenen Wagnis) haben eine eigene Aktion; sie steht auf der Eigenart-Karte. Alle anderen wirken nur über Boni, Mali und Preise.'],
+  ['Zeit holen','kein Zug, zusätzlich','Puffer-Chip aus der Schale nehmen. Hast du keine Chips mehr: Überstunden (einmal pro Woche), 1 Chip jetzt, nächste Woche einer weniger, ein Strich Erschöpfung.'],
+  ['Passen','geht immer','Du bist für die Woche fertig. Ansagekarte umdrehen. Übrige Chips werden am Wochenende Puffer fürs Team.'],
+];
 function hilfeBack(){
-  return `<div class="pc hilfe hb wide"><div class="hh"><span>Spielhilfe</span><b>Dein Zug: eine Handlung</b></div><div class="hcols">
-    <div class="hk"><b>Karte bearbeiten <small>(Ansage Linie)</small></b> Einen Weg wählen, Chips zahlen, Wirkung sofort. Eigenart und Szenario ändern den Preis je Art, nie unter 1 Chip. Ab 2 Chips darf eine Helferin oder ein Helfer mit gleicher Ansage 1 Chip davon zahlen. Eine Lernkarte spart 1 Chip.</div>
-    <div class="hk"><b>Wagnis</b> 1 Chip, W6 gegen den gestrichelten Würfel (Hürde-Plättchen dazurechnen). Schwerpunkt der Rolle +2, dazu Rolle, Eigenart und Szenario je Kartentyp. Laut begründen +1 · Helfer:in +2 (zahlt selbst 1 Chip) · Lernkarte +1: <strong>diese drei zusammen höchstens +${CAP}</strong>. Fehlschlag: Chip weg, Wirkung „Fehlschlag“, Karte bleibt.
-      <div class="hrow">${dieSVG(6,18)}<span><b>Glanzwurf:</b> ${V('+1')}, einmal pro Woche, kurz erzählen, was lief</span>${dieSVG(1,18)}<span><b>Patzer:</b> eine 1 bei misslungenem Wurf, ein zusätzliches Ereignis, einmal pro Woche</span></div></div>
-    <div class="hk"><b>Projekt <small>(Ansage Projekt)</small></b> Eine Aktionskarte. Wagnis-Hürde je Phase ${PROJ_HURDLES.join(' / ')}, je offene Störung −1, Vertrauen 1–${SKEPSIS} −1. Nie über den Wochenstein: Steht die Figur dort, darfst du ohne Zug fertig sagen.</div>
-    <div class="hk"><b>Bereitschaft <small>(Linie, Tisch leer)</small></b> 1 Chip ins Bereitschaftsfeld, W6 ab ${ST.bereit}: ${V('+1')}. Einmal pro Woche fürs Team.</div>
-    <div class="hk"><b>Fähigkeit</b> Steht auf der Rollenkarte. Sie ist der sauberste Weg im Spiel.</div>
-    <div class="hk"><b>Folgekarte ${glyph('folge',11)}</b> Kommt verdeckt auf die Wochenleiste. Jede gibt es einmal: Liegt sie nicht im Folgestapel, ist der Weg gesperrt. Kommt sie durch einen Fehlschlag trotzdem: Hürde-Plättchen +1 auf die vorhandene.</div>
-    <div class="hk"><b>Süd ${glyph('sued',11)}</b> Jeder Süd-Marker macht „Süd greift zu“ um 1 schwerer. Ist die Karte nicht mehr im Stapel, kommt nächste Woche „Süd will mitreden“.</div>
-    <div class="hk"><b>Ohne Zug, zusätzlich</b> Puffer-Chip nehmen. Eigenart-Aktionen mit „kostet keinen Zug“. <b>Keine Chips mehr?</b> Überstunden (einmal pro Woche): 1 Chip jetzt, nächste Woche einer weniger, ein Strich Erschöpfung, beim dritten eine Woche aus. Oder fertig.</div>
-  </div><div class="hf">Spielende: Jede Folgekarte, die noch auf der Wochenleiste liegt, ${V(sgnv(-ST.folgeEnde))}. Je ${ST.suedEnde} Süd-Marker ${V('−1')}. Dann Ziel prüfen und die verdeckten Seiten aufdecken.</div></div>`;
+  return `<div class="pc hilfe hb wide"><div class="hh"><span>Spielhilfe</span><b>Dein Zug: eine Handlung oder passen</b></div>
+  <ol class="zmenu">${ZUGMENU().map(([t,w,x])=>`<li><b>${t}</b> <i>${w}</i><span>${x}</span></li>`).join('')}</ol>
+  <div class="hk wag"><b>Wagnis</b> 1 Chip, W6 gegen den gestrichelten Würfel (Hürde-Plättchen dazurechnen). Schwerpunkt der Rolle +2, dazu was Rolle, Eigenart und Szenario für den Kartentyp sagen. Laut begründen +1 · Helfer:in mit gleicher Ansage +2 (zahlt selbst 1 Chip) · Lernkarte +1: <strong>diese drei zusammen höchstens +${CAP}</strong>. Fehlschlag: Chip weg, Wirkung „Fehlschlag“, Karte bleibt. ${dieSVG(6,15)} Glanzwurf ${V('+1')} · ${dieSVG(1,15)} bei Fehlschlag: Patzer, ein Ereignis mehr (je einmal pro Woche).</div>
+  <div class="hf">Folgekarte ${glyph('folge',10)}: jede gibt es einmal, ist sie unterwegs, ist der Weg gesperrt. Süd-Marker ${glyph('sued',10)}: machen „${esc(CARD(8).title)}“ schwerer. Spielende: je Folgekarte auf der Wochenleiste ${V(sgnv(-ST.folgeEnde))}, je ${ST.suedEnde} Süd-Marker ${V('−1')}.</div></div>`;
 }
 
 // ---------- Spielregel (A4, Vorder- und Rückseite) ----------
@@ -180,25 +183,23 @@ function regelHtml(){
     <ol>
       <li><b>Anruf und Ereignisse.</b> Prioritätswürfel: 1–3 Linie, 4–6 Projekt (Telefon-Plättchen auf die Woche). Gruppenziel auf die Zieltafel (Standard: ${z}; Linie = so viele Karten vom Tisch, Projekt = so viele Felder). Wochenstein ${WCAP} Felder vor die Projektfigur. Dann ${EV_COUNTS.join(' / ')} Ereignisse ziehen (ist der Stapel leer, die Ablage mischen) und die Folgekarten der Woche aufdecken, vorlesen und offen auslegen.</li>
       <li><b>Ansage.</b> Reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt offen vor sich legen. Die Ansage gilt die ganze Woche. Helfen kann nur, wer dieselbe Ansage hat.</li>
-      <li><b>Spielphase.</b> Reihum macht jede Person eine Handlung (siehe Rückseite), bis alle fertig sind. Wer fertig ist, dreht die Ansagekarte um. Jede Person handelt mindestens einmal, außer wer Projekt angesagt hat und den Wochenstein schon erreicht sieht.</li>
+      <li><b>Spielphase.</b> Reihum macht jede Person einen Zug: eine Handlung oder passen (siehe Rückseite). Wer passt, ist für die Woche fertig und dreht die Ansagekarte um. Passen geht jederzeit, auch als erster Zug. Die Spielphase endet, wenn alle gepasst haben.</li>
       <li><b>Wochenende.</b> Jede offene Karte kostet ${PEN} Vertrauen (bei Priorität Linie ${PENL}, das Szenario kann 1 dazulegen) und bekommt ein Hürde-Plättchen +1. Chancen verfallen auf die Ablage. Hat niemand am Projekt gearbeitet: Projekt −1 (bei Priorität Projekt −2). Hat niemand in der Linie gehandelt: Vertrauen −1 (bei Priorität Linie −2). Priorität Projekt, aber kein Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +${ST.zielBonus}. Je zwei übrige Chips des Teams werden ein Puffer-Chip (höchstens zwei in der Schale). Das Bereitschaftsfeld wird geleert.</li>
       <li><b>Abrechnung.</b> Die Spielleitung liest jede Bewegung auf den Leisten mit ihrem Grund vor.</li>
       <li><b>Vorstands-Call.</b> Die Spielleitung zieht eine passende Fragekarte und spielt Dr. Kessler. Die Bereichsleitung antwortet (Folienkönig:in darf statt ihrer, mit +2), dann W6: ab 4 Vertrauen +1, sonst −1. Wer der Bereichsleitung offen widerspricht, kostet das Team Vertrauen −1 und bekommt nächste Woche einen Chip mehr.</li>
       <li><b>Reflexion.</b> Was war die schwerste Entscheidung, wer wusste was? Ein Satz auf eine Lernkarte. Neue Woche: alle wieder ${ST.chips} Chips, plus oder minus, was auf dem Feld „nächste Woche“ liegt.</li></ol>
     </div></div>`;
   const p2=`<div class="ovw regel"><h1>Spielregel <span>Dein Zug, Leisten, Spielende</span></h1><div class="rcols">
-    <h2>Dein Zug: eine Handlung</h2>
-    <p><b>Karte bearbeiten (Ansage Linie).</b> Einen Weg auf einer offenen Karte wählen und seine Chips zahlen. Die Wirkung gilt sofort, die Karte ist erledigt. Jeder Weg hat eine Art (S, A, G, D, H, V). Eigenart und Szenario machen eine Art 1 Chip teurer oder billiger, nie unter 1 Chip. Ab 2 Chips darf eine Helferin oder ein Helfer mit gleicher Ansage 1 Chip davon zahlen. Eine Lernkarte spart 1 Chip (höchstens eine Lernkarte pro Person und Woche). Steht unter den Chips „von …“, zahlt diese Rolle, auch wenn sie Projekt angesagt hat.</p>
+    <h2>Dein Zug: eine Handlung oder passen</h2>
+    <p>Jeder Zug ist einer von sieben, immer in dieser Reihenfolge auf Spielhilfe und Bildschirm. Wann ein Zug geht, steht hinter seinem Namen.</p>
+    <ol class="zmenu">${ZUGMENU().map(([t,w,x])=>`<li><b>${t}</b> <i>${w}.</i> ${x}</li>`).join('')}</ol>
     <p><b>Wagnis.</b> 1 Chip, dann W6. Gelingt der Wurf, wenn er mindestens die Zahl im gestrichelten Würfel erreicht, Hürde-Plättchen eingerechnet. Dazu zählen: <i>Schwerpunkt</i> +2, wenn der Kartentyp zur Rolle passt (Teamleitung Projekt auch beim Projekt-Wagnis); was Rolle, Eigenart und Szenario für diesen Kartentyp sagen; <i>laut begründet</i> +1 (die Spielleitung nickt); <i>zu zweit</i> +2 (die Helferin oder der Helfer hat dieselbe Ansage und zahlt selbst 1 Chip); <i>Lernkarte</i> +1. Begründung, Hilfe und Lernkarte zählen <b>zusammen höchstens +${CAP}</b>. Erfolg: Wirkung „Erfolg“, Karte erledigt. Fehlschlag: Chip weg, Wirkung „Fehlschlag“, die Karte bleibt liegen. Eine <b>6</b> ist ein Glanzwurf: Vertrauen +1, höchstens einmal pro Woche. Eine <b>1</b> bei einem misslungenen Wurf ist ein Patzer: Die Spielleitung zieht sofort ein Ereignis, höchstens einmal pro Woche.</p>
-    <p><b>Projekt (Ansage Projekt).</b> Eine der vier Aktionskarten: Gründlich (2 Chips, ab Projekt 6: 3), Schnell, Süd einbinden oder Wagnis gegen die Hürde der Phase (${PROJ_HURDLES.join(' / ')}). Beim Projekt-Wagnis kostet jede offene Störung −1, ein skeptischer Vorstand (Vertrauen 1–${SKEPSIS}) noch einmal −1. Die Projektfigur rückt nie über den Wochenstein.</p>
-    <p><b>Fähigkeit.</b> Was auf der Rollenkarte steht. ${esc(fill(PUSH.ability))}.</p>
-    <p><b>Bereitschaft (Ansage Linie, Tisch leer).</b> 1 Chip ins Bereitschaftsfeld, W6 ab ${ST.bereit}: Vertrauen +1. Liegt dort schon ein Chip, geht es diese Woche nicht mehr.</p>
-    <p><b>Ohne Zug, jederzeit in deinem Zug.</b> Einen Puffer-Chip nehmen. Eigenart-Aktionen, die „kostet keinen Zug“ sagen. <b>Keine Chips mehr:</b> Überstunden, einmal pro Woche (1 Chip jetzt, nächste Woche einer weniger, ein Strich Erschöpfung; beim dritten Strich fällt die Person eine Woche aus) oder fertig.</p>
+    <p><b>Kleingedrucktes.</b> Steht unter den Chips eines Wegs „von …“, zahlt diese Rolle, auch wenn sie Projekt angesagt hat. Eine Lernkarte spart 1 Chip (höchstens eine pro Person und Woche). Bauchmensch: Wenn du handelst, ist deine erste Handlung der Woche ein Wagnis. ${esc(fill(PUSH.ability))}.</p>
     <h2>Symbole auf den Karten</h2>
     <p>${pill('ok','')} erledigt · ${V('±')} Vertrauen · ${PP('±')} Projekt · ${pill('chip','+1')} Chip für alle · ${pill('folge','')} Folgekarte · ${pill('sued','+1')} Süd-Marker · ${pill('lock','')} gebunden: kann diese Woche nicht helfen · ${pill('moon','')} danach fertig für die Woche · ${pill('next','')} nächste Woche · ${pill('pair','')} zählt als „zu zweit“ · ${pill('boom','')} eskaliert sofort (Vertrauen −${PEN}, Hürde +1)</p>
     <h2>Folgekarten und Süd</h2>
     <p>Eine Folgekarte kommt verdeckt auf die Wochenleiste, so viele Wochen weiter, wie der Weg sagt. Jede Folgekarte gibt es einmal: Liegt sie nicht im Folgestapel, ist jeder Weg gesperrt, der sie bringen würde. Kommt sie durch einen Fehlschlag trotzdem, bekommt die vorhandene ein Hürde-Plättchen +1. Erledigte Folgekarten gehen zurück in den Folgestapel.</p>
-    <p>Jeder Süd-Marker macht „Süd greift zu“ um 1 schwerer. Ist diese Karte nicht mehr im Stapel oder auf dem Tisch, kommt nächste Woche „Süd will mitreden“.</p>
+    <p>Jeder Süd-Marker macht „Süd will die Vorstudie übernehmen“ um 1 schwerer. Ist diese Karte nicht mehr im Stapel oder auf dem Tisch, kommt nächste Woche „Süd will in der Vorstudie mitentscheiden“.</p>
     <h2>Die Leisten</h2>
     <p>Meilensteine bei ${MILESTONES.join(' und ')}: Vertrauen einmalig +1. Vertrauen 1–${SKEPSIS} (rot): Projekt-Wagnisse −1. Höchstens ${ST.standingMax}. Erreicht die Projektfigur das Ziel, ist die Vorstudie <b>abgegeben</b>: Die Leiste ist gesperrt, niemand sagt mehr Projekt an, Stillstand und Priorität Projekt kosten nichts mehr, das Projekt-Wochenziel gilt als erreicht.</p>
     <h2>Spielende</h2>
@@ -356,7 +357,7 @@ function boardHtml(){
           <div class="tleg"><span>★ Meilenstein: Vertrauen einmalig +1, Stern umdrehen</span><span>${xg('wstone',12)} Wochenstein: höchstens +${WCAP} pro Woche</span><span>${pmax}: abgegeben, Leiste gesperrt</span></div></div>
       </div>
       <div class="bside">
-        <div class="fld sued"><div class="fh">${glyph('sued',20)} Süd</div><div class="fx2">Je Gefallen ein Marker. Jeder macht „Süd greift zu“ um 1 schwerer. Spielende: je ${ST.suedEnde} Marker ${pill('v','−1')}</div><div class="sdots">${'<i></i>'.repeat(8)}</div></div>
+        <div class="fld sued"><div class="fh">${glyph('sued',20)} Süd</div><div class="fx2">Je Gefallen ein Marker. Jeder macht „Süd will die Vorstudie übernehmen“ um 1 schwerer. Spielende: je ${ST.suedEnde} Marker ${pill('v','−1')}</div><div class="sdots">${'<i></i>'.repeat(8)}</div></div>
 
         <div class="brow2"><div class="fld bereit"><div class="fh">Bereitschaft</div><div class="fx2">Tisch leer: 1 Chip hierher, W6 ab ${ST.bereit} ${pill('v','+1')}. Einmal pro Woche.</div><div class="bslot"><i></i></div></div>
         <div class="fld puffer"><div class="fh">Puffer <span class="fx2">höchstens 2 · alle dürfen nehmen</span></div><div class="bowl2"><i></i><i></i></div></div></div>

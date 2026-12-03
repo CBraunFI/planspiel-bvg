@@ -71,13 +71,22 @@ Dieselbe Regel liegt als A4-Blatt im Druckbogen (Bereich „Spielregel“) und a
 **Eine Woche.**
 1. **Anruf und Ereignisse:** Prioritätswürfel (1–3 Linie, 4–6 Projekt). Gruppenziel auf die Zieltafel (Linie/Projekt: ${ZIELE.map((z,i)=>`W${i+1} ${z}`).join(' · ')}). Wochenstein ${ST.weekCap} Felder vor die Projektfigur. ${EVC.join(' / ')} Ereignisse ziehen, dazu die Folgekarten der Woche.
 2. **Ansage:** reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt, offen. Gilt die ganze Woche. Nach Abgabe der Vorstudie sagen alle Linie an.
-3. **Spielphase:** reihum je eine Handlung, bis alle fertig sind. Mindestens eine Handlung pro Person, außer wer Projekt angesagt hat und am Wochenstein steht.
+3. **Spielphase:** reihum je ein Zug: eine Handlung oder passen. Wer passt, ist für die Woche fertig. Passen geht jederzeit. Die Spielphase endet, wenn alle gepasst haben.
 4. **Wochenende:** Jede offene Karte Vertrauen −${PEN} (Priorität Linie −${PEN+1}, Szenario ggf. −1 extra) und Hürde +1. Chancen verfallen. Niemand am Projekt: Projekt −1 (Priorität Projekt −2). Niemand in der Linie: Vertrauen −1 (Priorität Linie −2). Priorität Projekt ohne Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +${ST.zielBonus}. Je 2 übrige Chips: 1 Puffer-Chip (höchstens 2). Bereitschaftsfeld leeren.
 5. **Abrechnung** vorlesen. 6. **Vorstands-Call:** W6 ab 4 Vertrauen +1, sonst −1; Widerspruch −1, nächste Woche +1 Chip. 7. **Reflexion:** Lernkarte.
 
-**Dein Zug.** Karte bearbeiten (Linie): Weg wählen, Chips zahlen; Eigenart und Szenario ändern den Preis je Art, nie unter 1; ab 2 Chips zahlt eine Helferin oder ein Helfer mit gleicher Ansage 1 Chip mit. Wagnis: 1 Chip, W6 gegen die Hürde; Schwerpunkt +2, Rolle/Eigenart/Szenario je Kartentyp; Begründung +1, Helfer:in +2 (zahlt 1 Chip), Lernkarte +1, diese drei **zusammen höchstens +${ST.bonusCap}**. Glanzwurf (6): Vertrauen +1, 1× pro Woche. Patzer (1 bei misslungenem Wurf): ein Ereignis mehr, 1× pro Woche. Projekt (Projekt): Aktionskarte, Hürden ${HURD.join(' / ')}, je offene Störung −1, Skepsis −1, nie über den Wochenstein. Bereitschaft (Linie, Tisch leer): 1 Chip, W6 ab ${ST.bereit}: Vertrauen +1, einmal pro Woche fürs Team. Fähigkeit der Rolle. Ohne Zug: Puffer-Chip nehmen. Keine Chips: Überstunden (einmal pro Woche) oder fertig. Höchstens eine Lernkarte pro Person und Woche.
+**Dein Zug: eine Handlung oder passen.** Immer dieselben sieben Züge, wie auf Spielhilfe und Bildschirm:
+1. *Karte bearbeiten* (nur Ansage Linie): Weg wählen, Chips zahlen; Eigenart und Szenario ändern den Preis je Art, nie unter 1; ab 2 Chips zahlt jemand mit gleicher Ansage 1 Chip mit. Oder Wagnis.
+2. *Projekt voranbringen* (nur Ansage Projekt): Aktionskarte; Hürden ${HURD.join(' / ')}, je offene Störung −1, Skepsis −1, nie über den Wochenstein.
+3. *Bereitschaft* (Linie, Tisch leer): 1 Chip, W6 ab ${ST.bereit}: Vertrauen +1, einmal pro Woche fürs Team.
+4. *Fähigkeit* der Rolle (siehe Rollenkarte).
+5. *Eigenart-Aktion*: nur Flurfunk, Die Ruhe selbst, Delegieren und Bauchmensch (nachlegen).
+6. *Zeit holen* (kein Zug): Puffer-Chip nehmen; ohne Chips Überstunden (einmal pro Woche).
+7. *Passen*: geht immer, du bist für die Woche fertig.
 
-**Folgekarten und Süd.** Jede Folgekarte gibt es einmal: Liegt sie nicht im Folgestapel, ist jeder Weg gesperrt, der sie bringen würde; kommt sie durch einen Fehlschlag trotzdem, Hürde +1 auf die vorhandene. Jeder Süd-Marker macht „Süd greift zu“ um 1 schwerer; ist die Karte nicht mehr im Stapel oder auf dem Tisch, kommt nächste Woche „Süd will mitreden“.
+**Wagnis.** 1 Chip, W6 gegen die Hürde; Schwerpunkt +2, Rolle/Eigenart/Szenario je Kartentyp; Begründung +1, Helfer:in +2 (zahlt 1 Chip), Lernkarte +1, diese drei **zusammen höchstens +${ST.bonusCap}**. Glanzwurf (6): Vertrauen +1, 1× pro Woche. Patzer (1 bei misslungenem Wurf): ein Ereignis mehr, 1× pro Woche. Höchstens eine Lernkarte pro Person und Woche.
+
+**Folgekarten und Süd.** Jede Folgekarte gibt es einmal: Liegt sie nicht im Folgestapel, ist jeder Weg gesperrt, der sie bringen würde; kommt sie durch einen Fehlschlag trotzdem, Hürde +1 auf die vorhandene. Jeder Süd-Marker macht „Süd will die Vorstudie übernehmen“ um 1 schwerer; ist die Karte nicht mehr im Stapel oder auf dem Tisch, kommt nächste Woche „Süd will in der Vorstudie mitentscheiden“.
 
 **Leisten.** Meilensteine ${D.MILESTONES.join(' und ')}: Vertrauen +1 einmalig. Vertrauen 1–${D.SKEPSIS}: Projekt-Wagnisse −1. Projekt am Ziel: abgegeben, Leiste gesperrt, kein Stillstand und keine Projekt-Priorität mehr, Projekt-Wochenziel gilt als erreicht.
 

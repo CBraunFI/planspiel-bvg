@@ -5,7 +5,7 @@ const BRANCHEN=[
   {key:'verkehr',kurz:'Verkehrsbetrieb',name:'Verkehrsbetrieb',standard:true,runde:'Woche',
    bereich:'Fachgebiet Nord-Ost',projekt:'Vorstudie „Depot der Zukunft“',vorstand:'Dr. Kessler',nachbar:'Fachgebiet Süd',
    rollen:['Bereichsleitung','Teamleitung Linie','Teamleitung Projekt','Mitarbeitende:r'],
-   karten:[{type:'Störung',title:'Oberleitungsschaden'},{type:'Team',title:'Konflikt in der Schicht'},{type:'Politik',title:'Zahlen in der Presse'},{type:'Chance',title:'Freie Kapazität in Süd'}],
+   karten:[{type:'Störung',title:'Oberleitungsschaden'},{type:'Team',title:'Konflikt in der Schicht'},{type:'Politik',title:'Zahlen in der Presse'},{type:'Chance',title:'Süd bietet Hilfe an'}],
    caption:'Zwei Straßenbahnlinien, ein Betriebshof, 140 Leute. Die Vorstudie muss in vier Wochen fertig sein, während Oberleitungen reißen und die Presse anruft. Das Standardszenario, sofort spielbar.',
    akzent:'#2f6f6a',brett:'#f3eadb',rahmen:'#8a5a2d',tisch:'#cdb68a',hintergrund:'#d9c9a8'},
   {key:'versicherung',kurz:'Versicherung',name:'Versicherung',runde:'Monat',

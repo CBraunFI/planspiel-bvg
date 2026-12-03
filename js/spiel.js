@@ -295,7 +295,8 @@ function beginTurn(){
 function advanceTurn(){const p=S.players[S.turn];if(p.endRound){p.passed=true;p.endRound=false}S.turn=(S.turn+1)%S.players.length;beginTurn()}
 // Ohne mögliche Handlung darf man auch ohne Zug fertig sagen (Projekt am Wochenstein oder abgegeben)
 const sideBlocked=p=>p.side==='project'&&(projectLocked()||weekCapReached());
-function passTurn(){const p=S.players[S.turn];if(!p.rolled&&p.chips>0&&!sideBlocked(p))return;p.passed=true;logAct(p.key,'ist fertig für diese Woche.');MO.note('fertig',{p,left:p.chips});stopTurnTimer();advanceTurn();render()}
+// Passen geht immer: Wer passt, ist für die Woche fertig, übrige Chips werden am Wochenende Puffer
+function passTurn(){const p=S.players[S.turn];p.passed=true;logAct(p.key,p.rolled?'ist fertig für diese Woche.':'passt diese Woche.');MO.note('fertig',{p,left:p.chips});stopTurnTimer();advanceTurn();render()}
 function turnTimeout(){
   const p=S.players[S.turn];S.stats.timeouts++;
   if(S.settings.timeoutMode==='hard'&&p.chips>0){p.chips--;L('act',p.key,`${p.name}: zögert zu lange. Chip verloren.`,`${nm(p.key)}: zögert zu lange. <span class="fail">Chip verloren.</span>`);flash(`Zu lange gezögert! ${p.name} verliert einen Chip.`,'bad')}
@@ -382,7 +383,7 @@ function doAction(p,kind,opt={}){
   if(kind==='overtime'){if(!S.settings.overtime||p.overtimeUsed||p.chips>0||has(p,'feierabend'))return startTurnTimer();p.chips++;p.debt=1;p.erschoepfung+=has(p,'erreichbar')?2:1;p.overtimeUsed=true;logAct(p.key,`macht Überstunden (Erschöpfung ${p.erschoepfung}/3). Nächste Woche ein Chip weniger.`);flash(p.erschoepfung>=3?`${p.name} macht Überstunden. Nächste Woche fällt ${p.name} aus.`:`${p.name} macht Überstunden. Nächste Woche fehlt die Zeit.`,p.erschoepfung>=2?'bad':'');MO.note('ueberstunden',{p})}
   if(kind==='ability'){
     if(optBlock(p,{},false))return startTurnTimer();
-    if(p.abilityKey==='help'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||p.chips<1||p.helpUsed||p.side!=='standing')return startTurnTimer();p.chips--;p.helpUsed=true;p.rolled=true;e.diff=Math.max(1,e.diff-1);logAct(p.key,`holt Hilfe von außen. „${e.title}“: Wagnis jetzt ab ${wagDiff(e)}.`);flash(`Hilfe von außen! „${e.title}“ wird leichter.`,'good');MO.note('f-help',{p,e});ends=true}
+    if(p.abilityKey==='help'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||p.chips<1||p.helpUsed||p.side!=='standing')return startTurnTimer();p.chips--;p.helpUsed=true;p.rolled=true;S.standingActed=true;e.diff=Math.max(1,e.diff-1);logAct(p.key,`holt Hilfe von außen. „${e.title}“: Wagnis jetzt ab ${wagDiff(e)}.`);flash(`Hilfe von außen! „${e.title}“ wird leichter.`,'good');MO.note('f-help',{p,e});ends=true}
     if(p.abilityKey==='solve'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||e.type!=='Störung'||p.chips<2||p.abilityUsed||p.side!=='standing')return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.standingActed=true;flash(`${p.name} zieht „${e.title}“ durch!`,'good');resolveEvent(e,p.key,'Fähigkeit, ohne Nebenwirkung');MO.note('f-solve',{p,e,pen:penFor(e)});ends=true}
     if(p.abilityKey==='push'){if(p.chips<2||p.abilityUsed||p.side!=='project'||!pushOk()||projectLocked())return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.projectActed=true;logAct(p.key,'setzt den Projektschub ein.');MO.note('f-push',{p});setProject(S.project+(S.settings.pushGain||3),'Projektschub');ends=true}
   }

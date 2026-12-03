@@ -410,3 +410,13 @@ body.no-marks .marks{display:none}
 .fld.sued .sdots{gap:1.5mm}
 .fld.sued .sdots i{width:7.5mm;height:7.5mm}
 body.nur .sheet.skip{display:none}
+/* v3.3: Zug-Menü auf Spielhilfe und Spielregel */
+.pc.hilfe.wide .zmenu{margin:0 0 1.6mm;padding-left:5mm;column-count:2;column-gap:6mm}
+.pc.hilfe.wide .zmenu li{break-inside:avoid;margin-bottom:1.3mm}
+.pc.hilfe.wide .zmenu li b{font-size:9.6pt}
+.pc.hilfe.wide .zmenu li i{color:var(--rust);font-style:normal;font-weight:700;font-size:7.8pt}
+.pc.hilfe.wide .zmenu li>span{display:block}
+.pc.hilfe.wide .hk.wag{border-top:.3mm dashed var(--ink);padding-top:1.2mm;font-size:8.4pt}
+.ovw.regel .zmenu{padding-left:5mm;margin:0 0 1.6mm}
+.ovw.regel .zmenu li{margin-bottom:1mm}
+.ovw.regel .zmenu li i{color:var(--rust);font-style:normal;font-weight:700}

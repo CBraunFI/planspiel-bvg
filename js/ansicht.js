@@ -141,7 +141,7 @@ function renderStage(){
         <button class="side st" id="c-standing"><span class="kh">Ansagekarte</span><span class="big">Linie</span><span>${S.open.length} Karte${S.open.length===1?'':'n'} auf dem Tisch${n?` · ${n}× ${pill('v',sgn(-pen))} wenn sie liegen bleiben`:''}</span><span class="muted">bisher ${sideCount('standing')}${S.settings.stillstand&&!sideCount('standing')?` · ohne Linie: ${pill('v',sgn(-(S.prio==='standing'?2:1)))}`:''}</span></button>
         <button class="side pr" id="c-project" ${projectLocked()?'disabled title="Die Vorstudie ist abgegeben"':''}><span class="kh">Ansagekarte</span><span class="big">Projekt</span><span>${projectLocked()?'Die Vorstudie ist abgegeben. Alle Hände in die Linie.':`Die Vorstudie voranbringen · ${projectPhaseName()}`}${S.settings.weekCap&&!projectLocked()?` · Wochenstein bei Feld ${weekCapAt()}`:''}${S.project>=6?' · gründlich kostet 3 Chips':''}${openStoerungen()?` · ${openStoerungen()} Störung${openStoerungen()>1?'en':''} bremsen das Wagnis`:''}</span><span class="muted">bisher ${sideCount('project')}${S.settings.stillstand&&!sideCount('project')?` · ohne Projekt: ${pill('p',sgn(-(S.prio==='project'?2:1)))}`:''}</span></button>
       </div>
-      <div class="muted">Die Ansage gilt für die ganze Woche. Mindestens eine Handlung ist Pflicht.</div></div>`;
+      <div class="muted">Die Ansage gilt für die ganze Woche. Passen geht jederzeit.</div></div>`;
     $('c-standing').addEventListener('click',()=>chooseSide(p,'standing'));
     $('c-project').addEventListener('click',()=>chooseSide(p,'project'));
     return;
@@ -210,44 +210,65 @@ function renderPlayerStage(p){
     h+=`<div class="result fail">${lr.total} gegen ${lr.diff}: daneben</div><div class="prompt">Bauchmensch: nachlegen? Ein Chip, Nachwurf mit denselben Boni · Chance ${pct(pSuccess(lr.diff,lr.bonus))}</div><div class="acts"><button class="primary" id="s-reroll">Nachlegen</button><button id="s-keep">Dabei belassen</button></div>`;
     return h+'</div>';
   }
-  h+=`<div class="optlabel">Deine Züge${p.rolled?'':' · mindestens eine Handlung'}${has(p,'bauch')&&!p.rolled?' · Bauchmensch: zuerst ein Wagnis':''}</div><div class="optgrid">`;
+  h+=`<div class="optlabel">Dein Zug: eine Handlung oder passen${has(p,'bauch')&&!p.rolled?' · Bauchmensch: Wenn du handelst, zuerst ein Wagnis':''}</div><div class="optgrid">`;
   for(const o of options(p)){
     const sel=UI.act&&UI.act.id===o.id;
     h+=`<div class="optc ${o.cls||''} ${sel?'sel':''} ${o.disabled?'dis':''}" data-o="${o.id}" ${o.disabled?'':'tabindex="0" role="button"'}>
-      <div class="oh"><div style="display:flex;gap:10px;align-items:center;min-width:0">${o.icon?iconSVG(o.icon,44):''}<div><div class="ot">${esc(o.title)}</div><div class="os">${esc(fill(o.sub))}</div></div></div><div class="oc nc">${o.cost||''}</div></div>
-      ${o.ok?`<div class="oe"><span class="${o.neutral?'':'g'}">${o.ok}</span>${o.fail?` · <span class="r">${esc(o.fail)}</span>`:''}</div>`:''}
+      <div class="oh"><div style="display:flex;gap:10px;align-items:center;min-width:0">${o.icon?iconSVG(o.icon,44):''}<div><div class="ot"><span class="onr">${o.nr}</span>${esc(o.title)}</div><div class="os ${o.disabled&&o.why?'why':''}">${esc(fill(o.disabled&&o.why?o.why:o.sub||''))}</div></div></div><div class="oc nc">${o.disabled&&o.info?'':o.cost||''}</div></div>
+      ${o.ok&&!o.disabled?`<div class="oe"><span class="${o.neutral?'':'g'}">${o.ok}</span>${o.fail?` · <span class="r">${esc(o.fail)}</span>`:''}</div>`:''}
       ${sel?renderSel(p,o):''}</div>`;
   }
   return h+`</div></div>`;
 }
 function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});const t=sumParts(r),c=capExtra(r);if(c<t)r.push({v:c-t,l:`Deckel +${S.settings.bonusCap}`});return r}
 function extraBonus(p){return sumParts(extraParts(p))}
+// Das Zug-Menü: immer dieselben sieben Züge in derselben Reihenfolge wie auf der Spielhilfe.
+// Was gerade nicht geht, bleibt sichtbar, ausgegraut, mit dem Grund in einer Zeile (why).
+const ZUG=['','Karte bearbeiten','Projekt voranbringen','Bereitschaft','Fähigkeit','Eigenart','Zeit holen','Passen'];
 function options(p){
-  const o=[];const c=p.chips;const bauch=has(p,'bauch')&&!p.rolled;
-  if(p.side==='standing'){
+  const o=[];const c=p.chips;const bauch=has(p,'bauch')&&!p.rolled;const L=p.side==='standing',Pj=p.side==='project';
+  const chip=n=>`${n} ${glyph('chip',14)}`;
+  const BAUCH='Bauchmensch: Deine erste Handlung der Woche ist ein Wagnis';
+  // 1 · Karte bearbeiten
+  if(L&&S.open.length){
     S.open.forEach(e=>{
       const cheapest=Math.min(...e.opts.map(x=>optCost(p,x,null,e).cost));
-      o.push({id:'ev:'+e.id,kind:'event',eventId:e.id,icon:e.icon,title:e.title,sub:`${e.type} · ${e.opts.length} Handlungen`,cost:`ab ${cheapest} ${glyph('chip',14)}`,ok:e.type!=='Chance'?`liegen lassen ${pill('v',sgn(-penFor(e)))}`:'verfällt sonst',neutral:true,cls:'t-'+e.type,disabled:c<1&&!e.opts.some(x=>x.payer&&x.payer!==p.key&&P(x.payer).chips>0)});
+      const payable=c>0||e.opts.some(x=>x.payer&&x.payer!==p.key&&P(x.payer).chips>0);
+      o.push({nr:1,id:'ev:'+e.id,kind:'event',eventId:e.id,icon:e.icon,title:e.title,sub:`${e.type} · ${e.opts.length} Handlungen`,why:payable?'':'Keine Chips mehr',cost:`ab ${chip(cheapest)}`,ok:e.type!=='Chance'?`liegen lassen ${pill('v',sgn(-penFor(e)))}`:'verfällt sonst',neutral:true,cls:'t-'+e.type,disabled:!payable});
     });
-    if(!S.open.length)o.push({id:'bereit',kind:'bereit',title:'Bereitschaft',sub:bereitOk()?'Tisch frei: die Linie am Laufen halten (Wagnis, einmal pro Woche fürs Team)':'Diese Woche hat schon jemand Bereitschaft gehalten',cost:`1 ${glyph('chip',14)}`,ok:`Wurf ≥ ${bereitDiff()}: ${pill('v','+1')}`,fail:'sonst nichts',disabled:c<1||!bereitOk()});
-    if(p.abilityKey==='help'&&!p.helpUsed)o.push({id:'help',kind:'help',title:'Hilfe von außen',sub:'Fähigkeit · ein Wagnis wird um 1 leichter',cost:`1 ${glyph('chip',14)}`,ok:'Wagnis-Hürde −1',disabled:c<1||!S.open.length||bauch});
-    if(p.abilityKey==='solve'&&!p.abilityUsed)o.push({id:'solve',kind:'solve',title:'Störung durchziehen',sub:'Fähigkeit · einmal pro Spiel, der einzige saubere Weg',cost:`2 ${glyph('chip',14)}`,ok:`Störung weg ${pill('shield','+'+basePen())}, keine Nebenwirkung`,disabled:c<2||!S.open.some(e=>e.type==='Störung')||bauch});
-  } else {
-    const stn=openStoerungen();
-    const pblock=projectLocked()?'Die Vorstudie ist abgegeben':weekCapReached()?`Wochenstein erreicht: diese Woche nicht weiter als Feld ${weekCapAt()}`:'';
-    o.push({id:'proj',kind:'projectD',title:'Projekt',sub:pblock||`${projectPhaseName()} · 4 Aktionskarten${S.project>=6?' · gründlich kostet jetzt 3 Chips':''}${stn?` · ${stn} offene Störung${stn>1?'en':''} bremsen das Wagnis`:''}`,cost:`ab 1 ${glyph('chip',14)}`,ok:pill('p','+1'),cls:'t-Chance',icon:'paper',disabled:c<1||!!pblock});
-    if(p.abilityKey==='push'&&!p.abilityUsed)o.push({id:'push',kind:'push',title:'Projektschub',sub:pushOk()?'Fähigkeit · einmal pro Spiel, der einzige saubere Weg':`Fähigkeit · erst ab Projekt ${S.settings.pushFrom}`,cost:`2 ${glyph('chip',14)}`,ok:pill('p','+'+(S.settings.pushGain||3)),disabled:c<2||bauch||!pushOk()||!!pblock});
-  }
-  const k=eigOf(p);
-  if(k&&!p.eigUsed){
-    if(k==='flurfunk')o.push({id:'flurfunk',kind:'flurfunk',title:'Flurfunk',sub:'Eigenart · oberste Ereigniskarte ansehen',cost:'kein Zug',ok:'Du weißt, was kommt',fail:'bleibt sie liegen: 1 Vertrauen extra'});
-    if(k==='ruhe')o.push({id:'ruhe',kind:'ruhe',title:'Die Ruhe selbst',sub:'Eigenart · eine Karte darf heute liegen bleiben',cost:'kein Zug',ok:'Kein Vertrauensverlust für diese Karte',fail:'sie wird doppelt schwerer',disabled:!S.open.some(e=>e.type!=='Chance')});
-    if(k==='delegier')o.push({id:'delegier',kind:'delegier',title:'Delegieren',sub:'Eigenart · einen Chip weitergeben',cost:`1 ${glyph('chip',14)}, ist ein Zug`,ok:'Jemand anderes hat einen Zug mehr',disabled:c<1||bauch});
-  }
-  if(S.settings.puffer&&S.puffer>0&&!has(p,'feierabend'))o.push({id:'puffer',kind:'puffer',title:'Puffer nehmen',sub:`Gemeinsame Schale · ${S.puffer} Chip${S.puffer>1?'s':''} übrig`,cost:'kein Zug',ok:'+1 Chip für dich'});
-  if(S.settings.overtime&&c<1&&!p.overtimeUsed&&!has(p,'feierabend'))o.push({id:'overtime',kind:'overtime',title:'Überstunden',sub:`Noch einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,cost:'kein Zug',ok:'+1 Chip jetzt',fail:'nächste Woche ein Chip weniger'+(p.erschoepfung>=2?', danach fällst du aus':'')});
-  const free=p.rolled||c<1||sideBlocked(p);
-  o.push({id:'pass',kind:'pass',title:'Fertig',sub:free?'Keine weiteren Züge in dieser Woche':'Erst mindestens einmal handeln',cost:c>0?`${c} ${glyph('chip',14)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',cls:'pass',disabled:!free});
+  } else o.push({nr:1,id:'ev',kind:'none',title:ZUG[1],why:!L?'Nur mit Ansage Linie':'Keine Karte auf dem Tisch',disabled:true});
+  // 2 · Projekt voranbringen
+  {const stn=openStoerungen();
+   const why=!Pj?'Nur mit Ansage Projekt':projectLocked()?'Die Vorstudie ist abgegeben':weekCapReached()?`Wochenstein erreicht: diese Woche nicht weiter als Feld ${weekCapAt()}`:c<1?'Keine Chips mehr':'';
+   o.push({nr:2,id:'proj',kind:'projectD',title:ZUG[2],sub:`${projectPhaseName()} · 4 Aktionskarten${S.project>=6?' · gründlich kostet jetzt 3 Chips':''}${stn?` · ${stn} offene Störung${stn>1?'en':''} bremsen das Wagnis`:''}`,why,cost:`ab ${chip(1)}`,ok:pill('p','+1'),cls:'t-Chance',icon:'paper',disabled:!!why})}
+  // 3 · Bereitschaft
+  {const why=!L?'Nur mit Ansage Linie':S.open.length?'Erst, wenn keine Karte mehr auf dem Tisch liegt':!bereitOk()?'Diese Woche hat schon jemand Bereitschaft gehalten':c<1?'Keine Chips mehr':'';
+   o.push({nr:3,id:'bereit',kind:'bereit',title:ZUG[3],sub:'Tisch frei: die Linie am Laufen halten (Wagnis, einmal pro Woche fürs Team)',why,cost:chip(1),ok:`Wurf ≥ ${bereitDiff()}: ${pill('v','+1')}`,fail:'sonst nichts',disabled:!!why})}
+  // 4 · Fähigkeit der Rolle
+  if(p.abilityKey==='help'){const why=!L?'Nur mit Ansage Linie':p.helpUsed?'Diese Woche schon eingesetzt':!S.open.length?'Keine Karte auf dem Tisch':c<1?'Keine Chips mehr':bauch?BAUCH:'';
+    o.push({nr:4,id:'help',kind:'help',title:'Hilfe von außen',sub:'Fähigkeit · einmal pro Woche · ein Wagnis wird um 1 leichter',why,cost:chip(1),ok:'Wagnis-Hürde −1',disabled:!!why})}
+  if(p.abilityKey==='solve'){const why=p.abilityUsed?'Schon eingesetzt (einmal pro Spiel)':!L?'Nur mit Ansage Linie':!S.open.some(e=>e.type==='Störung')?'Keine Störung auf dem Tisch':c<2?'Braucht 2 Chips':bauch?BAUCH:'';
+    o.push({nr:4,id:'solve',kind:'solve',title:'Störung durchziehen',sub:'Fähigkeit · einmal pro Spiel · eine Störung weg, ohne Wurf und ohne Nebenwirkung',why,cost:chip(2),ok:`Störung weg ${pill('shield','+'+basePen())}`,disabled:!!why})}
+  if(p.abilityKey==='push'){const why=p.abilityUsed?'Schon eingesetzt (einmal pro Spiel)':!Pj?'Nur mit Ansage Projekt':projectLocked()?'Die Vorstudie ist abgegeben':S.project<(S.settings.pushFrom||0)?`Erst ab Projekt ${S.settings.pushFrom}`:weekCapReached()?'Wochenstein erreicht':c<2?'Braucht 2 Chips':bauch?BAUCH:'';
+    o.push({nr:4,id:'push',kind:'push',title:'Projektschub',sub:`Fähigkeit · einmal pro Spiel · Projekt +${S.settings.pushGain||3} ohne Wurf`,why,cost:chip(2),ok:pill('p','+'+(S.settings.pushGain||3)),disabled:!!why})}
+  if(p.abilityKey==='standby')o.push({nr:4,id:'standby',kind:'none',title:'Störungsbereitschaft',why:'Wirkt von selbst: +2 auf deine Wagnisse bei Störungen',disabled:true,info:true});
+  // 5 · Eigenart-Aktion
+  {const k=eigOf(p);const g=k&&EIG(k);
+   if(k==='flurfunk')o.push({nr:5,id:'flurfunk',kind:'flurfunk',title:'Flurfunk',sub:'Eigenart · oberste Ereigniskarte ansehen',why:p.eigUsed?'Diese Woche schon gehört':'',cost:'kein Zug',ok:'Du weißt, was kommt',fail:'bleibt sie liegen: 1 Vertrauen extra',disabled:p.eigUsed});
+   else if(k==='ruhe'){const why=p.eigUsed?'Diese Woche schon eingesetzt':!S.open.some(e=>e.type!=='Chance')?'Keine Karte, die Vertrauen kosten würde':'';
+     o.push({nr:5,id:'ruhe',kind:'ruhe',title:'Die Ruhe selbst',sub:'Eigenart · eine Karte darf diese Woche liegen bleiben',why,cost:'kein Zug',ok:'Kein Vertrauensverlust für diese Karte',fail:'sie wird doppelt schwerer',disabled:!!why})}
+   else if(k==='delegier'){const why=p.eigUsed?'Diese Woche schon eingesetzt':c<1?'Keine Chips mehr':bauch?BAUCH:'';
+     o.push({nr:5,id:'delegier',kind:'delegier',title:'Delegieren',sub:'Eigenart · einen Chip an jemand anderen geben',why,cost:`${chip(1)}, ist ein Zug`,ok:'Jemand anderes hat einen Zug mehr',disabled:!!why})}
+   else if(k==='bauch')o.push({nr:5,id:'eig',kind:'none',title:'Nachlegen',why:p.eigUsed?'Diese Woche schon nachgelegt':'Geht direkt nach einem misslungenen Wagnis: 1 Chip, Nachwurf mit denselben Boni',disabled:true,info:true});
+   else o.push({nr:5,id:'eig',kind:'none',title:ZUG[5],why:g?`${g.name} wirkt über Boni, Mali und Preise, eine eigene Aktion gibt es nicht`:'Ohne Eigenarten gespielt',disabled:true,info:true});}
+  // 6 · Zeit holen (kein Zug)
+  {const ff=has(p,'feierabend');
+   if(S.settings.puffer){const why=ff?'Feierabend ist heilig: Du nimmst nichts aus der Schale':S.puffer<1?'Die Puffer-Schale ist leer':'';
+     o.push({nr:6,id:'puffer',kind:'puffer',title:'Puffer nehmen',sub:`Gemeinsame Schale · ${S.puffer} Chip${S.puffer===1?'':'s'} drin`,why,cost:'kein Zug',ok:'+1 Chip für dich',disabled:!!why})}
+   if(S.settings.overtime){const why=ff?'Feierabend ist heilig: keine Überstunden':p.overtimeUsed?'Diese Woche schon gemacht':c>0?'Erst, wenn du keine Chips mehr hast':'';
+     o.push({nr:6,id:'overtime',kind:'overtime',title:'Überstunden',sub:`Einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,why,cost:'kein Zug',ok:'+1 Chip jetzt',fail:'nächste Woche ein Chip weniger'+(p.erschoepfung>=2?', danach fällst du aus':''),disabled:!!why})}}
+  // 7 · Passen: geht immer
+  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:c>0?`${chip(c)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',cls:'pass'});
   return o;
 }
 function modRow(p,a,hasLern,extra){
