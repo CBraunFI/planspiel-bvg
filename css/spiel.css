@@ -627,3 +627,18 @@ button.fold:hover .zlabel{transform:rotate(-1deg) translateY(-1px);box-shadow:3p
 .logbox.open .log{height:36vh}
 @media (max-height:820px){.board{padding:10px 18px 12px}.board .zhead{margin-bottom:8px}.stage .who{padding:10px 20px}.stage .body{padding:14px 20px 18px;gap:14px}.app{gap:14px}}
 .logbox.open .logtog::after{content:none}
+
+/* ---------- Sitzreihe klein: Bild, Name, Chips ---------- */
+.bench{display:flex;justify-content:flex-start;gap:10px;padding:0 20px;align-items:flex-end}
+.bench .seat-t{all:unset;display:grid;justify-items:center;gap:3px;width:76px;padding:6px 4px 5px;border-radius:10px 10px 0 0;opacity:.75;cursor:default;position:relative}
+.bench .seat-t .pf{width:34px;height:38px;border:2px solid var(--ink);box-shadow:none}
+.bench .seat-t .n{font-weight:800;font-size:13px;line-height:1;color:var(--ink);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bench .seat-t .tok{width:9px;height:9px;border-width:1.5px;box-shadow:inset 0 0 0 2px var(--mustard)}
+.bench .seat-t .tok.off{box-shadow:none}
+.bench .seat-t.passed{opacity:.4}
+.bench .seat-t.active{opacity:1;background:var(--pc);margin-bottom:0;padding-bottom:9px}
+.bench .seat-t.active .n{color:var(--paper-2)}
+.bench .seat-t.active .pf{border-color:var(--paper-2);box-shadow:0 0 0 2px var(--ink)}
+.bench .seat-t.active .tok{border-color:var(--paper-2)}
+@media (max-height:820px){.bench .seat-t{padding:4px 4px 3px}.bench .seat-t .pf{width:30px;height:34px}}
+@media (max-width:900px){.bench{display:flex;flex-wrap:wrap;padding:0 6px;margin-bottom:0}.bench .seat-t{border-radius:10px 10px 0 0;border:none}.bench .seat-t.active{border:none;margin-bottom:0}}

@@ -402,16 +402,15 @@ function bindStage(p){
     else if(a.kind==='pass')passTurn();
   });
 }
-// Sitzreihe: alle vier Plätze über der Bühne, der Platz am Zug ist mit der Bühne verbunden
+// Sitzreihe: klein, nur Bild, Name und Chips. Wer am Zug ist, steht farbig hervor.
 function renderTeam(){
   const cur=(S.phase==='play'||S.phase==='commit')?S.turn:null;
   $('team').innerHTML=S.players.map((p,i)=>{
-    const g=EIG(p.eig);const active=cur===i;
-    const st=active?(S.phase==='commit'?'sagt an':'am Zug'):S.phase==='play'&&p.passed?'fertig':p.out?'erschöpft':'';
-    return `<div class="seat-t ${active?'active':''} ${S.phase==='play'&&p.passed&&!active?'passed':''}" style="--pc:var(${p.color})" title="${esc(p.role)}${S.settings.eigenarten&&g?' · '+esc(g.name)+': '+esc(g.bonus+' / '+g.malus):''}">
-      ${pf(p)}<div class="st-b"><div class="st-n"><span class="n">${esc(p.name)}</span>${st?`<span class="tag">${st}</span>`:''}</div>
-      <div class="st-r">${p.side&&(S.phase==='commit'||S.phase==='play')?`<span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]}</span>`:`<span class="rl">${esc(p.role)}</span>`}${p.noPair?'<span class="tag">gebunden</span>':''}${p.left?'<span class="tag">gewechselt</span>':''}${p.extraChips||p.debt?`<span class="tag">${sgn(p.extraChips-p.debt)} nächste Woche</span>`:''}</div>
-      <div class="st-c">${chipRow(p.chips,S.settings.chips)}${p.erschoepfung?exhaust(p):''}</div></div></div>`}).join('');
+    const g=EIG(p.eig);const active=cur===i;const done=S.phase==='play'&&p.passed&&!active;
+    const st=active?(S.phase==='commit'?'sagt an':'am Zug'):done?'fertig':p.out?'erschöpft':'';
+    const tip=[p.name,p.role,p.side&&(S.phase==='commit'||S.phase==='play')?'Ansage '+SIDE[p.side]:'',st,`${p.chips} Chip${p.chips===1?'':'s'}`,S.settings.eigenarten&&g?g.name:''].filter(Boolean).join(' · ');
+    return `<div class="seat-t ${active?'active':''} ${done?'passed':''}" style="--pc:var(${p.color})" title="${esc(tip)}">
+      ${pf(p)}<span class="n">${esc(p.name)}</span>${chipRow(p.chips,S.settings.chips)}</div>`}).join('');
   $('lk').innerHTML=S.lern.length?`<div class="lkh">Lernkarten</div>${S.lern.map(k=>`<span class="k ${k.used?'used':''}">${esc(k.text)}</span>`).join('')}`:'';
 }
 function renderLog(){
