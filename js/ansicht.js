@@ -12,6 +12,9 @@ function render(){
   MO.flush();
 }
 
+// Klappzustand von Punktestand und Protokoll, im Browser gemerkt
+const FOLD=(()=>{let f={score:(window.innerHeight||900)>=800,log:false};try{f={...f,...JSON.parse(localStorage.getItem('pl-fold')||'{}')}}catch(e){}return f})();
+function setFold(k,v){FOLD[k]=v;try{localStorage.setItem('pl-fold',JSON.stringify(FOLD))}catch(e){}}
 // Punktestand: Woche und Phase, Gruppenziel, die beiden Leisten, Süd und Puffer. Werkzeuge stehen in der Kopfleiste darüber.
 function renderBoard(){
   const st=S.settings;
@@ -23,7 +26,14 @@ function renderBoard(){
   const sued=S.nachbarDebt?Array.from({length:S.nachbarDebt},()=>glyph('sued',20)).join(''):'<span class="muted">keine</span>';
   const bowl=Array.from({length:2},(_,k)=>`<i class="tok puf ${k<S.puffer?'':'off'}"></i>`).join('');
   const clock=timed()&&st.turnTimer?`<div id="timer" class="clock"><i id="hand"></i><b id="tnum"></b></div>`:'';
-  $('board').innerHTML=`<div class="zhead"><span class="zlabel">Punktestand</span><span class="zsub">Woche ${S.round} von ${st.rounds}</span>
+  const open=FOLD.score;$('board').classList.toggle('folded',!open);
+  const zs=S.ziel?(S.zielErgebnis||zielStand()):null;
+  const mini=open?'':`<span class="b-mini">
+      <span class="bm"><span class="bmk">Phase</span><b>${(PHASES[pi]||[0,''])[1]}</b></span>
+      <span class="bm">${glyph('v',18)}<span class="bmk">Vertrauen</span><b class="num">${S.standing}</b></span>
+      <span class="bm">${glyph('p',18)}<span class="bmk">Projekt</span><b class="num">${S.project}/${st.projectTarget}</b></span>
+      ${zs?`<span class="bm"><span class="bmk">Ziel</span><b class="num">L ${zs.l}/${S.ziel.l} · P ${sgn(zs.p)}/+${S.ziel.p}</b></span>`:''}</span>`;
+  $('board').innerHTML=`<div class="zhead"><button class="fold" id="fold-score" aria-expanded="${open}" title="${open?'Punktestand einklappen':'Punktestand ausklappen'}"><span class="zlabel">Punktestand</span><span class="chev" aria-hidden="true"></span></button><span class="zsub">Woche ${S.round} von ${st.rounds}</span>${mini}
       <span class="b-side"><span class="mat sued" title="Schuld bei Süd: Frau Brandt merkt sich jeden Gefallen"><span class="ml">Schuld bei Süd</span><span class="tokrow">${sued}</span></span>
       ${st.puffer?`<span class="mat" title="Puffer: übrige Zeit des Teams"><span class="ml">Puffer</span><span class="bowl">${bowl}</span></span>`:''}${clock}</span></div>
     <div class="b-grid">
@@ -32,6 +42,7 @@ function renderBoard(){
       <div class="phases" aria-label="Ablauf der Woche">${ph}</div>
       ${trackHtml('v')}${trackHtml('p')}
     </div>`;
+  $('fold-score').addEventListener('click',()=>{setFold('score',!FOLD.score);renderBoard();renderTimer()});
   renderTop();
 }
 // Kopfleiste: nur Titel und Menüknopf. Die Werkzeuge (Making-of, Edition, Regel, Druck, Einstellungen)
@@ -177,7 +188,7 @@ function renderStage(){
     return;
   }
   el.style.setProperty('--pc','var(--ink)');el.classList.add('sl');
-  let h=`<div class="who"><div><div class="kick">Spielleitung ist dran</div><div class="nm">${(PHASES.find(x=>x[0]===S.phase)||[0,''])[1]}</div></div></div><div class="body">`;
+  let h=`<div class="who"><div><div class="kick"><span class="zlabel">Spielleitung</span> ist dran</div><div class="nm">${(PHASES.find(x=>x[0]===S.phase)||[0,''])[1]}</div></div></div><div class="body">`;
   if(S.phase==='event'){
     const n=eventsFor(S.round);const due=S.scheduled.filter(x=>x.round<=S.round).length;
     if(S.eventDone){
@@ -233,7 +244,7 @@ function renderStage(){
 }
 // Kopf der Bühne: Portrait, Name, Ansage und die Chips dieser Woche, groß und in der Farbe der Person
 function whoHtml(p,was){
-  return `<div class="who">${pf(p)}<div class="whon"><div class="kick">Am Zug · ${was}</div><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)}${p.side?` · Ansage <span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]}</span>`:''}</div></div>
+  return `<div class="who">${pf(p)}<div class="whon"><div class="kick"><span class="zlabel">Am Zug</span> ${was}</div><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)}${p.side?` · Ansage <span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]}</span>`:''}</div></div>
     <div class="whochips"><div class="kh">Chips diese Woche</div>${chipRow(p.chips,S.settings.chips,'big')}${p.erschoepfung?`<div class="kh">Erschöpfung ${exhaust(p)}</div>`:''}</div></div>`;
 }
 function renderPlayerStage(p){
@@ -404,7 +415,9 @@ function renderTeam(){
   $('lk').innerHTML=S.lern.length?`<div class="lkh">Lernkarten</div>${S.lern.map(k=>`<span class="k ${k.used?'used':''}">${esc(k.text)}</span>`).join('')}`:'';
 }
 function renderLog(){
-  const t=$('logtog');if(t&&!t.dataset.b){t.dataset.b='1';t.addEventListener('click',()=>{const o=$('logbox').classList.toggle('open');t.setAttribute('aria-expanded',o);const l=$('log');l.scrollTop=l.scrollHeight})}
+  const t=$('logtog');
+  const apply=()=>{$('logbox').classList.toggle('open',FOLD.log);t.setAttribute('aria-expanded',FOLD.log);t.title=FOLD.log?'Protokoll einklappen':'Protokoll ausklappen';const l=$('log');l.scrollTop=l.scrollHeight};
+  if(t&&!t.dataset.b){t.dataset.b='1';apply();t.addEventListener('click',()=>{setFold('log',!FOLD.log);apply()})}
   const el=$('log');const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<40||!el.dataset.f;
   el.innerHTML=S.log.map(l=>`<div class="l ${l.k}">${l.h||esc(l.t)}</div>`).join('');el.dataset.f='1';if(atBottom)el.scrollTop=el.scrollHeight;
 }
