@@ -1,6 +1,8 @@
 // ---------- Zustand ----------
 const STORE='planspiel-v3';
 let S=null;
+// Auto-Sim: spielt mit der echten Engine, ohne Oberfläche, Einblendungen und Timer
+const SIM={on:false};
 let UI={act:null,lastRoll:null,peek:null,timerId:null,turnEnd:null,call:null,refl:null,flashQ:[],flashBusy:false,secretOpen:false,focus:null,preview:null,deltas:[]};
 let setupSettings={...DEFAULT_SETTINGS};
 let setupPlayers=[{name:'Ilka',eig:'ruhe',portrait:'p1'},{name:'Bernd',eig:'bauch',portrait:'p2'},{name:'Selin',eig:'perfekt',portrait:'p3'},{name:'Tomasz',eig:'kaffee',portrait:'p4'}];
@@ -12,7 +14,7 @@ const fill=t=>String(t).replace(/\{MA\}/g,(S&&P('MA')||{}).name||'Mitarbeitende:
 const two=()=>S.settings.dice==='2d6';
 const callThreshold=()=>two()?7:4;
 const eventsFor=round=>{const a=String(S.settings.events).split(',').map(x=>+x||1);return a[Math.min(round,a.length)-1]||1};
-function projectDiff(){const pd=String(S.settings.pd).split(',').map(x=>+x);const i=S.project<3?0:S.project<6?1:2;const v=(pd[i]||[4,5,7][i])+(S.settings.wagnisPlus||0);return two()?v+3:v}
+function projectDiff(){const pd=String(S.settings.pd).split(',').map(x=>+x);const i=S.project<3?0:S.project<6?1:2;const v=(pd[i]||String(DEFAULT_SETTINGS.pd).split(',').map(Number)[i])+(S.settings.wagnisPlus||0);return two()?v+3:v}
 const wagDiff=e=>e.diff+(S.settings.wagnisPlus||0);
 const bereitDiff=()=>two()?S.settings.bereit+3:S.settings.bereit;
 function pSuccess(diff,bonus){const need=diff-bonus;if(!two()){if(need<=1)return 1;if(need>6)return 0;return (7-need)/6}let c=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j>=need)c++;return c/36}
@@ -35,6 +37,17 @@ function wurfVal(w,e){if(!w)return 0;let v=w.alle||0;if(!e)return v+(w.Projekt||
 // Wochenziel: „Linie/Projekt“ für eine Woche
 function zielFor(round){const a=String(S.settings.ziele||'2/2').split(',');const [l,p]=String(a[Math.min(round,a.length)-1]||'2/2').split('/').map(x=>+x||0);return {l,p}}
 const zielStand=()=>({l:S.weekResolved||0,p:S.project-(S.weekStart?S.weekStart.p:S.project)});
+// v3.2: Vorstudie abgegeben, Wochendeckel, Bonus-Deckel, Bereitschaft einmal pro Woche
+// Folgekarte schon im Spiel? (Wochenleiste oder Tisch)
+const folgeBusy=id=>S.settings.folgeEinmal&&(S.open.some(x=>x.id===id)||S.scheduled.some(x=>x.card===id));
+const projectLocked=()=>S.project>=S.settings.projectTarget;
+// Bis zu welchem Feld darf die Projektfigur in dieser Woche? (der Wochenstein am Brett)
+const weekCapAt=()=>S.settings.weekCap?Math.min(S.settings.projectTarget,(S.weekStart?S.weekStart.p:0)+S.settings.weekCap):S.settings.projectTarget;
+const weekCapReached=()=>!projectLocked()&&S.settings.weekCap>0&&S.project>=weekCapAt();
+// Begründung, Helfer:in und Lernkarte zusammen höchstens +bonusCap
+const capExtra=parts=>{const t=parts.reduce((a,x)=>a+x.v,0);const c=S.settings.bonusCap;return c&&t>c?c:t};
+const bereitOk=()=>!(S.settings.bereitOnce&&S.bereitDone);
+const pushOk=()=>S.project>=(S.settings.pushFrom||0)&&!weekCapReached();
 const canLern=p=>!p.lernUsed&&!has(p,'hase')&&S.lern.some(k=>!k.used);
 const canReroll=p=>has(p,'bauch')&&!p.eigUsed&&p.chips>0;
 function mkCard(c){return {...c,protected:false,peeked:false}}
@@ -77,7 +90,7 @@ function logRoll(key,parts,total,diff,ok,label){
 }
 
 // ---------- Einblendungen ----------
-function flash(text,kind,ms,html){UI.flashQ.push({text:fill(text),kind:kind||'',ms:ms||1300,html:html||null});while(UI.flashQ.length>6){const i=UI.flashQ.findIndex(f=>f.kind!=='round'&&f.kind!=='dice');if(i<0)break;UI.flashQ.splice(i,1)}if(!UI.flashBusy)nextFlash()}
+function flash(text,kind,ms,html){if(SIM.on)return;UI.flashQ.push({text:fill(text),kind:kind||'',ms:ms||1300,html:html||null});while(UI.flashQ.length>6){const i=UI.flashQ.findIndex(f=>f.kind!=='round'&&f.kind!=='dice');if(i<0)break;UI.flashQ.splice(i,1)}if(!UI.flashBusy)nextFlash()}
 function nextFlash(){const f=$('flash'),d=f.firstElementChild;const it=UI.flashQ.shift();if(!it){UI.flashBusy=false;f.hidden=true;MO.flush();return}UI.flashBusy=true;f.hidden=true;void d.offsetWidth;if(it.html)d.innerHTML=it.html;else d.textContent=it.text;d.className=it.kind;d.style.setProperty('--dur',it.ms+'ms');f.hidden=false;setTimeout(nextFlash,it.ms)}
 function diceFlash(dice,parts,total,diff,ok,label){
   const calc=partsTxt(parts.slice(1));
@@ -92,8 +105,12 @@ function setStanding(v,why){
   if(S.standing===0&&!S.restructuring&&!S.over){S.restructuring=true;S.restructuringRound=S.round;logNarr(`Dr. Kessler hat genug gesehen. Der Vorstand übernimmt ${SCENARIO.bereich}, kommissarisch über ${SCENARIO.nachbar}. Es folgt eine letzte Woche mit einem Chip weniger pro Person.`);flash('Der Vorstand übernimmt euer Fachgebiet!','bad',2400);MO.note('uebernahme',{})}
 }
 function setProject(v,why){
-  const from=S.project;S.project=Math.max(0,Math.min(S.settings.projectTarget,v));const d=S.project-from;
-  if(d){logTrack('Projekt',from,S.project,why);S.week.push({k:'p',d,why:why||''});UI.deltas.push({k:'p',d,why:why||'',t:Date.now()});flash(S.project>=S.settings.projectTarget&&d>0?'Die Vorstudie ist fertig!':`Projekt ${sgn(d)}${why?': '+why:''}`,d>0?'good':'bad',1200)}
+  const from=S.project;
+  if(projectLocked()&&v<from){logSys(`Die Vorstudie ist abgegeben. ${why?'„'+why+'“ ':''}ändert nichts mehr daran.`);return}
+  if(v>from&&S.settings.weekCap){const cap=weekCapAt();if(v>cap){logSys(`Wochenstein: Die Vorstudie rückt diese Woche höchstens ${S.settings.weekCap} Felder vor, bis Feld ${cap}. Der Rest verfällt.`);flash(`Wochenstein erreicht: diese Woche nicht weiter als Feld ${cap}.`,'',1600);MO.note('wochenstein',{cap});v=Math.max(from,cap)}}
+  S.project=Math.max(0,Math.min(S.settings.projectTarget,v));const d=S.project-from;
+  if(d){logTrack('Projekt',from,S.project,why);S.week.push({k:'p',d,why:why||''});UI.deltas.push({k:'p',d,why:why||'',t:Date.now()});if(d>0&&projectLocked()){logNarr(`Die Vorstudie ist fertig und liegt bei ${SCENARIO.vorstand}. Ab jetzt zählt nur noch die Linie.`);MO.note('abgegeben',{})}
+    flash(S.project>=S.settings.projectTarget&&d>0?'Die Vorstudie ist fertig!':`Projekt ${sgn(d)}${why?': '+why:''}`,d>0?'good':'bad',1200)}
   if(S.settings.kopplung&&d>0)MILESTONES.forEach(m=>{if(from<m&&S.project>=m&&!S.milestones.includes(m)){S.milestones.push(m);logNarr(`Meilenstein: Die Vorstudie hat Stand ${m}. Dr. Kessler hat es gesehen.`);MO.note('meilenstein',{m});setStanding(S.standing+1,`Meilenstein ${m} bei der Vorstudie`)}});
 }
 // Prognose fürs Wochenende: was passiert, wenn ab jetzt nichts mehr geschieht. h = gedachte Handlung.
@@ -105,10 +122,11 @@ function forecast(h){
   S.open.forEach(e=>{if(e.type==='Chance'||e.protected||(h&&h.resolve===e.id))return;v-=penFor(e)});
   if(S.settings.stillstand){
     const pAct=S.projectActed||h?.side==='project',sAct=S.standingActed||h?.side==='standing';
-    if(!pAct)pr=Math.max(0,pr-(S.prio==='project'?2:1));
+    if(!pAct&&!projectLocked())pr=Math.max(0,pr-(S.prio==='project'?2:1));
     if(!sAct)v-=S.prio==='standing'?2:1;
   }
-  if(S.prio==='project'&&pr<=S.projectAtStart)v--;
+  if(S.prio==='project'&&pr<=S.projectAtStart&&!projectLocked())v--;
+  if(S.settings.weekCap)pr=Math.min(pr,Math.max(S.project,weekCapAt()));
   return {v:Math.max(0,Math.min(S.settings.standingMax,v)),p:pr};
 }
 
@@ -128,25 +146,35 @@ function drawRound(){
   S.week=[];S.weekStart={v:S.standing,p:S.project};
   if(S.round===1&&szen().intro){logNarr(szen().intro);szen().regeln.forEach(t=>logSys('Szenario: '+t))}
   if(S.settings.prio){S.prio=Math.random()<.5?'standing':'project';const t=S.prio==='standing'?`${SCENARIO.vorstand} ruft an: „Diese Woche zählt die Linie. Ich will keine Schlagzeilen.“ Liegengebliebene Karten kosten diese Woche 3 Vertrauen.`:`${SCENARIO.vorstand} ruft an: „Diese Woche will ich Fortschritt bei der Vorstudie sehen.“ Ohne Projektfortschritt kostet die Woche Vertrauen, Projektstillstand kostet doppelt.`;logNarr(t);flash(`Priorität der Woche: ${SIDE[S.prio]}`,'',1800)}
-  S.projectAtStart=S.project;S.standingActed=false;S.projectActed=false;S.weekResolved=0;S.zielErgebnis=null;
+  S.projectAtStart=S.project;S.bereitDone=false;S.patzerUsed=false;S.standingActed=false;S.projectActed=false;S.weekResolved=0;S.zielErgebnis=null;
   if(S.settings.wochenziel){S.ziel=zielFor(S.round);logNarr(`${SCENARIO.vorstand}: „Mein Ziel für diese Woche: Linie ${S.ziel.l} ${S.ziel.l===1?'Karte':'Karten'} vom Tisch, Vorstudie +${S.ziel.p}.“`);flash('','ziel',2600,`<div class="dk">Gruppenziel Woche ${S.round}</div><div class="zl"><span>Linie <b>${S.ziel.l}</b> ${S.ziel.l===1?'Karte':'Karten'}</span><span>Projekt <b>+${S.ziel.p}</b></span></div>`)}else S.ziel=null;
   const n=eventsFor(S.round);
   for(let i=0;i<n;i++){const e=drawEvent(i?'weitere Karte':null);if(e&&i)flash(`Und noch etwas: ${e.title}`,'bad',1300)}
   const due=S.scheduled.filter(x=>x.round<=S.round);S.scheduled=S.scheduled.filter(x=>x.round>S.round);
-  due.forEach(x=>{const e=drawEvent('Folge von früher',CARD(x.card));if(e)flash(`Die Rechnung von früher: ${e.title}`,'bad',1600)});
+  due.forEach(x=>{const e=drawEvent('Folge von früher',CARD(x.card));if(e&&x.plus)e.diff+=x.plus;if(e)flash(`Die Rechnung von früher: ${e.title}`,'bad',1600)});
   S.eventDone=true;
   MO.note('ziehen',{n,round:S.round,titles:S.open.map(e=>e.title)});
   if(S.prio)MO.note('prio',{prio:S.prio});
   if(due.length)MO.note('folge-kommt',{titles:due.map(x=>CARD(x.card).title)});
 }
-function schedule(cardId,delay){const r=S.round+delay;S.scheduled.push({round:r,card:cardId});logSys(`Folge: „${CARD(cardId).title}“ kommt in Woche ${r}.`);return r}
+// Jede Folgekarte gibt es einmal. Ist sie schon unterwegs (Wochenleiste) oder liegt sie offen, kommt keine zweite: ihre Hürde steigt um 1.
+function schedule(cardId,delay){
+  const t=CARD(cardId).title;
+  const open=S.open.find(x=>x.id===cardId),pend=S.scheduled.find(x=>x.card===cardId);
+  if(S.settings.folgeEinmal&&(open||pend)){
+    if(open){open.diff++;logSys(`„${t}“ liegt schon auf dem Tisch und wird schwerer: Wagnis jetzt ab ${wagDiff(open)}.`)}
+    else{pend.plus=(pend.plus||0)+1;logSys(`„${t}“ ist schon unterwegs (Woche ${pend.round}) und kommt schwerer: Hürde +${pend.plus}.`)}
+    return open?S.round:pend.round;
+  }
+  const r=S.round+delay;S.scheduled.push({round:r,card:cardId,plus:0});logSys(`Folge: „${t}“ kommt in Woche ${r}.`);return r}
 function resolveEvent(e,byKey,byText){
   S.open=S.open.filter(x=>x!==e);if(e.id<100)S.discard.push(e);S.weekResolved=(S.weekResolved||0)+1;
   L('act',byKey,`${P(byKey).name}: „${e.title}“ erledigt${byText?' ('+byText+')':''}.`,`${nm(byKey)}: <b>„${esc(e.title)}“ erledigt</b>${byText?' ('+esc(byText)+')':''}.`);
 }
-function afterRoll(p,r){
+function afterRoll(p,r,ok){
   if(r.crit){S.stats.sixes++;if(S.settings.critOnce&&S.critUsed){logSys('Glanzwurf, aber das Vertrauen ist diese Woche schon einmal gestiegen.')}else{S.critUsed=true;logNarr(`${p.name}, erzähl, was so gut lief.`);flash(`Glanzleistung! ${p.name}, erzähl, was so gut lief.`,'good');setStanding(S.standing+1,'Glanzwurf');MO.note('glanz',{p})}}
-  if(r.fumble){S.stats.ones++;logSys('Patzer! Zweites Ereignis.');flash('Patzer! Ein zweites Ereignis bricht herein.','bad');const e=drawEvent('Patzer');MO.note('patzer',{p,title:e?.title})}
+  if(r.fumble&&S.settings.patzer==='fehl'&&(ok||S.patzerUsed)){if(!ok)logSys('Eine 1, aber diese Woche gab es schon einen Patzer.');return}
+  if(r.fumble){S.stats.ones++;S.patzerUsed=true;logSys('Patzer! Ein zusätzliches Ereignis.');flash('Patzer! Ein zweites Ereignis bricht herein.','bad');const e=drawEvent('Patzer');MO.note('patzer',{p,title:e?.title})}
 }
 function helped(h,p){
   h.paired++;p.paired++;h.helpCount++;
@@ -169,6 +197,7 @@ function mods(p,opt,parts){
   if(opt.reason&&!has(p,'bauch')){b+=1;parts.push({v:1,l:'Begründung'});MO.note('begruendung',{p})}
   (opt.helpers||[]).forEach(k=>{const h=P(k);if(!h||h.chips<1||h.side!==p.side||h.noPair||h.out)return;h.chips--;helped(h,p);const v=helpVal(h,p);b+=v;parts.push({v,l:h.name});MO.note('helfer',{p,h,v})});
   if(opt.lern&&canLern(p)){const k=S.lern.find(x=>!x.used);k.used=true;p.lernUsed=true;b+=1;parts.push({v:1,l:'Lernkarte'});MO.note('lern',{p,text:k.text,wag:true})}
+  const cap=S.settings.bonusCap;if(cap&&b>cap){parts.push({v:cap-b,l:`Deckel +${cap}`});b=cap;MO.note('deckel',{p,cap})}
   return b;
 }
 // Konsequenzen einer Option in Worten (für Protokoll und Einblendungen)
@@ -218,6 +247,9 @@ function optCost(p,o,a,e){
 }
 // Sperren durch Eigenarten
 function optBlock(p,o,isProject){
+  if(o.later&&folgeBusy(o.later.card))return `„${CARD(o.later.card).title}“ ist schon unterwegs. Diesen Weg gibt es erst wieder, wenn sie erledigt ist.`;
+  if(isProject&&projectLocked())return 'Die Vorstudie ist abgegeben. Am Projekt gibt es nichts mehr zu tun.';
+  if(isProject&&weekCapReached())return `Wochenstein erreicht: Die Vorstudie rückt diese Woche nicht weiter als Feld ${weekCapAt()}.`;
   if(isProject&&o.id==='s'&&has(p,'perfekt'))return 'Perfektionist:in: „Schnell“ geht für dich nicht.';
   if(has(p,'bauch')&&!p.rolled&&!o.roll)return 'Bauchmensch: Deine erste Handlung der Woche ist ein Wagnis.';
   return null;
@@ -239,6 +271,7 @@ function startCommit(){
 }
 function chooseSide(p,side,auto){
   if(S.phase!=='commit'||S.players[S.turn]!==p||p.side)return;
+  if(side==='project'&&projectLocked())side='standing';
   stopTurnTimer();p.side=side;
   L('act',p.key,`${p.name}: setzt auf ${side==='standing'?'die Linie':'das Projekt'}${auto?' (Zeit abgelaufen)':''}.`,`${nm(p.key)}: setzt auf <b>${side==='standing'?'die Linie':'das Projekt'}</b>${auto?' <span class="fail">(Zeit abgelaufen)</span>':''}.`);
   MO.note('seite',{p,side,auto,st:sideCount('standing'),pr:sideCount('project'),left:S.players.filter(x=>!x.side).length});
@@ -246,7 +279,7 @@ function chooseSide(p,side,auto){
   if(S.players.every(x=>x.side)){flash(`Linie ${sideCount('standing')} · Projekt ${sideCount('project')}`,'',1500);startPlay()}else startTurnTimer();
   render();
 }
-function commitTimeout(){const p=S.players[S.turn];S.stats.timeouts++;chooseSide(p,sideCount('standing')<=sideCount('project')?'standing':'project',true)}
+function commitTimeout(){const p=S.players[S.turn];S.stats.timeouts++;chooseSide(p,projectLocked()||sideCount('standing')<=sideCount('project')?'standing':'project',true)}
 
 // ---------- Zugreihenfolge ----------
 function startPlay(){S.phase='play';logPhase('Spielphase');S.players.forEach(p=>p.passed=false);const i=S.players.findIndex(p=>p.key===S.lastAddressed);S.turn=i>=0?i:0;S.waitReroll=false;MO.note('spielphase',{st:sideCount('standing'),pr:sideCount('project')});beginTurn()}
@@ -260,7 +293,9 @@ function beginTurn(){
   UI.act=null;UI.lastRoll=null;S.waitReroll=false;UI.secretOpen=false;UI.preview=null;startTurnTimer();
 }
 function advanceTurn(){const p=S.players[S.turn];if(p.endRound){p.passed=true;p.endRound=false}S.turn=(S.turn+1)%S.players.length;beginTurn()}
-function passTurn(){const p=S.players[S.turn];if(!p.rolled&&p.chips>0)return;p.passed=true;logAct(p.key,'ist fertig für diese Woche.');MO.note('fertig',{p,left:p.chips});stopTurnTimer();advanceTurn();render()}
+// Ohne mögliche Handlung darf man auch ohne Zug fertig sagen (Projekt am Wochenstein oder abgegeben)
+const sideBlocked=p=>p.side==='project'&&(projectLocked()||weekCapReached());
+function passTurn(){const p=S.players[S.turn];if(!p.rolled&&p.chips>0&&!sideBlocked(p))return;p.passed=true;logAct(p.key,'ist fertig für diese Woche.');MO.note('fertig',{p,left:p.chips});stopTurnTimer();advanceTurn();render()}
 function turnTimeout(){
   const p=S.players[S.turn];S.stats.timeouts++;
   if(S.settings.timeoutMode==='hard'&&p.chips>0){p.chips--;L('act',p.key,`${p.name}: zögert zu lange. Chip verloren.`,`${nm(p.key)}: zögert zu lange. <span class="fail">Chip verloren.</span>`);flash(`Zu lange gezögert! ${p.name} verliert einen Chip.`,'bad')}
@@ -270,7 +305,7 @@ function turnTimeout(){
 function endPlay(){stopTurnTimer();S.turn=null;S.phase='escalation';UI.act=null;UI.preview=null;logSys('Spielphase beendet.');MO.note('wochenende',{})}
 const timed=()=>S&&(S.phase==='play'||S.phase==='commit');
 // Der Timer steht, solange ein Making-of-Kommentar offen ist oder gleich kommt.
-function startTurnTimer(){stopTurnTimer();if(!S.settings.turnTimer)return;UI.turnEnd=Date.now()+(S.phase==='commit'?Math.min(30,S.settings.turnSec):S.settings.turnSec)*1000;
+function startTurnTimer(){stopTurnTimer();if(SIM.on)return;if(!S.settings.turnTimer)return;UI.turnEnd=Date.now()+(S.phase==='commit'?Math.min(30,S.settings.turnSec):S.settings.turnSec)*1000;
   UI.timerId=setInterval(()=>{if(!S||!timed()||S.turn===null){stopTurnTimer();return}if(MO.busy()){UI.turnEnd+=200;return}if(Date.now()>=UI.turnEnd){stopTurnTimer();if(S.phase==='commit')commitTimeout();else turnTimeout()}else renderTimer()},200);renderTimer()}
 function stopTurnTimer(){if(UI.timerId){clearInterval(UI.timerId);UI.timerId=null}UI.turnEnd=null}
 
@@ -301,7 +336,7 @@ function doAction(p,kind,opt={}){
       MO.note('wagnis',{p,e,o,w,wd,pen:penFor(e)});
       if(w.ok){flash(`Das Wagnis geht auf!`,'good');applyEffects(p,o,e,o.label)}
       else{flash(`Das Wagnis geht schief.`,'bad');applyEffects(p,{...o.roll.fail},e,null);if(!o.roll.fail.escalateNow)logSys(`„${e.title}“ bleibt liegen.`)}
-      afterRoll(p,w.r);
+      afterRoll(p,w.r,w.ok);
       if(!w.ok&&canReroll(p)&&S.open.includes(e)){S.waitReroll=true;UI.act=null;render();return}
     } else {S.stats.sicher++;MO.note('sicher',{p,e,o,c,pen:penFor(e)});flash(`${o.label}: ${consText(o)||'erledigt'}`,'');applyEffects(p,o,e,o.label)}
     if(o.out)logNarr(o.out);
@@ -319,20 +354,20 @@ function doAction(p,kind,opt={}){
       UI.lastRoll={e:null,total:w.total,ok:w.ok,bonus:w.bonus,optId:'w',diff};
       MO.note('projekt-w',{p,w,diff});
       if(w.ok){flash('Die Idee trägt!','good');setProject(S.project+1,'Projekt-Wagnis: die Idee trägt')}else flash('Die Idee trägt nicht. Chip weg.','bad');
-      afterRoll(p,w.r);
+      afterRoll(p,w.r,w.ok);
       if(!w.ok&&canReroll(p)){S.waitReroll=true;UI.act=null;render();return}
     } else {S.stats.sicher++;MO.note('projekt-'+o.id,{p,o});applyEffects(p,{...o,resolve:false},null,'Projekt '+o.label.toLowerCase())}
     if(o.out)logNarr(o.out);
     ends=true;
   }
   if(kind==='bereit'){
-    if(p.chips<1||p.side!=='standing'||S.open.length)return startTurnTimer();
-    p.chips--;p.rolled=true;S.standingActed=true;const diff=bereitDiff();
+    if(p.chips<1||p.side!=='standing'||S.open.length||!bereitOk())return startTurnTimer();
+    p.chips--;p.rolled=true;S.standingActed=true;S.bereitDone=true;const diff=bereitDiff();
     logAct(p.key,'hält die Linie am Laufen (Bereitschaft).');
     const w=wagnisRoll(p,opt,diff,'Bereitschaft',wagBase(p,{type:'Bereit'}));
     MO.note('bereit',{p,w,diff});
     if(w.ok)setStanding(S.standing+1,'Bereitschaft: der Laden läuft');else flash('Routine. Niemand merkt etwas.','');
-    afterRoll(p,w.r);ends=true;
+    afterRoll(p,w.r,w.ok);ends=true;
   }
   if(kind==='reroll'){
     const lr=UI.lastRoll;if(!lr)return;const e=lr.e?S.open.find(x=>x.id===lr.e):null;if(lr.e&&!e)return;if(p.chips<1)return;
@@ -340,7 +375,7 @@ function doAction(p,kind,opt={}){
     logAct(p.key,'legt nach (Bauchmensch).');const parts=[{v:r.d.join('+'),l:null},{v:b,l:'Boni wie zuvor'}];logRoll(p.key,parts,total,diff,ok,'Nachwurf');diceFlash(r.d,parts,total,diff,ok,`${p.name}: Nachwurf`);
     MO.note('e-bauch',{p,ok});
     if(ok){S.stats.succ++;if(e){const o=e.opts.find(x=>x.id===lr.optId);if(o)applyEffects(p,o,e,o.label+' (Nachwurf)');else resolveEvent(e,p.key,'Nachwurf')}else setProject(S.project+1,'Nachwurf: die Idee trägt doch')}else S.stats.fails++;
-    afterRoll(p,r);S.waitReroll=false;ends=true;
+    afterRoll(p,r,ok);S.waitReroll=false;ends=true;
   }
   if(kind==='keep'){S.waitReroll=false;ends=true}
   if(kind==='puffer'){if(!S.settings.puffer||S.puffer<1||has(p,'feierabend'))return startTurnTimer();S.puffer--;p.chips++;logAct(p.key,'nimmt einen Chip aus dem gemeinsamen Puffer.');flash(`${p.name} nimmt sich Zeit aus dem Puffer.`,'');MO.note('puffer',{p})}
@@ -349,7 +384,7 @@ function doAction(p,kind,opt={}){
     if(optBlock(p,{},false))return startTurnTimer();
     if(p.abilityKey==='help'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||p.chips<1||p.helpUsed||p.side!=='standing')return startTurnTimer();p.chips--;p.helpUsed=true;p.rolled=true;e.diff=Math.max(1,e.diff-1);logAct(p.key,`holt Hilfe von außen. „${e.title}“: Wagnis jetzt ab ${wagDiff(e)}.`);flash(`Hilfe von außen! „${e.title}“ wird leichter.`,'good');MO.note('f-help',{p,e});ends=true}
     if(p.abilityKey==='solve'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||e.type!=='Störung'||p.chips<2||p.abilityUsed||p.side!=='standing')return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.standingActed=true;flash(`${p.name} zieht „${e.title}“ durch!`,'good');resolveEvent(e,p.key,'Fähigkeit, ohne Nebenwirkung');MO.note('f-solve',{p,e,pen:penFor(e)});ends=true}
-    if(p.abilityKey==='push'){if(p.chips<2||p.abilityUsed||p.side!=='project')return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.projectActed=true;logAct(p.key,'setzt den Projektschub ein.');MO.note('f-push',{p});setProject(S.project+3,'Projektschub');ends=true}
+    if(p.abilityKey==='push'){if(p.chips<2||p.abilityUsed||p.side!=='project'||!pushOk()||projectLocked())return startTurnTimer();p.chips-=2;p.abilityUsed=true;p.rolled=true;S.projectActed=true;logAct(p.key,'setzt den Projektschub ein.');MO.note('f-push',{p});setProject(S.project+(S.settings.pushGain||3),'Projektschub');ends=true}
   }
   if(kind==='eig'){
     const k=eigOf(p);if(p.eigUsed)return startTurnTimer();
@@ -378,12 +413,12 @@ function escalate(){
   });
   S.open=keep;
   if(S.settings.stillstand){
-    if(!S.projectActed){const d=S.prio==='project'?2:1;logNarr('Niemand hat diese Woche an der Vorstudie gearbeitet. Was liegen bleibt, veraltet.');setProject(S.project-d,'Stillstand: niemand war am Projekt');MO.note('stillstand',{was:'Projekt'})}
+    if(!S.projectActed&&!projectLocked()){const d=S.prio==='project'?2:1;logNarr('Niemand hat diese Woche an der Vorstudie gearbeitet. Was liegen bleibt, veraltet.');setProject(S.project-d,'Stillstand: niemand war am Projekt');MO.note('stillstand',{was:'Projekt'})}
     if(!S.standingActed){const d=S.prio==='standing'?2:1;logNarr('Niemand hat sich diese Woche um die Linie gekümmert. Das Depot merkt es, der Vorstand auch.');setStanding(S.standing-d,'Stillstand: niemand war in der Linie');MO.note('stillstand',{was:'Linie'})}
   }
-  if(S.prio==='project'&&S.project<=S.projectAtStart){logNarr(`${SCENARIO.vorstand} wollte Fortschritt sehen. Es gab keinen.`);setStanding(S.standing-1,'Priorität Projekt, aber kein Fortschritt')}
+  if(S.prio==='project'&&S.project<=S.projectAtStart&&!projectLocked()){logNarr(`${SCENARIO.vorstand} wollte Fortschritt sehen. Es gab keinen.`);setStanding(S.standing-1,'Priorität Projekt, aber kein Fortschritt')}
   // Wochenziel abrechnen
-  if(S.settings.wochenziel&&S.ziel){const z=zielStand();const okL=z.l>=S.ziel.l,okP=z.p>=S.ziel.p;S.zielErgebnis={okL,okP,l:z.l,p:z.p};
+  if(S.settings.wochenziel&&S.ziel){const z=zielStand();const okL=z.l>=S.ziel.l,okP=z.p>=S.ziel.p||projectLocked();S.zielErgebnis={okL,okP,l:z.l,p:z.p};
     logSys(`Wochenziel: Linie ${z.l}/${S.ziel.l} ${okL?'erreicht':'verfehlt'}, Projekt ${sgn(z.p)}/+${S.ziel.p} ${okP?'erreicht':'verfehlt'}.`);
     if(okL&&okP){logNarr(`${SCENARIO.vorstand}: „Ziel erreicht. So stelle ich mir das vor.“`);if(S.settings.zielBonus)setStanding(S.standing+S.settings.zielBonus,'Wochenziel erreicht')}
     MO.note('ziel-ende',{okL,okP,z,ziel:S.ziel})}
@@ -391,7 +426,7 @@ function escalate(){
 }
 function toCall(){S.phase='call';UI.call={q:pickQuestion(),done:false};logPhase('Vorstands-Call');MO.note('call',{});render()}
 function pickQuestion(){
-  const qs=CALL_QUESTIONS.filter(q=>!(q.startsWith('Warum stehen')&&!S.open.length)&&!(q.startsWith('Wer hat entschieden')&&!S.open.some(e=>e.type==='Störung'))&&!(q.includes('Süd')&&!S.nachbarDebt));
+  const qs=CALL_QUESTIONS.filter(q=>!(q.startsWith('Warum stehen')&&!S.open.length)&&!(q.startsWith('Wer hat entschieden')&&!S.open.some(e=>e.type==='Störung'))&&!(q.includes('Süd')&&!S.nachbarDebt)&&!(q.startsWith('Warum sehe ich keinen Fortschritt')&&(S.project>S.projectAtStart||projectLocked())));
   return qs[Math.floor(Math.random()*qs.length)]||CALL_QUESTIONS[2];
 }
 const callers=()=>S.players.filter((p,i)=>i===0||has(p,'folien'));
@@ -428,7 +463,10 @@ function finishReflection(cards){
   MO.note('neue-woche',{round:S.round,...notes});render();
 }
 function endGame(){
-  S.over=true;S.phase='end';stopTurnTimer();S.won=S.project>=S.settings.projectTarget&&S.standing>0;
+  // Schlussrechnung: Folgekarten nach dem Spielende und die Schuld bei Süd
+  if(S.settings.suedEnde&&S.nachbarDebt>=S.settings.suedEnde&&!S.restructuring){const n=Math.floor(S.nachbarDebt/S.settings.suedEnde);logNarr(`Frau Brandt erzählt Dr. Kessler, wer euch alles geholfen hat (${S.nachbarDebt} Süd-Marker).`);setStanding(S.standing-n,`Schlussrechnung: Schuld bei Süd (${S.nachbarDebt})`)}
+  if(S.settings.folgeEnde&&S.scheduled.length&&!S.restructuring){const n=S.scheduled.length*S.settings.folgeEnde;logNarr(`Die Rechnung kommt trotzdem: ${S.scheduled.length} Folgekarte${S.scheduled.length>1?'n':''} auf der Wochenleiste nach dem Spielende.`);setStanding(S.standing-n,`Schlussrechnung: Folgekarten nach dem Spielende (${S.scheduled.length})`);S.scheduled=[]}
+  S.over=true;S.phase='end';stopTurnTimer();S.won=S.project>=S.settings.projectTarget&&S.standing>=Math.max(1,S.settings.winV||1);
   logPhase('Spielende');logSys(`Projekt ${S.project}/${S.settings.projectTarget}, Vertrauen ${S.standing}. ${S.won?'Teamziel erreicht.':'Teamziel verfehlt.'}`);
   flash(S.won?'Teamziel erreicht!':'Teamziel verfehlt.',S.won?'good':'bad',2600);MO.note('ende',{won:S.won});render();
 }

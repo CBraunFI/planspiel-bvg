@@ -1,6 +1,6 @@
 # Spielleitungs-Heft – Fachgebiet Nord-Ost
 
-Stand: 20.11.2026 · Regelstand v3.1 · zum Vorlesen und Nachschlagen während des Spiels
+Stand: 03.12.2026 · Regelstand v3.2 · zum Vorlesen und Nachschlagen während des Spiels. Erzeugt mit `node tools/heft.js` aus `js/daten.js` und `js/makingof.js`, genau wie Simulator und Druckbogen.
 
 ## Szenario (zu Beginn vorlesen)
 
@@ -10,6 +10,29 @@ Ihr seid das Fachgebiet Nord-Ost: zwei Straßenbahnlinien, ein Betriebshof, 140 
 
 Vor dem Spiel wählt die Spielleitung die **Lage in Berlin** (siehe „Szenarien“). Ohne besondere Lage spielt ihr „Ganz normale Wochen“.
 
+## Spielregel auf einen Blick
+
+Dieselbe Regel liegt als A4-Blatt im Druckbogen (Bereich „Spielregel“) und als Spielhilfe bei jeder Person.
+
+**Ziel.** Ihr gewinnt gemeinsam, wenn nach Woche 4 die Vorstudie fertig ist (Projekt 8, das Szenario kann 7 sagen) **und** das Vertrauen des Vorstands mindestens 4 beträgt, also außerhalb des roten Bereichs. Fällt das Vertrauen auf 0, übernimmt Süd: noch eine letzte Woche mit je einem Chip weniger, dann ist das Spiel verloren.
+
+**Aufbau.** Vertrauen 6, Projekt 0, Sterne auf 3 und 6. Szenario-Tafel offen, Stapel nach der Tafel. Jede Person: Tableau, Rollen- und Eigenart-Karte offen, Zielkarte verdeckt, zwei Ansagekarten, 3 Chips. Folgekarten liegen getrennt, jede einmal.
+
+**Eine Woche.**
+1. **Anruf und Ereignisse:** Prioritätswürfel (1–3 Linie, 4–6 Projekt). Gruppenziel auf die Zieltafel (Linie/Projekt: W1 2/2 · W2 2/2 · W3 3/2 · W4 3/2). Wochenstein 3 Felder vor die Projektfigur. 3 / 4 / 4 / 5 Ereignisse ziehen, dazu die Folgekarten der Woche.
+2. **Ansage:** reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt, offen. Gilt die ganze Woche. Nach Abgabe der Vorstudie sagen alle Linie an.
+3. **Spielphase:** reihum je eine Handlung, bis alle fertig sind. Mindestens eine Handlung pro Person, außer wer Projekt angesagt hat und am Wochenstein steht.
+4. **Wochenende:** Jede offene Karte Vertrauen −2 (Priorität Linie −3, Szenario ggf. −1 extra) und Hürde +1. Chancen verfallen. Niemand am Projekt: Projekt −1 (Priorität Projekt −2). Niemand in der Linie: Vertrauen −1 (Priorität Linie −2). Priorität Projekt ohne Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +1. Je 2 übrige Chips: 1 Puffer-Chip (höchstens 2). Bereitschaftsfeld leeren.
+5. **Abrechnung** vorlesen. 6. **Vorstands-Call:** W6 ab 4 Vertrauen +1, sonst −1; Widerspruch −1, nächste Woche +1 Chip. 7. **Reflexion:** Lernkarte.
+
+**Dein Zug.** Karte bearbeiten (Linie): Weg wählen, Chips zahlen; Eigenart und Szenario ändern den Preis je Art, nie unter 1; ab 2 Chips zahlt eine Helferin oder ein Helfer mit gleicher Ansage 1 Chip mit. Wagnis: 1 Chip, W6 gegen die Hürde; Schwerpunkt +2, Rolle/Eigenart/Szenario je Kartentyp; Begründung +1, Helfer:in +2 (zahlt 1 Chip), Lernkarte +1, diese drei **zusammen höchstens +3**. Glanzwurf (6): Vertrauen +1, 1× pro Woche. Patzer (1 bei misslungenem Wurf): ein Ereignis mehr, 1× pro Woche. Projekt (Projekt): Aktionskarte, Hürden 6 / 7 / 8, je offene Störung −1, Skepsis −1, nie über den Wochenstein. Bereitschaft (Linie, Tisch leer): 1 Chip, W6 ab 5: Vertrauen +1, einmal pro Woche fürs Team. Fähigkeit der Rolle. Ohne Zug: Puffer-Chip nehmen. Keine Chips: Überstunden (einmal pro Woche) oder fertig. Höchstens eine Lernkarte pro Person und Woche.
+
+**Folgekarten und Süd.** Jede Folgekarte gibt es einmal: Liegt sie nicht im Folgestapel, ist jeder Weg gesperrt, der sie bringen würde; kommt sie durch einen Fehlschlag trotzdem, Hürde +1 auf die vorhandene. Jeder Süd-Marker macht „Süd greift zu“ um 1 schwerer; ist die Karte nicht mehr im Stapel oder auf dem Tisch, kommt nächste Woche „Süd will mitreden“.
+
+**Leisten.** Meilensteine 3 und 6: Vertrauen +1 einmalig. Vertrauen 1–3: Projekt-Wagnisse −1. Projekt am Ziel: abgegeben, Leiste gesperrt, kein Stillstand und keine Projekt-Priorität mehr, Projekt-Wochenziel gilt als erreicht.
+
+**Spielende.** Schlussrechnung: jede Folgekarte noch auf der Wochenleiste Vertrauen −1, je 2 Süd-Marker Vertrauen −1. Dann Ziel prüfen und verdeckte Seiten aufdecken.
+
 ## Die Rollen (offene Seite und verdeckte Seite)
 
 Jede Rolle hat einen Schwerpunkt (+2 auf Wagnisse bei passenden Karten), eine Fähigkeit und einen Malus.
@@ -18,7 +41,7 @@ Jede Rolle hat einen Schwerpunkt (+2 auf Wagnisse bei passenden Karten), eine F�
 |---|---|---|---|---|---|
 | Bereichsleitung | +2 bei Politik | Hilfe von außen: 1 Chip, ein Wagnis wird um 1 leichter (1×/Runde) | Weit weg vom Gleis: Bei Störungen sind deine Wagnisse −1. | Das Vertrauen des Vorstands darf nie unter 4 fallen | Dr. Kessler plant eine Umstrukturierung, falls die Vorstudie kippt. Nord-Ost würde unter Süd aufgehen |
 | Teamleitung Linie | +2 bei Störung | Störung durchziehen: 2 Chips, ohne Wurf und ohne Nebenwirkung (1×/Spiel) | Der Tagesbetrieb geht vor: Projekt-Wagnisse sind bei dir −1. | Jede Störung in der Runde lösen, in der sie kommt | Mitarbeitende:r hat ein Angebot von Frau Brandt aus Süd und hat es dir im Vertrauen gesagt |
-| Teamleitung Projekt | +2 bei Chance | Projektschub: 2 Chips für +3 Projekt, ohne Nebenwirkung (1×/Spiel) | Du denkst in Arbeitspaketen: Bei Team-Karten sind deine Wagnisse −1. | Das Projekt darf nie zwei Runden in Folge stehen bleiben | Frau Brandt will die Vorstudie nach Süd holen. Es gab schon ein Gespräch mit Dr. Kessler |
+| Teamleitung Projekt | +2 bei Chance und beim Projekt-Wagnis | Projektschub: 2 Chips für Projekt +2, ohne Wurf und ohne Nebenwirkung (1×/Spiel, erst ab Projekt 3) | Du denkst in Arbeitspaketen: Bei Team-Karten sind deine Wagnisse −1. | Das Projekt darf nie zwei Runden in Folge stehen bleiben | Frau Brandt will die Vorstudie nach Süd holen. Es gab schon ein Gespräch mit Dr. Kessler |
 | Mitarbeitende:r | +2 bei Team | Störungsbereitschaft: +2 auf Wagnisse bei Störungen (passiv) | In der Vorstandsetage kennt dich keiner: Bei Politik-Karten sind deine Wagnisse −1. | Du hast ein Angebot aus Süd. Du bleibst, wenn du bis Ende Runde 3 zweimal „zu zweit“ gespielt hast. Sonst: Runde 4 nur ein Chip | Flurfunk: Süd hat gerade Kapazität übrig und sucht Aufgaben |
 
 ## Handlungen und ihre Preise
@@ -27,14 +50,14 @@ Jede Ereigniskarte hat zwei bis vier Handlungen. Jede kostet 1, 2 oder 3 Chips: 
 
 Jede Handlung (außer dem Wagnis) hat eine **Art**. Eigenarten und Szenario verschieben den Preis je Art um einen Chip, nie unter 1 Chip:
 
-- **Selbst anpacken**
-- **Abgeben**
-- **Gespräch**
-- **Dienstweg**
-- **Hilfe holen**
-- **Vollprogramm**
+- **Selbst anpacken** (S)
+- **Abgeben** (A)
+- **Gespräch** (G)
+- **Dienstweg** (D)
+- **Hilfe holen** (H)
+- **Vollprogramm** (V)
 
-Wer sich helfen lässt („zu zweit“), lässt bei Handlungen ab 2 Chips einen Chip von der helfenden Person bezahlen. Eine Lernkarte spart ebenfalls einen Chip.
+Wer sich helfen lässt („zu zweit“), lässt bei Handlungen ab 2 Chips einen Chip von der helfenden Person bezahlen. Eine Lernkarte spart ebenfalls einen Chip. Ein Weg mit Folgekarte geht nur, wenn diese Folgekarte im Folgestapel liegt.
 
 ## Eigenart-Karten (25 Stück)
 
@@ -68,42 +91,33 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder zieht sie verdec
 | 24 | **Sparfuchs** „Geht das nicht günstiger?“ | Du findest immer einen Weg, das Vollprogramm billiger zu machen. | Fremde kosten Geld: Hilfe holen ist bei dir teurer, und Chancen sind dir verdächtig (−1). | Vollprogramm −1 · Hilfe holen +1 | Kostenbewusstsein |
 | 25 | **Klartext** „Das muss man doch mal sagen dürfen!“ | Bei Politik-Karten sind deine Wagnisse +2. | Bei Team-Karten −1. Nicht jeder verträgt deine Ehrlichkeit. | Dienstweg −1 · Gespräch +1 | Ehrlichkeit |
 
-## Regeln, die die Spielleitung jede Woche ansagt
-
-- **Gruppenziel der Woche:** Zu Beginn jeder Woche gibt Dr. Kessler das Gruppenziel vor: **Linie X** (so viele Karten müssen in dieser Woche vom Tisch) und **Projekt Y** (so viele Felder Fortschritt). Die Spielleitung schreibt es groß auf die Zieltafel neben dem Brett. Standard: Woche 1: 2/+2 · Woche 2: 2/+2 · Woche 3: 3/+2 · Woche 4: 3/+2. Das Szenario kann andere Ziele setzen. Erreicht das Team beides, steigt das Vertrauen am Wochenende um 1.
-- **Priorität der Woche:** Zu Beginn jeder Woche ruft Dr. Kessler an und sagt, was zählt: Linie oder Projekt. Bei Priorität Linie kostet jede liegengebliebene Karte 3 statt 2 Vertrauen. Bei Priorität Projekt kostet Projektstillstand 2 statt 1, und ohne Projektfortschritt sinkt das Vertrauen um 1.
-- **Stillstand kostet:** Arbeitet in einer Woche niemand am Projekt: Projekt −1. Kümmert sich niemand um die Linie: Vertrauen −1.
-- **Jeder Weg hat seinen Preis:** Billige Handlungen haben Nebenwirkungen, das Vollprogramm kostet 3 Chips. Eigenarten und Szenario verschieben die Preise. Die Fähigkeiten der Rollen sind der günstigste saubere Weg.
-- **Chips sind Führungszeit:** drei pro Woche. Übrige Chips des Teams werden am Wochenende zu Puffer (zwei übrige = ein Puffer-Chip, höchstens zwei in der Schale, jeder darf nehmen). Wer keine Chips mehr hat, darf Überstunden machen: ein Chip jetzt, nächste Woche einer weniger, und ein Strich auf dem Erschöpfungsmarker. Beim dritten Strich fällt die Person eine Woche aus.
-- **Wagnis:** Die Hürde auf der Karte plus 1. Schwerpunkt +2, Begründung +1, Helfer +2, Lernkarte +1, dazu Rolle, Eigenart und Szenario je nach Kartentyp. Patzer bei der 1, Glanzwurf bei der 6 (Vertrauen +1, einmal pro Woche).
-- **Die Leisten hängen zusammen:** Erreicht das Projekt die Meilensteine 3 und 6, steigt das Vertrauen einmalig um 1 (Stern auf der Projektleiste umdrehen). Steht das Vertrauen bei 3 oder darunter, ist der Vorstand skeptisch: Projekt-Wagnisse −1, solange das so bleibt.
-- **Ohne Stoppuhr:** In der Grundregel wird in Ruhe gespielt. Wer Tempo will, nimmt die 60-Sekunden-Sanduhr dazu (im Simulator: „Zugtimer“ in den Einstellungen).
-- **Wochenabrechnung:** Nach der Eskalation liest die Spielleitung die Abrechnung vor: jede Bewegung auf einer Leiste mit ihrem Grund, dazu das Gruppenziel, erreicht oder verfehlt.
-
 ## Spielmaterial der Brett- und Kartenfassung
 
-- Spielbrett: Wochenleiste (4 Wochen, mit Gruppenziel je Woche, Feldern für verdeckte Folgekarten und dem Telefon-Plättchen für die Priorität), Vertrauensleiste 0 bis 10 (Felder 1 bis 3 rot: Skepsis), Projektleiste 0 bis 8 (Anlauf, Kernarbeit, Abschluss, Sterne bei 3 und 6), Süd-Feld, Puffer-Schale
-- Zieltafel (abwischbar) für das Gruppenziel der Woche
+- Spielregel (A4, beidseitig) und vier Spielhilfen (Eine Woche / Dein Zug)
+- Spielbrett: Wochenleiste (4 Wochen, mit Gruppenziel je Woche, Feldern für verdeckte Folgekarten und dem Telefon-Plättchen für die Priorität), Vertrauensleiste 0 bis 10 (Felder 1 bis 3 rot: Skepsis; Ziel am Ende mindestens 4), Projektleiste 0 bis 8 (Anlauf, Kernarbeit, Abschluss, Sterne bei 3 und 6), Süd-Feld, Bereitschaftsfeld, Puffer-Schale
+- Zieltafel (abwischbar) für das Gruppenziel der Woche, Wochenstein
 - Zwei Spielfiguren für die Leisten
-- 30 Ereigniskarten, 9 Folgekarten (eigene Rückseite), 5 Szenario-Karten, 5 Szenario-Tafeln
+- 30 Ereigniskarten, 9 Folgekarten (eigene Rückseite, jede einmal), 5 Szenario-Karten, 5 Szenario-Tafeln
 - Je Person: Tableau, Rollenkarte, Eigenart-Karte, verdeckte Zielkarte, zwei Ansagekarten (Linie, Projekt), Erschöpfungsmarker mit drei Feldern
 - 4 Projekt-Aktionskarten (Gründlich, Schnell, Süd einbinden, Wagnis)
 - 25 Eigenart-Karten, zwei W6 und der Prioritätswürfel
-- Chips (Führungszeit), Puffer-Chips, Süd-Marker, Plättchen: +1, −1, Schloss, Teetasse, Ohr, Mond
+- Chips (Führungszeit), Puffer-Chips, Süd-Marker, Hürde-Plättchen +1 und −1, Plättchen Schloss, Teetasse, Ohr, Mond
 - Blanko-Lernkarten, Abrechnungsblock, optional eine 60-Sekunden-Sanduhr
 
 ## Projektoptionen
 
+Nie über den Wochenstein: Die Projektfigur rückt pro Woche höchstens 3 Felder vor. Projektschub der Teamleitung Projekt: Projekt +2, erst ab Projekt 3.
+
 | Weg | Kosten | Folge | Ausgang |
 |---|---|---|---|
 | **Gründlich** · Sauber recherchiert, sauber geschrieben, und sonst diese Woche nichts. | 2 Chips (3 im Abschluss ab Projekt 6; Perfektionist:in je +1) | Projekt +1, danach fertig für die Woche | Ein Kapitel steht. Du hast es ganz geschrieben, und sonst nichts. |
-| **Schnell** · Erst mal etwas Vorzeigbares. | 1 Chip | Projekt +1, Folgekarte „Nacharbeit an der Vorstudie“ in 2 Wochen | Zehn Seiten in zwei Tagen. Sie sehen gut aus. |
+| **Schnell** · Erst mal etwas Vorzeigbares. | 1 Chip | Projekt +1, Folgekarte „Nacharbeit an der Vorstudie“ in 1 Woche (nur wenn sie im Folgestapel liegt) | Zehn Seiten in zwei Tagen. Sie sehen gut aus. |
 | **Süd einbinden** · Die haben Leute und Interesse. | 1 Chip | Projekt +1, Schuld bei Süd | Zwei Leute aus Süd schreiben mit. Frau Brandt bekommt den Entwurf in Kopie. |
-| **Wagnis** · Du setzt auf eine Idee, die entweder trägt oder nicht. | 1 Chip | Wurf gegen die Projekt-Hürde je Phase · Erfolg: Projekt +1 · Fehlschlag: Chip weg | Du schreibst die Idee auf und zeigst sie herum. |
+| **Wagnis** · Du setzt auf eine Idee, die entweder trägt oder nicht. | 1 Chip | Wurf gegen die Projekt-Hürde je Phase (6 / 7 / 8) · Erfolg: Projekt +1 · Fehlschlag: Chip weg | Du schreibst die Idee auf und zeigst sie herum. |
 
 ## Szenarien: die Lage in Berlin
 
-Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert den Stapel (eine eigene Szenario-Karte kommt in Woche 1 als erste, einige Karten werden früh eingemischt, andere fliegen raus), die Gruppenziele und gibt Sonderregeln für alle. Die Szenario-Tafel liegt offen neben dem Brett.
+Das Szenario wird vor dem Spiel gewählt und gilt alle 4 Wochen. Es ändert den Stapel (eine eigene Szenario-Karte kommt in Woche 1 als erste, einige Karten werden früh eingemischt, andere fliegen raus), die Gruppenziele und gibt Sonderregeln für alle. Die Szenario-Tafel liegt offen neben dem Brett.
 
 ### Staatsbesuch in Berlin
 
@@ -189,14 +203,14 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wie lange dauert die Reparatur?“ Bis mittags, wenn nichts dazwischenkommt. „Haben wir Busse?“ Drei, alle anderen sind im Umlauf.
 
-**Wenn sie liegen bleibt:** Der Ersatzverkehr läuft chaotisch, die Presse ruft an.
+**Wenn sie liegen bleibt:** Der Ersatzverkehr läuft chaotisch, die Presse ruft an. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Süd um Busse bitten** · Ein Anruf bei Frau Brandt, zwanzig Minuten später rollen fremde Busse. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Frau Brandt sagt sofort zu. „Gern. Wir helfen uns doch.“ Sie sagt es so, dass du es dir merkst. |
 | **Ersatzverkehr aus eigener Kraft** · Alle verfügbaren Busse, die Schicht bleibt länger. | Selbst anpacken | 2 Chips | erledigt, Folgekarte „Erschöpfte Schicht“ in 2 Wochen | Bis mittags fahren eure Busse im Pendel. Die Frühschicht geht um 15 Uhr nach Hause, nicht um 13. Niemand beschwert sich. Noch nicht. |
 | **Großeinsatz mit Fahrgastlenkung** · Busse, Leute an jeder Haltestelle, Durchsagen im Minutentakt. | Vollprogramm | 3 Chips | erledigt | An jeder Haltestelle steht jemand in Warnweste und erklärt den Weg. Am Abend schreibt ein Fahrgast: „So muss das laufen.“ |
-| **Provisorium** · Der Werkstattmeister sagt, er kriegt das mit Draht und Klemmen hin. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Der Meister steht auf der Leiter und flucht leise. |
+| **Provisorium** · Der Werkstattmeister sagt, er kriegt das mit Draht und Klemmen hin. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort (Vertrauen −2, Hürde +1) | Der Meister steht auf der Leiter und flucht leise. |
 
 ### 2 · Krankheitswelle Frühschicht (Störung, an TL Linie, Wagnis-Hürde 5)
 
@@ -204,7 +218,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Können wir Fahrten streichen?“ Könnt ihr, das merkt der Vorstand. „Wer hat frei?“ Niemand, der nicht schon letzte Woche eingesprungen ist.
 
-**Wenn sie liegen bleibt:** Überstunden häufen sich, die Arbeitnehmervertretung beschwert sich.
+**Wenn sie liegen bleibt:** Überstunden häufen sich, die Arbeitnehmervertretung beschwert sich. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -219,7 +233,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Können wir ihn abschleppen?“ Nicht ohne Polizei. „Wie lange steht er?“ Bis jemand entscheidet.
 
-**Wenn sie liegen bleibt:** Verspätungen summieren sich über den ganzen Tag.
+**Wenn sie liegen bleibt:** Verspätungen summieren sich über den ganzen Tag. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -233,12 +247,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wer hat recht?“ Beide ein bisschen. „Was passiert, wenn wir nichts sagen?“ Sie warten weiter.
 
-**Wenn sie liegen bleibt:** Beide Teams warten jetzt demonstrativ aufeinander.
+**Wenn sie liegen bleibt:** Beide Teams warten jetzt demonstrativ aufeinander. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Machtwort: Planung übernimmt** · Entschieden. Die Werkstatt hat es gehört. | Dienstweg | 1 Chip | erledigt, Folgekarte „Werkstatt zieht sich zurück“ in 1 Woche | Die Planung freut sich. Die Werkstatt sagt nichts, und das ist das Problem. |
-| **Beide an einen Tisch** · Ein Nachmittag Moderation, danach ziehen sie gemeinsam. | Gespräch | 2 Chips | erledigt, Projekt +1, nächste Woche 1 Chip weniger | Nach vier Stunden gibt es eine Aufgabenliste und einen Kuchen. Das Projekt macht einen Schritt. Deine nächste Woche ist schon halb verplant. |
+| **Beide an einen Tisch** · Ein Nachmittag Moderation, danach ziehen sie gemeinsam. | Gespräch | 2 Chips | erledigt, Projekt +1, nächste Woche −1 Chip | Nach vier Stunden gibt es eine Aufgabenliste und einen Kuchen. Das Projekt macht einen Schritt. Deine nächste Woche ist schon halb verplant. |
 | **Rollen und Schnittstellen festlegen** · Ein Workshop, ein Papier, das alle unterschreiben. | Vollprogramm | 3 Chips | erledigt, Projekt +1 | Am Ende hängt eine Tabelle an der Wand: Wer macht was, wer entscheidet was. Zum ersten Mal schaut niemand weg. |
 | **Laufen lassen** · Das klärt sich von selbst, sagst du. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Du schaust in zwei Tagen wieder nach. |
 
@@ -248,12 +262,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Können wir sie freistellen?“ Nur gegen Widerstand der anderen Bereiche. „Was, wenn sie ausfällt?“ Dann steht das Stellwerk.
 
-**Wenn sie liegen bleibt:** Sie meldet sich für die nächste Woche ab.
+**Wenn sie liegen bleibt:** Sie meldet sich für die nächste Woche ab. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Aus den anderen Projekten rausziehen** · Die anderen Bereiche sind nicht begeistert. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Zwei Bereichsleiter rufen bei Dr. Kessler an. Er ruft bei dir an. |
-| **Tandem bilden, Wissen übergeben** · Dauert, aber danach hängt nichts mehr an einer Person. | Abgeben | 2 Chips | erledigt, nächste Woche 1 Chip weniger, zählt als „zu zweit“ | Mitarbeitende:r sitzt zwei Tage daneben und schreibt mit. Das kostet dich nächste Woche Zeit, aber das Wissen hat jetzt zwei Köpfe. |
+| **Tandem bilden, Wissen übergeben** · Dauert, aber danach hängt nichts mehr an einer Person. | Abgeben | 2 Chips | erledigt, nächste Woche −1 Chip, zählt als „zu zweit“ | Mitarbeitende:r sitzt zwei Tage daneben und schreibt mit. Das kostet dich nächste Woche Zeit, aber das Wissen hat jetzt zwei Köpfe. |
 | **Prioritäten mit allen drei Projekten klären** · Drei Gespräche, ein gemeinsamer Plan für ihre Woche. | Gespräch | 2 Chips | erledigt, danach fertig für die Woche | Sie bekommt zwei freie Tage für euch. Du hast dafür die Woche am Telefon verbracht. |
 | **Sie schafft das schon** · Sie hat es bisher immer geschafft. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Ausfall Spezialwissen“ in 1 Woche | Sie sagt: „Geht schon.“ Du glaubst ihr. |
 
@@ -263,7 +277,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Worum ging es?“ Offiziell um einen Dienstwechsel. „Und inoffiziell?“ Das weiß das ganze Depot, nur du nicht.
 
-**Wenn sie liegen bleibt:** Der Streit ist jetzt Thema im ganzen Depot.
+**Wenn sie liegen bleibt:** Der Streit ist jetzt Thema im ganzen Depot. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -278,12 +292,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Was will er sehen?“ Fortschritt. „Können wir absagen?“ Könnt ihr. Einmal.
 
-**Wenn sie liegen bleibt:** Die Nachfrage kommt jetzt direkt aus dem Vorstandsbüro.
+**Wenn sie liegen bleibt:** Die Nachfrage kommt jetzt direkt aus dem Vorstandsbüro. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Zwischenstand liefern** · Ihr nehmt die Zeit aus der Vorstudie selbst. | Dienstweg | 1 Chip | erledigt, Projekt −1 | Die Folien sind am Freitag fertig. Die Vorstudie ist eine Woche zurück. |
-| **Termin verhandeln** · Zwei Telefonate, ein Kompromiss, und ein Gefallen, den du schuldest. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Dr. Kessler gibt dir eine Woche mehr. Dafür sitzt du nächste Woche in seinem Lenkungskreis. |
+| **Termin verhandeln** · Zwei Telefonate, ein Kompromiss, und ein Gefallen, den du schuldest. | Gespräch | 2 Chips | erledigt, nächste Woche −1 Chip | Dr. Kessler gibt dir eine Woche mehr. Dafür sitzt du nächste Woche in seinem Lenkungskreis. |
 | **Zwischenstand, der trägt** · Ehrliche Zahlen, klare Risiken, eine Nacht Arbeit. | Vollprogramm | 3 Chips | erledigt, Vertrauen +1 | Dr. Kessler blättert nicht weiter als bis Folie vier. „Das reicht mir. Endlich mal jemand, der Risiken nennt.“ |
 | **Schöner Foliensatz** · Viel Form, wenig Inhalt. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Die Folien sind bunt. |
 
@@ -293,7 +307,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Darf sie das?“ Ja. „Weiß der Vorstand, dass das unser Thema ist?“ Er weiß, wer zuerst liefert.
 
-**Wenn sie liegen bleibt:** Es gibt ein Meeting dazu, ohne euch.
+**Wenn sie liegen bleibt:** Es gibt ein Meeting dazu, ohne euch. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -308,7 +322,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Stimmen die Zahlen?“ Ja. „Gibt es Gründe?“ Gute sogar. Sie stehen nicht im Artikel.
 
-**Wenn sie liegen bleibt:** Die Kommunikation will bis heute Abend eine Stellungnahme.
+**Wenn sie liegen bleibt:** Die Kommunikation will bis heute Abend eine Stellungnahme. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -371,14 +385,14 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Was sagt die Technik?“ Vielleicht ein Reset, vielleicht eine Platine. „Wie lange?“ Bei einem Reset zehn Minuten. Sonst der Tag.
 
-**Wenn sie liegen bleibt:** Der Rückstau reicht bis in die Innenstadt.
+**Wenn sie liegen bleibt:** Der Rückstau reicht bis in die Innenstadt. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Takt ausdünnen und ankündigen** · Weniger Bahnen, aber verlässlich. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Jede zweite Fahrt fällt aus, angekündigt. Die Fahrgäste sind sauer, aber informiert. Dr. Kessler liest es in der Zeitung. |
 | **Leitstelle übernimmt den Funk** · Du sitzt den Vormittag in der Leitstelle. | Selbst anpacken | 2 Chips | erledigt, danach fertig für die Woche | Vier Stunden Funk. Die Bahnen kommen durch. Du nicht mehr zu viel anderem. |
 | **Technik von Süd anfordern** · Süd hat einen Stellwerksspezialisten im Haus. | Hilfe holen | 2 Chips | erledigt, Schuld bei Süd | Der Spezialist aus Süd tauscht die Platine in zwanzig Minuten. Er lässt seine Visitenkarte liegen. |
-| **Reset vom Tisch aus** · Die Technik sagt, ein Neustart reicht meistens. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Jemand drückt den Knopf. |
+| **Reset vom Tisch aus** · Die Technik sagt, ein Neustart reicht meistens. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort (Vertrauen −2, Hürde +1) | Jemand drückt den Knopf. |
 
 ### 14 · Sturmwarnung (Störung, an Mitarbeitende:r, Wagnis-Hürde 5)
 
@@ -386,12 +400,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wie sicher ist die Warnung?“ So sicher wie Wetter. „Was kostet Bereitschaft?“ Leute, die nachts wach sind.
 
-**Wenn sie liegen bleibt:** Beide Linien stehen bis in den Vormittag.
+**Wenn sie liegen bleibt:** Beide Linien stehen bis in den Vormittag. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Mitarbeitende:r übernimmt die Nacht** · Freiwillig, sagt Mitarbeitende:r. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r sitzt mit Thermoskanne im Bereitschaftswagen. Es wird eine lange Nacht. |
-| **Bereitschaft aufstocken** · Zwei Trupps mehr, Material vorgelagert, und morgen fehlen sie. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Um drei Uhr nachts fällt die erste Pappel. Um vier ist die Strecke frei. Die Trupps schlafen den Tag. |
+| **Bereitschaft aufstocken** · Zwei Trupps mehr, Material vorgelagert, und morgen fehlen sie. | Selbst anpacken | 2 Chips | erledigt, nächste Woche −1 Chip | Um drei Uhr nachts fällt die erste Pappel. Um vier ist die Strecke frei. Die Trupps schlafen den Tag. |
 | **Grünflächenamt und Feuerwehr vorab** · Ein Anruf beim Bezirk, Bäume sichern lassen, Feuerwehr informieren. | Dienstweg | 2 Chips | erledigt, Folgekarte „Erschöpfte Schicht“ in 1 Woche | Das Amt schickt einen Trupp, der Bezirk will einen Bericht. Eure Leute stehen trotzdem die halbe Nacht an der Strecke. |
 | **Wird schon nicht so schlimm** · Die Warnungen sind oft übertrieben. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Ihr geht schlafen. |
 
@@ -401,7 +415,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Kann man ihn halten?“ Nein, er zieht weg. „Wer kann Nacht?“ Zwei Leute, beide schon am Limit.
 
-**Wenn sie liegen bleibt:** Die Nachtschichten sind nicht mehr besetzt.
+**Wenn sie liegen bleibt:** Die Nachtschichten sind nicht mehr besetzt. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -416,12 +430,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Ist das sein Recht?“ Ja. „Wie schlimm ist die Liste?“ Zwei Leute über dem Limit, seit Monaten.
 
-**Wenn sie liegen bleibt:** Es gibt eine förmliche Beschwerde.
+**Wenn sie liegen bleibt:** Es gibt eine förmliche Beschwerde. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Zahlen offenlegen** · Die Liste ist nicht schön. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Arbeitnehmervertretung bedankt sich. Die Liste geht an die Personalabteilung, und von dort weiter nach oben. |
-| **Gespräch mit Arbeitnehmervertretung und Team** · Ursachen statt Zahlen, und eine Zusage, die dich bindet. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Nach dem Gespräch gibt es einen Plan für weniger Überstunden. Du hast versprochen, ihn selbst zu überwachen. |
+| **Gespräch mit Arbeitnehmervertretung und Team** · Ursachen statt Zahlen, und eine Zusage, die dich bindet. | Gespräch | 2 Chips | erledigt, nächste Woche −1 Chip | Nach dem Gespräch gibt es einen Plan für weniger Überstunden. Du hast versprochen, ihn selbst zu überwachen. |
 | **Abbauplan mit Personalabteilung** · Liste, Ursachen, Plan, Termine. Alles schriftlich. | Vollprogramm | 3 Chips | erledigt | Die Arbeitnehmervertretung liest den Plan zweimal und findet nichts. Das ist bei ihr ein Lob. |
 | **Formal korrekt antworten** · Alles im Rahmen, steht im Brief. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Gerücht im Depot“ in 1 Woche | Der Brief ist juristisch einwandfrei. |
 
@@ -431,7 +445,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Hat sie sich beschwert?“ Nein. „Woher weißt du es dann?“ Du hast hingeschaut.
 
-**Wenn sie liegen bleibt:** Sie hat sich krankgemeldet.
+**Wenn sie liegen bleibt:** Sie hat sich krankgemeldet. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -446,13 +460,13 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wer liest das?“ Ein Controller. „Was passiert, wenn wir nicht liefern?“ Eine Erinnerung. Dann eine zweite.
 
-**Wenn sie liegen bleibt:** Die Zentrale fragt, warum nichts kommt.
+**Wenn sie liegen bleibt:** Die Zentrale fragt, warum nichts kommt. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Liefern, jemanden abstellen** · Mitarbeitende:r tippt ab jetzt jeden Morgen Zahlen. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Jeden Morgen um halb neun sitzt Mitarbeitende:r an der Vorlage. Die Zahlen stimmen. Die Zeit fehlt woanders. |
 | **Auf wöchentlich hochverhandeln** · Zwei Termine, gute Argumente, und die Zentrale merkt sich den Namen. | Gespräch | 2 Chips | erledigt, Vertrauen −1 | Wöchentlich reicht, sagt die Zentrale schließlich. Dr. Kessler hört, dass Nord-Ost „Diskussionsbedarf“ hatte. |
-| **Report automatisieren** · Ein Abend mit der Tabellenkalkulation, dann läuft es von allein. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Der Report kommt jeden Morgen um 8:59 Uhr, automatisch. Du hast dafür zwei Abende gebraucht, nicht einen. |
+| **Report automatisieren** · Ein Abend mit der Tabellenkalkulation, dann läuft es von allein. | Selbst anpacken | 2 Chips | erledigt, nächste Woche −1 Chip | Der Report kommt jeden Morgen um 8:59 Uhr, automatisch. Du hast dafür zwei Abende gebraucht, nicht einen. |
 | **Ignorieren** · Das versandet, denkst du. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −2 | Die Mail bleibt ungelesen. |
 
 ### 19 · Interview-Anfrage Fachzeitschrift (Chance, an Bereichsleitung, Wagnis-Hürde 6)
@@ -484,7 +498,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Gemeinsamer Antrag mit Süd** · Zwei Fachgebiete, ein Antrag, doppelte Chance, halber Ruhm. | Hilfe holen | 1 Chip | erledigt, Projekt +1, Schuld bei Süd | Der Antrag geht durch. Auf dem Bescheid steht Süd zuerst. |
-| **Antrag schreiben** · Zwei Abende, eine gute Chance, und zwei Abende weniger für alles andere. | Selbst anpacken | 2 Chips | erledigt, Projekt +2, nächste Woche 1 Chip weniger | Der Antrag geht um 23:58 Uhr raus. Drei Wochen später kommt die Zusage. |
+| **Antrag schreiben** · Zwei Abende, eine gute Chance, und zwei Abende weniger für alles andere. | Selbst anpacken | 2 Chips | erledigt, Projekt +2, nächste Woche −1 Chip | Der Antrag geht um 23:58 Uhr raus. Drei Wochen später kommt die Zusage. |
 | **Kurzantrag** · Eine Seite, Daumen drücken. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Eine Seite, ein Klick. |
 
 ### 21 · Drei Bahnen in der Werkstatt (Störung, an TL Linie, Wagnis-Hürde 6)
@@ -493,12 +507,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wann sind die Bahnen zurück?“ Eine Donnerstag, die anderen nächste Woche. „Hat Süd Reserve?“ Süd hat immer Reserve.
 
-**Wenn sie liegen bleibt:** Im Berufsverkehr fallen Fahrten aus.
+**Wenn sie liegen bleibt:** Im Berufsverkehr fallen Fahrten aus. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Reserve aus Süd** · Zwei Bahnen geliehen, Rückgabe unklar. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Zwei Bahnen mit dem Kennzeichen von Süd fahren auf euren Linien. Alle sehen es. |
-| **Umlauf neu planen** · Mit weniger Fahrzeugen den vollen Takt halten. Die Planer sind danach durch. | Abgeben | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Der neue Umlauf hält. Die Planung hat zwei Nächte durchgearbeitet und nimmt nächste Woche frei. |
+| **Umlauf neu planen** · Mit weniger Fahrzeugen den vollen Takt halten. Die Planer sind danach durch. | Abgeben | 2 Chips | erledigt, nächste Woche −1 Chip | Der neue Umlauf hält. Die Planung hat zwei Nächte durchgearbeitet und nimmt nächste Woche frei. |
 | **Werkstatt im Dreischichtbetrieb** · Sonderschichten, Teile per Kurier, du koordinierst. | Vollprogramm | 3 Chips | erledigt | Donnerstag sind zwei Bahnen zurück, Freitag die dritte. Der Werkstattmeister bekommt einen Kuchen. |
 | **Fahren, bis es knallt** · Die Werkstatt wird schon fertig. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Bahn mit Fahrgästen liegen geblieben“ in 1 Woche | Ihr fahrt mit dem, was da ist. |
 
@@ -508,12 +522,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Brauchen wir sie im Projekt?“ Mindestens eine. „Und in der Linie?“ Beide.
 
-**Wenn sie liegen bleibt:** Beide fahren Dienst nach Vorschrift.
+**Wenn sie liegen bleibt:** Beide fahren Dienst nach Vorschrift. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Beide reinholen** · Das Projekt freut sich, die Linie wird dünn. | Selbst anpacken | 1 Chip | erledigt, Projekt +1, Vertrauen −1 | Die Vorstudie bekommt zwei kluge Köpfe. Die Planung in der Linie arbeitet ab jetzt zu zweit statt zu viert. |
-| **Eine Person, klar begründet** · Ein Gespräch, in dem jemand enttäuscht wird, und das dich Kraft kostet. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Eine geht ins Projekt, eine bleibt. Die, die bleibt, sagt: „Verstehe ich.“ Sie meint es nicht so. |
+| **Eine Person, klar begründet** · Ein Gespräch, in dem jemand enttäuscht wird, und das dich Kraft kostet. | Gespräch | 2 Chips | erledigt, nächste Woche −1 Chip | Eine geht ins Projekt, eine bleibt. Die, die bleibt, sagt: „Verstehe ich.“ Sie meint es nicht so. |
 | **Rotation: beide im Wechsel** · Ein Plan, der allen etwas gibt und keinem alles. | Vollprogramm | 3 Chips | erledigt, Projekt +1 | Jede ist zwei Tage im Projekt, drei in der Linie. Es ist kompliziert. Es funktioniert. |
 | **Entscheidung vertagen** · Nächste Woche, versprochen. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Chip weg, Karte bleibt | Ihr vertagt. |
 
@@ -523,7 +537,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wo ist der Fahrer?“ Liefert irgendwo im dritten Stock. „Wer darf abschleppen?“ Die Polizei, auf Anforderung.
 
-**Wenn sie liegen bleibt:** Hinter der Bahn stauen sich vier weitere.
+**Wenn sie liegen bleibt:** Hinter der Bahn stauen sich vier weitere. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -538,7 +552,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Können wir die Bahnen rausnehmen?“ Dann fehlen Fahrten. „Was sagt die Werkstatt?“ Kältemittel kommt Donnerstag.
 
-**Wenn sie liegen bleibt:** Ein Fahrgast kollabiert, das Video ist im Netz.
+**Wenn sie liegen bleibt:** Ein Fahrgast kollabiert, das Video ist im Netz. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -553,7 +567,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Müssen wir Ja sagen?“ Nein. „Was passiert bei Nein?“ Das steht dann auch in einem Brief.
 
-**Wenn sie liegen bleibt:** Der Senat fragt jetzt direkt beim Vorstand nach.
+**Wenn sie liegen bleibt:** Der Senat fragt jetzt direkt beim Vorstand nach. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -584,7 +598,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Gibt es eine Umleitung?“ Eine Kurzwende und einen Bus-Ersatz. „Wer plant das?“ Noch niemand.
 
-**Wenn sie liegen bleibt:** Fahrgäste stranden an gesperrten Haltestellen.
+**Wenn sie liegen bleibt:** Fahrgäste stranden an gesperrten Haltestellen. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -599,7 +613,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Gibt es Sicherheitspersonal?“ Auf Anforderung, nicht für jede Fahrt. „Wie geht es ihr?“ Ruf sie an.
 
-**Wenn sie liegen bleibt:** Die Spätschicht verlangt Begleitschutz, sonst fährt sie nicht.
+**Wenn sie liegen bleibt:** Die Spätschicht verlangt Begleitschutz, sonst fährt sie nicht. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -614,7 +628,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „War der Fahrer schuld?“ Nicht nur. „Was will die Kommunikation?“ Eine Antwort bis Mittag.
 
-**Wenn sie liegen bleibt:** Der Fahrgastverband fordert eine Entschuldigung vom Vorstand.
+**Wenn sie liegen bleibt:** Der Fahrgastverband fordert eine Entschuldigung vom Vorstand. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -636,11 +650,11 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Zusagen und loslegen** · Die IT kommt Montag, die Schicht erfährt es Montag. | Selbst anpacken | 1 Chip | erledigt, Projekt +1, Folgekarte „Gerücht im Depot“ in 1 Woche | Die App läuft. Im Pausenraum heißt es, die Chefetage teste jetzt Apps an Menschen. |
-| **Mit Arbeitnehmervertretung und Schicht** · Erst fragen, dann zusagen. | Gespräch | 2 Chips | erledigt, Projekt +1, nächste Woche 1 Chip weniger | Die Schicht stimmt zu, mit zwei Bedingungen. Die Gespräche ziehen sich in die nächste Woche. |
+| **Mit Arbeitnehmervertretung und Schicht** · Erst fragen, dann zusagen. | Gespräch | 2 Chips | erledigt, Projekt +1, nächste Woche −1 Chip | Die Schicht stimmt zu, mit zwei Bedingungen. Die Gespräche ziehen sich in die nächste Woche. |
 | **Pilot mit Auswertung für die Vorstudie** · Gemeinsamer Plan, Messpunkte, ein Kapitel für die Vorstudie. | Vollprogramm | 3 Chips | erledigt, Projekt +2, danach fertig für die Woche | Nach zwei Wochen gibt es die ersten Zahlen: 30 Prozent weniger Telefonate im Leitstand. Das Kapitel schreibt sich fast von allein. |
 | **Die IT macht das schon** · Ihr sagt zu, die IT kümmert sich. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Die IT schickt eine Einladung mit 14 Anhängen. |
 
-## Folgekarten (kommen nur über Entscheidungen)
+## Folgekarten (kommen nur über Entscheidungen, jede einmal)
 
 ### 101 · Erschöpfte Schicht (Störung, an TL Linie, Wagnis-Hürde 6)
 
@@ -648,12 +662,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Ist das unsere Schuld?“ Ja. „Was hilft?“ Zeit, die ihr nicht habt.
 
-**Wenn sie liegen bleibt:** Zwei Fahrer:innen fallen länger aus.
+**Wenn sie liegen bleibt:** Zwei Fahrer:innen fallen länger aus. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Durchhalten** · Noch zwei Wochen, dann wird es ruhiger. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Die Schicht hält durch. Die Arbeitnehmervertretung schreibt an Dr. Kessler. |
-| **Freizeitausgleich** · Alle bekommen ihre Stunden zurück, jetzt, und der Plan wird dünn. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Eine Woche lang fährt die Frühschicht mit Mindestbesetzung. Es geht gerade so. |
+| **Freizeitausgleich** · Alle bekommen ihre Stunden zurück, jetzt, und der Plan wird dünn. | Selbst anpacken | 2 Chips | erledigt, nächste Woche −1 Chip | Eine Woche lang fährt die Frühschicht mit Mindestbesetzung. Es geht gerade so. |
 | **Entlastung mit Süd** · Süd übernimmt zwei Umläufe für eine Woche. | Hilfe holen | 2 Chips | erledigt, Schuld bei Süd | Die Frühschicht hat drei freie Tage. Süd hat zwei Umläufe mehr und erzählt es gern. |
 | **Motivationsrede** · Kaffee und Kuchen im Pausenraum. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Du stellst dich in den Pausenraum. |
 
@@ -663,7 +677,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Sind sie beleidigt?“ Sie sind übergangen worden. „Brauchen wir sie?“ Für das Depot-Kapitel: ja.
 
-**Wenn sie liegen bleibt:** Die Werkstatt hat die Mitarbeit an der Vorstudie offiziell beendet.
+**Wenn sie liegen bleibt:** Die Werkstatt hat die Mitarbeit an der Vorstudie offiziell beendet. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -677,7 +691,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Gibt es eine Doku?“ Eine, von 2019, unvollständig. „Der Hersteller?“ Existiert nicht mehr.
 
-**Wenn sie liegen bleibt:** Ein Teilsystem steht still.
+**Wenn sie liegen bleibt:** Ein Teilsystem steht still. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -691,7 +705,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wer streut das?“ Niemand streut. Es wächst. „Stimmt es?“ Ein bisschen.
 
-**Wenn sie liegen bleibt:** Das Gerücht hat Dr. Kessler erreicht.
+**Wenn sie liegen bleibt:** Das Gerücht hat Dr. Kessler erreicht. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -705,7 +719,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wer kann das?“ Die, die schon zu viel machen. „Was, wenn niemand?“ Dann lernt er an echten Fehlern.
 
-**Wenn sie liegen bleibt:** Fehler in der Disposition, zwei Ausfälle.
+**Wenn sie liegen bleibt:** Fehler in der Disposition, zwei Ausfälle. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -719,12 +733,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Kann man sie umstimmen?“ Vielleicht. „Will sie das?“ Sie will gefragt werden.
 
-**Wenn sie liegen bleibt:** Sie ist weg, die Schicht ist unterbesetzt.
+**Wenn sie liegen bleibt:** Sie ist weg, die Schicht ist unterbesetzt. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Gehen lassen** · Manche passen nicht. | Dienstweg | 1 Chip | erledigt, Vertrauen −1 | Sie geht. Die Schicht fährt mit einer Person weniger, und Dr. Kessler fragt nach der Fluktuation. |
-| **Halten: Gespräch und Zusage** · Du versprichst, dass sich etwas ändert, und meinst es. Das bindet dich. | Gespräch | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Sie zieht die Kündigung zurück. Du hast versprochen, selbst hinzuschauen. Das wirst du jetzt müssen. |
+| **Halten: Gespräch und Zusage** · Du versprichst, dass sich etwas ändert, und meinst es. Das bindet dich. | Gespräch | 2 Chips | erledigt, nächste Woche −1 Chip | Sie zieht die Kündigung zurück. Du hast versprochen, selbst hinzuschauen. Das wirst du jetzt müssen. |
 | **Prämie anbieten** · Geld hilft, manchmal. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Vertrauen −1 | Du nennst eine Zahl. |
 
 ### 107 · Bahn mit Fahrgästen liegen geblieben (Störung, an TL Linie, Wagnis-Hürde 7)
@@ -733,7 +747,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Gefahr für die Leute?“ Nein, nur Hitze und Wut. „Wie lange bis zum Abschleppfahrzeug?“ Vierzig Minuten.
 
-**Wenn sie liegen bleibt:** Bilder aus der Bahn sind in den Nachrichten.
+**Wenn sie liegen bleibt:** Bilder aus der Bahn sind in den Nachrichten. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -747,7 +761,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wie viel ist falsch?“ Genug. „Hat es schon jemand gesehen?“ Noch nicht.
 
-**Wenn sie liegen bleibt:** Der Fehler ist Dr. Kessler aufgefallen.
+**Wenn sie liegen bleibt:** Der Fehler ist Dr. Kessler aufgefallen. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -761,7 +775,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Hat sie ein Recht darauf?“ Kein formales. „Kann sie uns schaden?“ Sie kann bei Dr. Kessler anrufen.
 
-**Wenn sie liegen bleibt:** Süd präsentiert eure Vorstudie als gemeinsame.
+**Wenn sie liegen bleibt:** Süd präsentiert eure Vorstudie als gemeinsame. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -777,7 +791,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Dürfen wir es ankündigen?“ Nur „Behinderungen“, keine Uhrzeit. „Wie oft noch?“ Jeden Tag, solange der Besuch dauert.
 
-**Wenn sie liegen bleibt:** Fahrgäste stehen an gesperrten Haltestellen, die Presse hat Bilder.
+**Wenn sie liegen bleibt:** Fahrgäste stehen an gesperrten Haltestellen, die Presse hat Bilder. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -792,12 +806,12 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Dürfen wir Fristen verlängern?“ Mit Antrag bei der Aufsicht. „Und die anderen Fachgebiete?“ Haben dasselbe Problem.
 
-**Wenn sie liegen bleibt:** Zwei Bahnen müssen wegen überzogener Fristen abgestellt werden.
+**Wenn sie liegen bleibt:** Zwei Bahnen müssen wegen überzogener Fristen abgestellt werden. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Fristverlängerung beantragen** · Antrag bei der Aufsicht, Begründung Pandemie. | Dienstweg | 1 Chip | erledigt, Folgekarte „Bahn mit Fahrgästen liegen geblieben“ in 2 Wochen | Die Aufsicht genehmigt vier Wochen. Danach wird es eng. |
-| **Wartung nach Dringlichkeit** · Ihr macht nur, was die Bahnen auf der Strecke hält. | Selbst anpacken | 2 Chips | erledigt, nächste Woche 1 Chip weniger | Die Liste hat drei Farben. Grün wird verschoben, und du gehst sie jeden Morgen mit dem Meister durch. |
+| **Wartung nach Dringlichkeit** · Ihr macht nur, was die Bahnen auf der Strecke hält. | Selbst anpacken | 2 Chips | erledigt, nächste Woche −1 Chip | Die Liste hat drei Farben. Grün wird verschoben, und du gehst sie jeden Morgen mit dem Meister durch. |
 | **Getrennte Teams und Leih-Mechaniker** · Feste Schichten, zwei Teams, Hilfe vom Hersteller. | Vollprogramm | 3 Chips | erledigt | Zwei Teams, die sich nie begegnen, plus zwei Mechaniker vom Hersteller. Nach zwei Wochen sind die Fristen wieder grün. |
 | **Die Gesunden machen es** · Wer da ist, schafft das schon. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Folgekarte „Erschöpfte Schicht“ in 1 Woche | Sieben Leute, vierzehn Aufgaben. |
 
@@ -807,7 +821,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Gibt es Notstrom?“ Für den Leitstand, nicht für die Oberleitung. „Funk?“ Geht, solange die Akkus halten.
 
-**Wenn sie liegen bleibt:** Die Bahnen stehen bis zum Abend, Fahrgäste laufen über die Gleise.
+**Wenn sie liegen bleibt:** Die Bahnen stehen bis zum Abend, Fahrgäste laufen über die Gleise. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -822,7 +836,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Wie viele passen in eine Bahn?“ 250, wenn alle freundlich sind. „Wer steuert die Massen?“ Die Polizei, wenn ihr euch einig seid.
 
-**Wenn sie liegen bleibt:** Die Haltestelle wird wegen Überfüllung von der Polizei gesperrt.
+**Wenn sie liegen bleibt:** Die Haltestelle wird wegen Überfüllung von der Polizei gesperrt. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
@@ -837,29 +851,29 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle vier Wochen. Es ändert d
 
 **Rückfragen:** „Haben wir Enteiser?“ Ein Fahrzeug, es steht in Süd. „Weichenheizung?“ An zwei von drei Weichen.
 
-**Wenn sie liegen bleibt:** Die Linien fahren bis mittags nicht, Fahrgäste stürzen an Haltestellen.
+**Wenn sie liegen bleibt:** Die Linien fahren bis mittags nicht, Fahrgäste stürzen an Haltestellen. (Vertrauen −2, bei Priorität Linie −3, Hürde +1)
 
 | Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
 |---|---|---|---|---|
 | **Mitarbeitende:r hackt die Weichen frei** · Mit Schaufel, Salz und Gasbrenner. | Abgeben | 1 Chip (zahlt Mitarbeitende:r) | erledigt, Mitarbeitende:r gebunden | Mitarbeitende:r steht zwei Stunden im Eisregen. Um 6:40 Uhr fährt die erste Bahn. |
 | **Enteiser aus Süd holen** · Süd hat das Fahrzeug, ihr habt das Problem. | Hilfe holen | 1 Chip | erledigt, Schuld bei Süd | Der Enteiser aus Süd fährt die Strecke zweimal ab. Frau Brandt lässt fragen, ob ihr euch nicht selbst einen anschaffen wollt. |
 | **Winterdienst mit Leerfahrten** · Leerfahrten im Viertelstundentakt die ganze Nacht, Weichen mit Heizlüftern. | Vollprogramm | 3 Chips | erledigt | Die Leerfahrten halten den Draht frei. Um 4:50 Uhr fährt die erste Bahn, pünktlich. |
-| **Langsam anfahren und hoffen** · Mit wenig Strom bricht das Eis vielleicht. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort | Der Stromabnehmer knistert. |
+| **Langsam anfahren und hoffen** · Mit wenig Strom bricht das Eis vielleicht. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Karte eskaliert sofort (Vertrauen −2, Hürde +1) | Der Stromabnehmer knistert. |
 
 ## Vorstands-Call: Fragen von Dr. Kessler
 
-Die Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6. Fragen nach Spielstand wählen:
+Die Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6: Vertrauen +1, sonst −1. Wer offen widerspricht: Vertrauen −1, nächste Woche +1 Chip. Fragen nach Spielstand wählen:
 
-- „Warum stehen noch Karten offen, obwohl Sie vier Leute haben?“
-- „Wer hat entschieden, die Störung liegen zu lassen?“
+- „Warum stehen noch Karten offen, obwohl Sie vier Leute haben?“ *(nur wenn Karten offen liegen)*
+- „Wer hat entschieden, die Störung liegen zu lassen?“ *(nur wenn eine Störung offen liegt)*
 - „Wie weit ist die Vorstudie, in einem Satz?“
 - „Was wusste Ihr Team, das Sie mir nicht gesagt haben?“
 - „Warum habe ich das von Frau Brandt erfahren?“
 - „Was ist Ihr Plan, falls das nächste Woche wieder passiert?“
 - „Wen in Ihrem Team haben Sie diese Woche überfordert?“
 - „Was hätten Sie anders gemacht?“
-- „Warum sehe ich keinen Fortschritt bei der Vorstudie?“
-- „Ich höre, bei Ihnen fahren Bahnen aus Süd. Stimmt das?“
+- „Warum sehe ich keinen Fortschritt bei der Vorstudie?“ *(nur wenn das Projekt diese Woche nicht vorankam)*
+- „Ich höre, bei Ihnen fahren Bahnen aus Süd. Stimmt das?“ *(nur bei Schuld bei Süd)*
 - „Sie hatten ein Wochenziel. Haben Sie es erreicht?“
 
 ## Designnotizen (Making-of)
@@ -868,7 +882,7 @@ Dieselben Texte erscheinen im Simulator als Making-of-Kommentare. Je Spielelemen
 
 ### Willkommen am Tisch
 
-Das Spiel soll sich anfühlen wie eine echte Führungswoche: zu viel auf dem Tisch, zu wenig Zeit, und ein Vorstand, der anruft. Gewinnen könnt ihr nur gemeinsam. Die Vorstudie muss fertig werden (Projekt 8), und das Vertrauen des Vorstands darf nicht auf 0 fallen. Gleichzeitig hat jede Rolle eine verdeckte Seite mit einem eigenen Ziel. Diese Reibung ist Absicht.
+Das Spiel soll sich anfühlen wie eine echte Führungswoche: zu viel auf dem Tisch, zu wenig Zeit, und ein Vorstand, der anruft. Gewinnen könnt ihr nur gemeinsam. Die Vorstudie muss fertig werden (Projekt 8), und am Ende muss der Vorstand euch noch vertrauen: Vertrauen mindestens 4, also nicht im roten Bereich. Gleichzeitig hat jede Rolle eine verdeckte Seite mit einem eigenen Ziel. Diese Reibung ist Absicht.
 
 *Am echten Tisch:* Jede Person bekommt ein Tableau mit Rollenkarte, Eigenart-Karte, verdeckter Zielkarte und drei Chips. In der Mitte liegt das Spielbrett: links die Wochenleiste, in der Mitte die Leisten für Vertrauen und Projekt, rechts Stapel, Süd-Feld und Puffer-Schale. Die Spielleitung hat den Ereignisstapel und das Spielleitungsheft.
 
@@ -882,7 +896,7 @@ Früher hießen sie Stärken und gaben nur Vorteile. Jetzt ist jede Eigenart ein
 
 ### Die Woche beginnt: Ereignisse
 
-Die Woche beginnt nie mit einem leeren Tisch. Die Zahl der Karten steigt (2, 3, 3, 4), damit der Druck wächst, während ihr eingespielter werdet. Jede Karte ist an eine Person adressiert. Das heißt nicht, dass sie zuständig ist, nur, dass sie zuerst angesprochen wird.
+Die Woche beginnt nie mit einem leeren Tisch. Die Zahl der Karten steigt (3, 4, 4, 5), damit der Druck wächst, während ihr eingespielter werdet. Jede Karte ist an eine Person adressiert. Das heißt nicht, dass sie zuständig ist, nur, dass sie zuerst angesprochen wird.
 
 *Am echten Tisch:* Die Spielleitung zieht, liest den Vorlesetext und beantwortet Rückfragen mit den Sätzen auf der Karte. Dann legt sie die Karte offen in die Mitte. Oben rechts steht im gestrichelten Würfel die Augenzahl, ab der ein Wagnis gelingt. Unten steht, was die Karte kostet, wenn sie liegen bleibt.
 
@@ -934,9 +948,9 @@ Jede Karte hat zwei bis vier Handlungen zu 1, 2 oder 3 Chips. Der billige Weg ha
 
 ### Ein Wagnis: der Würfel entscheidet
 
-Das Wagnis ist der billige Weg ohne festen Preis: ein Chip, dann entscheidet der Würfel. Die Hürde liegt absichtlich so, dass ein Wagnis allein oft schiefgeht. Mit Schwerpunkt, Begründung und Hilfe wird es realistisch. Die Botschaft: Wer etwas riskiert, sollte es nicht allein tun.
+Das Wagnis ist der billige Weg ohne festen Preis: ein Chip, dann entscheidet der Würfel. Die Hürde liegt absichtlich so, dass ein Wagnis allein oft schiefgeht. Mit Schwerpunkt, Begründung und Hilfe wird es realistisch. Die Botschaft: Wer etwas riskiert, sollte es nicht allein tun. Damit ein gut vorbereitetes Wagnis trotzdem ein Wagnis bleibt, zählen Begründung, Hilfe und Lernkarte zusammen höchstens +3.
 
-*Am echten Tisch:* Ein W6 gegen die Zahl im gestrichelten Würfel auf der Karte. Boni: +2 Schwerpunkt, wenn die Karte zur Rolle passt; +1, wenn du laut begründest; +2 pro Helfer:in; +1 mit einer Lernkarte. Eine 1 ist ein Patzer, eine 6 ein Glanzwurf.
+*Am echten Tisch:* Ein W6 gegen die Zahl im gestrichelten Würfel auf der Karte. Boni: +2 Schwerpunkt, wenn die Karte zur Rolle passt; dazu +1, wenn du laut begründest, +2 für eine Helferin oder einen Helfer, +1 mit einer Lernkarte, diese drei zusammen höchstens +3. Eine 6 ist ein Glanzwurf. Eine 1 bei einem misslungenen Wurf ist ein Patzer.
 
 ### Jemand anderes bezahlt
 
@@ -972,7 +986,7 @@ Spätfolgen sollen nicht überraschen, sondern drohen. Ihr seht die Karte kommen
 
 ### Schuld bei Süd
 
-Süd hilft immer, schnell und freundlich. Jeder Gefallen landet als Marker auf dem Süd-Feld. Die Marker machen „Süd greift zu“ schwerer und bringen irgendwann „Süd will mitreden“ ins Spiel. Abhängigkeit kommt in kleinen, freundlichen Schritten.
+Süd hilft immer, schnell und freundlich. Jeder Gefallen landet als Marker auf dem Süd-Feld. Jeder Marker macht „Süd greift zu“ um 1 schwerer. Ist diese Karte schon aus dem Stapel, kommt nächste Woche „Süd will mitreden“. Und am Spielende rechnet Frau Brandt ab: Je zwei Marker kosten 1 Vertrauen. Abhängigkeit kommt in kleinen, freundlichen Schritten.
 
 *Am echten Tisch:* Einen roten Süd-Marker aufs Süd-Feld legen.
 
@@ -1020,9 +1034,9 @@ Die vier Projektwege spiegeln die Ereigniskarten: Gründlich ist sicher und teue
 
 ### Projekt: schnell
 
-Schnell ist verführerisch: billig und sofort sichtbar. Die Rechnung kommt mit Verzögerung, als Folgekarte auf der Wochenleiste. Genau das wollten wir zeigen.
+Schnell ist verführerisch: billig und sofort sichtbar. Die Rechnung kommt in der nächsten Woche, als Folgekarte auf der Wochenleiste. Und solange die Nacharbeit unterwegs ist, geht „Schnell“ nicht noch einmal.
 
-*Am echten Tisch:* Aktionskarte „Schnell“ auslegen, Folgekarte „Nacharbeit“ zwei Wochen weiter auf die Wochenleiste.
+*Am echten Tisch:* Aktionskarte „Schnell“ auslegen, Folgekarte „Nacharbeit“ eine Woche weiter auf die Wochenleiste. Liegt sie nicht im Folgestapel, geht „Schnell“ gerade nicht.
 
 ### Projekt: Süd einbinden
 
@@ -1038,9 +1052,9 @@ Das Projekt-Wagnis wird mit jeder Phase schwerer. Offene Störungen bremsen: −
 
 ### Bereitschaft
 
-Was tut man in der Linie, wenn gerade nichts brennt? Präsenz zeigen. Das bringt manchmal Vertrauen, meistens nichts. Ein freier Tisch soll nicht „Pause“ heißen.
+Was tut man in der Linie, wenn gerade nichts brennt? Präsenz zeigen. Das bringt manchmal Vertrauen, meistens nichts. Ein freier Tisch soll nicht „Pause“ heißen. Einmal pro Woche fürs ganze Team, damit sich übrige Zeit nicht beliebig in Vertrauen umtauschen lässt.
 
-*Am echten Tisch:* Ein Chip ins Bereitschaftsfeld, ein W6.
+*Am echten Tisch:* Ein Chip ins Bereitschaftsfeld auf dem Brett, ein W6. Liegt dort schon ein Chip, war diese Woche schon jemand in Bereitschaft.
 
 ### Fähigkeit: Hilfe von außen
 
@@ -1056,9 +1070,9 @@ Einmal pro Spiel darf die Teamleitung Linie eine Störung einfach lösen. Die Fr
 
 ### Fähigkeit: Projektschub
 
-Der stärkste Einzelzug im Spiel, einmal pro Spiel. Wer ihn früh spielt, holt vielleicht einen Meilenstein. Wer ihn aufhebt, hat eine Reserve für den Abschluss.
+Der stärkste Einzelzug im Spiel, einmal pro Spiel, und erst ab Projekt 3: Die Vorstudie muss erst stehen, bevor man sie beschleunigen kann. Früher brachte er +3 schon in Woche 1, das hat das Projekt entschieden, bevor es angefangen hatte.
 
-*Am echten Tisch:* Die Fähigkeit auf der Rollenkarte abdecken, Projektfigur drei Felder vor.
+*Am echten Tisch:* Die Fähigkeit auf der Rollenkarte abdecken, Projektfigur 2 Felder vor (nicht über den Wochenstein).
 
 ### Eigenart: Bauchmensch legt nach
 
@@ -1136,7 +1150,7 @@ Eine 6 belohnt nicht nur mit Vertrauen, sondern mit einer Bühne. Die Person erz
 
 ### Patzer
 
-Wer würfelt, kann auch neue Probleme auslösen. Der Patzer sorgt dafür, dass Wagnisse nie ganz harmlos sind.
+Wer würfelt, kann auch neue Probleme auslösen. Der Patzer sorgt dafür, dass Wagnisse nie ganz harmlos sind. Er zählt nur, wenn der Wurf misslingt, und höchstens einmal pro Woche: Mit einem Würfel ist jeder sechste Wurf eine 1, das war zu viel Zufall.
 
 *Am echten Tisch:* Die Spielleitung zieht sofort eine Karte und liest sie vor.
 
@@ -1218,10 +1232,28 @@ Jede Rolle hat ein Ziel, das die anderen nicht kennen, und eine Information, die
 
 *Am echten Tisch:* Die Zielkarte liegt verdeckt am Tableau. Nur selbst ansehen.
 
+### Der Wochenstein
+
+Früher ließ sich die Vorstudie in einer Woche durchziehen, wenn alle vier aufs Projekt gingen. Dann war sie fertig, und drei Wochen lang zählte nur noch die Linie. Der Wochenstein verteilt das Projekt über das ganze Spiel: höchstens 3 Felder pro Woche. So bleibt die Frage jede Woche offen, wer ans Projekt geht.
+
+*Am echten Tisch:* Zu Wochenbeginn legt die Spielleitung den Wochenstein 3 Felder vor die Projektfigur. Weiter rückt sie diese Woche nicht. Wer Projekt angesagt hat und den Stein erreicht sieht, darf ohne Zug fertig sagen.
+
+### Die Vorstudie ist abgegeben
+
+Was abgegeben ist, ist abgegeben. Ab jetzt zählt nur noch die Linie: Kein Stillstand mehr im Projekt, das Projekt-Wochenziel gilt als erreicht, und „Projekt“ kann niemand mehr ansagen. Wer früh fertig ist, hat Hände frei für den Betrieb.
+
+*Am echten Tisch:* Projektfigur bleibt auf dem Zielfeld. Die Ansagekarten „Projekt“ kommen in die Schachtel.
+
+### Der Bonus-Deckel
+
+Zu zweit, begründet und mit Lernkarte gelang früher fast jedes Wagnis. Dann ist es kein Wagnis mehr, sondern der beste Weg. Der Deckel hält den Würfel im Spiel, und Hilfe bleibt trotzdem der stärkste Bonus.
+
+*Am echten Tisch:* Schwerpunkt, Rolle, Eigenart und Szenario zählen voll. Begründung, Helfer:in und Lernkarte zusammen höchstens +3.
+
 ### Spielende
 
 Das Spiel endet nicht mit Punkten, sondern mit den verdeckten Seiten. Das eigentliche Ergebnis ist das Gespräch danach: Wer hat sein Ziel geopfert, und war das richtig?
 
-*Am echten Tisch:* Alle drehen ihre Zielkarte um. Die Spielleitung liest die wichtigsten Zeilen der Abrechnungen vor.
+*Am echten Tisch:* Erst die Schlussrechnung: Jede Folgekarte, die noch auf der Wochenleiste liegt, kostet 1 Vertrauen, je 2 Süd-Marker kosten 1. Gewonnen ist, wenn die Vorstudie fertig ist und das Vertrauen mindestens 4 beträgt. Dann drehen alle ihre Zielkarte um.
 
 *Für die Spielleitung:* Die letzte Frage auf dem Bildschirm ist die wichtigste.

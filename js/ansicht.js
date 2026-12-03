@@ -5,6 +5,7 @@ const chipRow=(n,max,cls)=>`<span class="tokens ${cls||''}">${Array.from({length
 const PHASES=[['event','Ereignis'],['commit','Ansage'],['play','Spielphase'],['escalation','Wochenende'],['abrechnung','Abrechnung'],['call','Vorstands-Call'],['reflection','Reflexion']];
 
 function render(){
+  if(SIM.on)return;
   if(!S){showSetup();return}
   renderBoard();renderTable();renderStage();renderTeam();renderLog();renderTimer();
   try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}
@@ -27,11 +28,12 @@ function renderBoard(){
       <div class="mat sued" title="Schuld bei Süd: Frau Brandt merkt sich jeden Gefallen"><div class="tokrow">${sued}</div><div class="ml">Süd</div></div>
       ${st.puffer?`<div class="mat" title="Puffer: übrige Zeit des Teams"><div class="bowl">${bowl}</div><div class="ml">Puffer</div></div>`:''}
       <div id="timer" class="clock"><i id="hand"></i><b id="tnum"></b></div>
-      <div class="tools"><div class="phases">${ph}</div><button class="small" id="btn-mo" title="Making-of-Kommentare">Making-of: ${{jeder:'jeder Zug',erst:'1. Mal',aus:'aus'}[st.makingOf]||'aus'}</button><button class="small" id="btn-komp" title="Alle Making-of-Kommentare nachlesen">?</button><button class="small ed-btn" id="btn-ed" title="Gestaltung umschalten: Grunddesign oder BVG-Edition">${edLabel()}</button><button class="small" id="btn-druck" title="Druckvorlagen für Brett, Karten und Material ansehen">Druckvorlagen</button><button class="gear small" id="btn-gear" title="Einstellungen">⚙</button></div>
+      <div class="tools"><div class="phases">${ph}</div><button class="small" id="btn-mo" title="Making-of-Kommentare">Making-of: ${{jeder:'jeder Zug',erst:'1. Mal',aus:'aus'}[st.makingOf]||'aus'}</button><button class="small" id="btn-komp" title="Alle Making-of-Kommentare nachlesen">?</button><button class="small ed-btn" id="btn-ed" title="Gestaltung umschalten: Grunddesign oder BVG-Edition">${edLabel()}</button><button class="small" id="btn-regel" title="Die Spielregel auf zwei Seiten">Spielregel</button><button class="small" id="btn-druck" title="Druckvorlagen für Brett, Karten und Material ansehen">Druckvorlagen</button><button class="gear small" id="btn-gear" title="Einstellungen">⚙</button></div>
     </div>`;
   $('btn-gear').addEventListener('click',showSettings);
   $('btn-komp').addEventListener('click',()=>MO.kompendium());
   $('btn-druck').addEventListener('click',()=>window.open('druckbogen.html','_blank'));
+  $('btn-regel').addEventListener('click',()=>window.open('druckbogen.html?nur=rg&rueck=0&marken=0','_blank'));
   $('btn-ed').addEventListener('click',toggleEdition);
   $('btn-mo').addEventListener('click',()=>{const m=['jeder','erst','aus'];S.settings.makingOf=m[(m.indexOf(S.settings.makingOf)+1)%3];setupSettings.makingOf=S.settings.makingOf;renderBoard()});
 }
@@ -57,15 +59,16 @@ function trackHtml(k){
     const cls=[];
     if(v){if(i===0)cls.push('z-zero');else if(S.settings.kopplung&&i<=SKEPSIS)cls.push('z-low')}
     else{cls.push(i<3?'z-a':i<6?'z-k':'z-s');if(i===max)cls.push('goal')}
+    const stone=!v&&S.settings.weekCap&&!projectLocked()&&S.weekStart&&['commit','play','event'].includes(S.phase)&&S.eventDone!==false&&i===weekCapAt()?`<span class="wstone" title="Wochenstein: weiter rückt die Vorstudie diese Woche nicht">▲</span>`:'';
     const star=!v&&S.settings.kopplung&&MILESTONES.includes(i)?`<span class="ms ${S.milestones.includes(i)?'got':''}" title="Meilenstein: +1 Vertrauen">★</span>`:'';
-    return `<div class="cell ${cls.join(' ')}"><span class="cn">${i}</span>${star}${f===i&&f!==cur&&ok==null?'<span class="ring fc"></span>':''}${ok===i?'<span class="ring ok"></span>':''}${fl===i&&fl!==ok?'<span class="ring fail"></span>':''}${i===cur?pawnSVG(v?TEAL:OLIVE,22):''}</div>`}).join('');
+    return `<div class="cell ${cls.join(' ')}"><span class="cn">${i}</span>${star}${stone}${f===i&&f!==cur&&ok==null?'<span class="ring fc"></span>':''}${ok===i?'<span class="ring ok"></span>':''}${fl===i&&fl!==ok?'<span class="ring fail"></span>':''}${i===cur?pawnSVG(v?TEAL:OLIVE,22):''}</div>`}).join('');
   const now=Date.now();
   const deltas=UI.deltas.filter(d=>d.k===k&&now-d.t<2800).slice(-2).map(d=>`<span class="delta ${d.d>0?'up':'down'}" style="animation-delay:${-(now-d.t)}ms">${sgn(d.d)} ${esc(d.why)}</span>`).join('');
   let info='';
   if(pv&&ok!=null&&(ok!==f||(fl!=null&&fl!==f)))info=`<span class="okl" title="mit „${esc(pv.label)}“">damit: ${ok}${fl!=null?` <span class="fl">· scheitert: ${fl}</span>`:''}</span>`;
   else if(f!=null&&f!==cur)info=`<span class="fcl" title="Was am Wochenende passiert, wenn ab jetzt niemand mehr etwas tut">Wochenende: ${f}</span>`;
   else if(f!=null)info=`<span class="fcl" title="Prognose fürs Wochenende">Wochenende: hält</span>`;
-  const legend=v?`<span class="z-low-l">${S.settings.kopplung?`1–${SKEPSIS} Skepsis: Projekt-Wagnis −1`:''}</span><span>0 Übernahme</span>`:`<span>Anlauf · Kern · Abschluss</span>${S.settings.kopplung?'<span>★ Meilenstein +1 Vertrauen</span>':''}`;
+  const legend=v?`<span class="z-low-l">${S.settings.kopplung?`1–${SKEPSIS} Skepsis: Projekt-Wagnis −1`:''}</span><span>0 Übernahme</span>`:`<span>Anlauf · Kern · Abschluss</span>${S.settings.weekCap?`<span>▲ Wochenstein: höchstens +${S.settings.weekCap} pro Woche</span>`:''}${S.settings.kopplung?'<span>★ Meilenstein +1 Vertrauen</span>':''}`;
   return `<div class="track ${k}"><div class="tl">${glyph(k,22)}<b>${v?'Vertrauen':'Projekt · '+projectPhaseName()}</b><span class="num tv">${cur}${v?'':'/'+max}</span>${info}<span class="deltas">${deltas}</span></div><div class="cells">${cells}</div><div class="legend">${legend}</div></div>`;
 }
 function renderTimer(){
@@ -119,7 +122,7 @@ function eigCard(p,small){
   const g=EIG(p.eig);if(!g||!S.settings.eigenarten)return '';
   return `<div class="kcard eig ${small?'small':''}"><div class="kh">Eigenart · ${g.nr}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>${g.preis?`<div class="kp">${pill('chip','')} Preise: ${esc(preisText(g))}</div>`:''}${p.eigUsed&&g.aktiv?'<div class="used">diese Woche genutzt</div>':''}</div>`;
 }
-function roleCard(p){return `<div class="kcard role" style="--pc:var(${p.color})"><div class="kh">Rolle · ${esc(p.focus)}</div><div class="kt">${esc(p.role)}</div><div class="kb"><b>Schwerpunkt:</b> +2 bei ${esc(FOCUS_MATCH[p.focus].join(', '))}</div><div class="kb"><b>Fähigkeit:</b> ${esc(p.ability)}${p.abilityUsed?' <span class="used">verbraucht</span>':''}</div>${p.malus?`<div class="km">${pill('boom','')} ${esc(p.malus)}</div>`:''}</div>`}
+function roleCard(p){return `<div class="kcard role" style="--pc:var(${p.color})"><div class="kh">Rolle · ${esc(p.focus)}</div><div class="kt">${esc(p.role)}</div><div class="kb"><b>Schwerpunkt:</b> +2 bei ${esc(FOCUS_MATCH[p.focus].join(', '))}${p.focus==='Projekt'?' und beim Projekt-Wagnis':''}</div><div class="kb"><b>Fähigkeit:</b> ${esc(p.ability)}${p.abilityUsed?' <span class="used">verbraucht</span>':''}</div>${p.malus?`<div class="km">${pill('boom','')} ${esc(p.malus)}</div>`:''}</div>`}
 function secretCard(p){return `<button class="kcard secret ${UI.secretOpen?'open':''}" id="s-secret" aria-pressed="${UI.secretOpen}"><span class="inner"><span class="front"><span class="kh">Verdeckte Seite</span><span class="kt">nur für ${esc(p.name)}</span><span class="muted">antippen zum Umdrehen</span></span><span class="back"><span class="kh">Geheimes Ziel</span><span class="kb">${esc(fill(p.goal))}</span><span class="kh">Geheiminfo</span><span class="kb">${esc(fill(p.info))}</span></span></span></button>`}
 function exhaust(p){return `<span class="exh" title="Erschöpfung ${p.erschoepfung}/3">${[0,1,2].map(i=>`<i class="${i<p.erschoepfung?'on':''}"></i>`).join('')}</span>`}
 
@@ -136,7 +139,7 @@ function renderStage(){
       <div class="prompt">Worauf setzt du diese Woche? Leg deine Ansagekarte offen.</div>
       <div class="sides">
         <button class="side st" id="c-standing"><span class="kh">Ansagekarte</span><span class="big">Linie</span><span>${S.open.length} Karte${S.open.length===1?'':'n'} auf dem Tisch${n?` · ${n}× ${pill('v',sgn(-pen))} wenn sie liegen bleiben`:''}</span><span class="muted">bisher ${sideCount('standing')}${S.settings.stillstand&&!sideCount('standing')?` · ohne Linie: ${pill('v',sgn(-(S.prio==='standing'?2:1)))}`:''}</span></button>
-        <button class="side pr" id="c-project"><span class="kh">Ansagekarte</span><span class="big">Projekt</span><span>Die Vorstudie voranbringen · ${projectPhaseName()}${S.project>=6?' · gründlich kostet 3 Chips':''}${openStoerungen()?` · ${openStoerungen()} Störung${openStoerungen()>1?'en':''} bremsen das Wagnis`:''}</span><span class="muted">bisher ${sideCount('project')}${S.settings.stillstand&&!sideCount('project')?` · ohne Projekt: ${pill('p',sgn(-(S.prio==='project'?2:1)))}`:''}</span></button>
+        <button class="side pr" id="c-project" ${projectLocked()?'disabled title="Die Vorstudie ist abgegeben"':''}><span class="kh">Ansagekarte</span><span class="big">Projekt</span><span>${projectLocked()?'Die Vorstudie ist abgegeben. Alle Hände in die Linie.':`Die Vorstudie voranbringen · ${projectPhaseName()}`}${S.settings.weekCap&&!projectLocked()?` · Wochenstein bei Feld ${weekCapAt()}`:''}${S.project>=6?' · gründlich kostet 3 Chips':''}${openStoerungen()?` · ${openStoerungen()} Störung${openStoerungen()>1?'en':''} bremsen das Wagnis`:''}</span><span class="muted">bisher ${sideCount('project')}${S.settings.stillstand&&!sideCount('project')?` · ohne Projekt: ${pill('p',sgn(-(S.prio==='project'?2:1)))}`:''}</span></button>
       </div>
       <div class="muted">Die Ansage gilt für die ganze Woche. Mindestens eine Handlung ist Pflicht.</div></div>`;
     $('c-standing').addEventListener('click',()=>chooseSide(p,'standing'));
@@ -217,8 +220,8 @@ function renderPlayerStage(p){
   }
   return h+`</div></div>`;
 }
-function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));return r}
-function extraBonus(p){const a=UI.act;if(!a)return 0;return (a.reason&&!has(p,'bauch')?1:0)+(a.lern&&canLern(p)?1:0)+a.helpers.reduce((s,k)=>s+helpVal(P(k),p),0)}
+function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});const t=sumParts(r),c=capExtra(r);if(c<t)r.push({v:c-t,l:`Deckel +${S.settings.bonusCap}`});return r}
+function extraBonus(p){return sumParts(extraParts(p))}
 function options(p){
   const o=[];const c=p.chips;const bauch=has(p,'bauch')&&!p.rolled;
   if(p.side==='standing'){
@@ -226,13 +229,14 @@ function options(p){
       const cheapest=Math.min(...e.opts.map(x=>optCost(p,x,null,e).cost));
       o.push({id:'ev:'+e.id,kind:'event',eventId:e.id,icon:e.icon,title:e.title,sub:`${e.type} · ${e.opts.length} Handlungen`,cost:`ab ${cheapest} ${glyph('chip',14)}`,ok:e.type!=='Chance'?`liegen lassen ${pill('v',sgn(-penFor(e)))}`:'verfällt sonst',neutral:true,cls:'t-'+e.type,disabled:c<1&&!e.opts.some(x=>x.payer&&x.payer!==p.key&&P(x.payer).chips>0)});
     });
-    if(!S.open.length)o.push({id:'bereit',kind:'bereit',title:'Bereitschaft',sub:'Tisch frei: die Linie am Laufen halten (Wagnis)',cost:`1 ${glyph('chip',14)}`,ok:`Wurf ≥ ${bereitDiff()}: ${pill('v','+1')}`,fail:'sonst nichts',disabled:c<1});
+    if(!S.open.length)o.push({id:'bereit',kind:'bereit',title:'Bereitschaft',sub:bereitOk()?'Tisch frei: die Linie am Laufen halten (Wagnis, einmal pro Woche fürs Team)':'Diese Woche hat schon jemand Bereitschaft gehalten',cost:`1 ${glyph('chip',14)}`,ok:`Wurf ≥ ${bereitDiff()}: ${pill('v','+1')}`,fail:'sonst nichts',disabled:c<1||!bereitOk()});
     if(p.abilityKey==='help'&&!p.helpUsed)o.push({id:'help',kind:'help',title:'Hilfe von außen',sub:'Fähigkeit · ein Wagnis wird um 1 leichter',cost:`1 ${glyph('chip',14)}`,ok:'Wagnis-Hürde −1',disabled:c<1||!S.open.length||bauch});
     if(p.abilityKey==='solve'&&!p.abilityUsed)o.push({id:'solve',kind:'solve',title:'Störung durchziehen',sub:'Fähigkeit · einmal pro Spiel, der einzige saubere Weg',cost:`2 ${glyph('chip',14)}`,ok:`Störung weg ${pill('shield','+'+basePen())}, keine Nebenwirkung`,disabled:c<2||!S.open.some(e=>e.type==='Störung')||bauch});
   } else {
     const stn=openStoerungen();
-    o.push({id:'proj',kind:'projectD',title:'Projekt',sub:`${projectPhaseName()} · 4 Aktionskarten${S.project>=6?' · gründlich kostet jetzt 3 Chips':''}${stn?` · ${stn} offene Störung${stn>1?'en':''} bremsen das Wagnis`:''}`,cost:`ab 1 ${glyph('chip',14)}`,ok:pill('p','+1'),cls:'t-Chance',icon:'paper',disabled:c<1});
-    if(p.abilityKey==='push'&&!p.abilityUsed)o.push({id:'push',kind:'push',title:'Projektschub',sub:'Fähigkeit · einmal pro Spiel, der einzige saubere Weg',cost:`2 ${glyph('chip',14)}`,ok:pill('p','+3'),disabled:c<2||bauch});
+    const pblock=projectLocked()?'Die Vorstudie ist abgegeben':weekCapReached()?`Wochenstein erreicht: diese Woche nicht weiter als Feld ${weekCapAt()}`:'';
+    o.push({id:'proj',kind:'projectD',title:'Projekt',sub:pblock||`${projectPhaseName()} · 4 Aktionskarten${S.project>=6?' · gründlich kostet jetzt 3 Chips':''}${stn?` · ${stn} offene Störung${stn>1?'en':''} bremsen das Wagnis`:''}`,cost:`ab 1 ${glyph('chip',14)}`,ok:pill('p','+1'),cls:'t-Chance',icon:'paper',disabled:c<1||!!pblock});
+    if(p.abilityKey==='push'&&!p.abilityUsed)o.push({id:'push',kind:'push',title:'Projektschub',sub:pushOk()?'Fähigkeit · einmal pro Spiel, der einzige saubere Weg':`Fähigkeit · erst ab Projekt ${S.settings.pushFrom}`,cost:`2 ${glyph('chip',14)}`,ok:pill('p','+'+(S.settings.pushGain||3)),disabled:c<2||bauch||!pushOk()||!!pblock});
   }
   const k=eigOf(p);
   if(k&&!p.eigUsed){
@@ -242,7 +246,8 @@ function options(p){
   }
   if(S.settings.puffer&&S.puffer>0&&!has(p,'feierabend'))o.push({id:'puffer',kind:'puffer',title:'Puffer nehmen',sub:`Gemeinsame Schale · ${S.puffer} Chip${S.puffer>1?'s':''} übrig`,cost:'kein Zug',ok:'+1 Chip für dich'});
   if(S.settings.overtime&&c<1&&!p.overtimeUsed&&!has(p,'feierabend'))o.push({id:'overtime',kind:'overtime',title:'Überstunden',sub:`Noch einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,cost:'kein Zug',ok:'+1 Chip jetzt',fail:'nächste Woche ein Chip weniger'+(p.erschoepfung>=2?', danach fällst du aus':'')});
-  o.push({id:'pass',kind:'pass',title:'Fertig',sub:p.rolled||c<1?'Keine weiteren Züge in dieser Woche':'Erst mindestens einmal handeln',cost:c>0?`${c} ${glyph('chip',14)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',cls:'pass',disabled:!p.rolled&&c>0});
+  const free=p.rolled||c<1||sideBlocked(p);
+  o.push({id:'pass',kind:'pass',title:'Fertig',sub:free?'Keine weiteren Züge in dieser Woche':'Erst mindestens einmal handeln',cost:c>0?`${c} ${glyph('chip',14)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',cls:'pass',disabled:!free});
   return o;
 }
 function modRow(p,a,hasLern,extra){
@@ -345,9 +350,19 @@ function goalHint(p){
   if(p.key==='TP'){let s=0;for(let i=1;i<S.projectHist.length;i++)if(S.projectHist[i]===S.projectHist[i-1])s++;return s?`Projekt stand ${s}× still`:'nie stehen geblieben'}
   if(p.key==='BL')return 'Vertrauensverlauf im Protokoll';return 'siehe Protokoll';
 }
+// Warum gewonnen oder verloren, in einem Satz, dazu die Schlussrechnung
+function endReason(){
+  const sr=S.log.filter(l=>/Schlussrechnung/.test(l.t)).map(l=>l.t.replace(/^Vertrauen sinkt auf \d+ \(Schlussrechnung: /,'').replace(/\)\.?$/,'')).join(', ');
+  const why=S.won?`Die Vorstudie ist fertig, und das Vertrauen steht bei ${S.standing} (Ziel: mindestens ${S.settings.winV}).`:
+    S.restructuring?'Das Vertrauen ist auf 0 gefallen: Der Vorstand hat übernommen.':
+    S.project<S.settings.projectTarget?`Die Vorstudie ist nicht fertig: Projekt ${S.project} von ${S.settings.projectTarget}.`:
+    `Die Vorstudie ist fertig, aber das Vertrauen steht nur bei ${S.standing} (Ziel: mindestens ${S.settings.winV}).`;
+  return why+(sr?` Schlussrechnung: ${esc(sr)}.`:'');
+}
 function renderEnd(){
   const st=S.stats;
   return `<div class="who"><div><div class="nm" style="color:var(${S.won?'--good':'--crit'})">${S.won?'Teamziel erreicht':'Teamziel verfehlt'}</div><div class="rl">Nach Woche ${S.round}</div></div></div><div class="body">
+    <div class="prompt">${endReason()}</div>
     <div class="tiles"><div class="tile"><div class="v num">${S.project}/${S.settings.projectTarget}</div><div class="k">Projekt</div></div><div class="tile"><div class="v num">${S.standing}</div><div class="k">Vertrauen</div></div><div class="tile"><div class="v num">${st.sicher}</div><div class="k">sichere Wege</div></div><div class="tile"><div class="v num">${st.wagnis}</div><div class="k">Wagnisse</div></div><div class="tile"><div class="v num">${st.succ+st.fails?Math.round(100*st.succ/(st.succ+st.fails)):0}%</div><div class="k">Würfe ok</div></div><div class="tile"><div class="v num">${S.nachbarDebt}</div><div class="k">Schuld bei Süd</div></div><div class="tile"><div class="v num">${st.timeouts}</div><div class="k">Zeit abgelaufen</div></div></div>
     <div class="prompt">Verdeckte Seiten auf den Tisch. Wer hat sein Ziel geschafft, wer hat es geopfert, wer hat geschwiegen?</div>
     <table class="rev">${S.players.map(p=>`<tr><td style="color:var(${p.color});font-weight:800;white-space:nowrap">${esc(p.name)}${S.settings.eigenarten&&EIG(p.eig)?`<div class="muted" style="font-weight:600">${esc(EIG(p.eig).name)}</div>`:''}</td><td>${esc(fill(p.goal))}<div class="muted">${esc(fill(p.info))}</div></td><td class="muted" style="white-space:nowrap">${goalHint(p)}</td></tr>`).join('')}</table>
@@ -368,8 +383,8 @@ function settingsHtml(s){
     <label>Projektziel<input id="s-project" type="number" min="3" max="15" value="${s.projectTarget}"></label>
     <label>Hürde min<input id="s-diffmin" type="number" min="2" max="12" value="${s.diffMin}"></label>
     <label>Hürde max<input id="s-diffmax" type="number" min="2" max="12" value="${s.diffMax}"></label>
-    <label>Ereignisse pro Woche<input id="s-events" value="${esc(s.events)}" placeholder="2,3,3,4"></label>
-    <label>Projekt-Hürden (Wagnis)<input id="s-pd" value="${esc(s.pd)}" placeholder="4,5,7"></label>
+    <label>Ereignisse pro Woche<input id="s-events" value="${esc(s.events)}" placeholder="3,4,4,5"></label>
+    <label>Projekt-Hürden (Wagnis)<input id="s-pd" value="${esc(s.pd)}" placeholder="5,6,7"></label>
     <label>Vertrauensverlust je liegengebliebener Karte<input id="s-escpen" type="number" min="1" max="3" value="${s.escPen}"></label>
     <label>Wagnis-Aufschlag<input id="s-wagplus" type="number" min="0" max="3" value="${s.wagnisPlus}"></label>
     <label>Bereitschaft-Hürde<input id="s-bereit" type="number" min="2" max="6" value="${s.bereit}"></label>
@@ -387,19 +402,30 @@ function settingsHtml(s){
     <label class="ck"><input id="s-turntimer" type="checkbox" ${s.turnTimer?'checked':''}> Zugtimer (Stoppuhr)</label>
     <label class="ck"><input id="s-wz" type="checkbox" ${s.wochenziel?'checked':''}> Gruppenziel je Woche</label>
     <label>Wochenziele Linie/Projekt<input id="s-ziele" value="${esc(s.ziele)}" placeholder="2/2,2/2,3/2,3/2"></label>
-    <label>Bonus bei erreichtem Ziel<input id="s-zbonus" type="number" min="0" max="3" value="${s.zielBonus}"></label></div>`;
+    <label>Bonus bei erreichtem Ziel<input id="s-zbonus" type="number" min="0" max="3" value="${s.zielBonus}"></label>
+    <label>Sieg ab Vertrauen<input id="s-winv" type="number" min="1" max="10" value="${s.winV}"></label>
+    <label>Projektschub: Projekt +<input id="s-pushgain" type="number" min="1" max="4" value="${s.pushGain}"></label>
+    <label>Projektschub ab Projekt<input id="s-pushfrom" type="number" min="0" max="8" value="${s.pushFrom}"></label>
+    <label>Bonus-Deckel (Begründung, Hilfe, Lernkarte; 0 = aus)<input id="s-bonuscap" type="number" min="0" max="6" value="${s.bonusCap}"></label>
+    <label>Wochenstein: Projekt höchstens + je Woche (0 = aus)<input id="s-weekcap" type="number" min="0" max="8" value="${s.weekCap}"></label>
+    <label>Patzer<select id="s-patzer"><option value="fehl" ${s.patzer==='fehl'?'selected':''}>nur bei misslungenem Wurf, 1× pro Woche</option><option value="immer" ${s.patzer==='immer'?'selected':''}>jede 1</option></select></label>
+    <label>Schlussrechnung: Süd-Marker je −1 Vertrauen (0 = aus)<input id="s-suedende" type="number" min="0" max="5" value="${s.suedEnde}"></label>
+    <label>Schlussrechnung: je Folgekarte nach Spielende<input id="s-folgeende" type="number" min="0" max="3" value="${s.folgeEnde}"></label>
+    <label class="ck"><input id="s-bereitonce" type="checkbox" ${s.bereitOnce?'checked':''}> Bereitschaft 1× pro Woche fürs Team</label>
+    <label class="ck"><input id="s-folgeeinmal" type="checkbox" ${s.folgeEinmal?'checked':''}> Jede Folgekarte nur einmal im Spiel</label></div>`;
 }
 function readSettings(){
   const g=id=>$(id);const s={...DEFAULT_SETTINGS,...setupSettings};if(!g('s-dice'))return s;
   s.dice=g('s-dice').value;s.makingOf=g('s-mo').value;s.chips=+g('s-chips').value;s.rounds=+g('s-rounds').value;s.standingStart=+g('s-standing').value;s.standingMax=+g('s-standingmax').value;s.projectTarget=+g('s-project').value;
   s.diffMin=+g('s-diffmin').value;s.diffMax=+g('s-diffmax').value;s.turnSec=+g('s-turnsec').value;s.timeoutMode=g('s-timeout').value;s.turnTimer=g('s-turntimer').checked;s.eigenarten=g('s-eig').checked;s.kopplung=g('s-kopplung').checked;
-  s.events=g('s-events').value||'2,3,3,4';s.pd=g('s-pd').value||'4,5,7';s.escPen=+g('s-escpen').value||1;s.bereit=+g('s-bereit').value||5;s.helpB=+g('s-helpb').value||1;s.callFail=g('s-callfail').checked;s.critOnce=g('s-critonce').checked;s.wagnisPlus=+g('s-wagplus').value||0;s.puffer=g('s-puffer').checked;s.overtime=g('s-overtime').checked;s.stillstand=g('s-stillstand').checked;s.prio=g('s-prio').checked;s.wochenziel=g('s-wz').checked;s.ziele=g('s-ziele').value||'2/2,2/2,3/2,3/2';s.zielBonus=+g('s-zbonus').value||0;if(g('s-szen'))s.szenario=g('s-szen').value;return s;
+  s.events=g('s-events').value||DEFAULT_SETTINGS.events;s.pd=g('s-pd').value||DEFAULT_SETTINGS.pd;s.escPen=+g('s-escpen').value||1;s.bereit=+g('s-bereit').value||5;s.helpB=+g('s-helpb').value||1;s.callFail=g('s-callfail').checked;s.critOnce=g('s-critonce').checked;s.wagnisPlus=+g('s-wagplus').value||0;s.puffer=g('s-puffer').checked;s.overtime=g('s-overtime').checked;s.stillstand=g('s-stillstand').checked;s.prio=g('s-prio').checked;s.wochenziel=g('s-wz').checked;s.ziele=g('s-ziele').value||'2/2,2/2,3/2,3/2';s.zielBonus=+g('s-zbonus').value||0;if(g('s-szen'))s.szenario=g('s-szen').value;
+  s.winV=+g('s-winv').value||1;s.pushGain=+g('s-pushgain').value||1;s.pushFrom=+g('s-pushfrom').value||0;s.bonusCap=+g('s-bonuscap').value||0;s.weekCap=+g('s-weekcap').value||0;s.patzer=g('s-patzer').value;s.suedEnde=+g('s-suedende').value||0;s.folgeEnde=+g('s-folgeende').value||0;s.bereitOnce=g('s-bereitonce').checked;s.folgeEinmal=g('s-folgeeinmal').checked;return s;
 }
 function bindDice(){$('s-dice')?.addEventListener('change',e=>{if(e.target.value==='2d6'){$('s-diffmin').value=7;$('s-diffmax').value=9}else{$('s-diffmin').value=4;$('s-diffmax').value=6}})}
 function simHtml(){return `<details><summary>Balancing: Auto-Sim</summary><div class="row" style="margin-top:8px"><label class="muted">Partien <input id="sim-n" type="number" value="500" min="10" max="5000" style="width:80px"></label>
-  <select id="sim-strat"><option value="klug">klug (Wagnis bei ≥ 67 %, billig wenn verkraftbar, sonst sicher)</option><option value="sicher">immer der sichere, teure Weg</option><option value="billig">immer der billige Weg, Nebenwirkungen egal</option><option value="wagnis">immer Wagnis</option><option value="mix">sicher wenn möglich, sonst billig</option></select><button class="primary" id="btn-sim">Simulieren</button></div><div id="simres" class="tiles sim"></div></details>`}
+  <select id="sim-strat">${Object.entries(SIM_STRATS).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="primary" id="btn-sim">Simulieren</button></div><div class="muted">Spielt ganze Partien mit denselben Regeln wie oben, vier Bots, eine Spielweise. Bots rechnen genauer als Menschen: Echte Runden gewinnen seltener.</div><div id="simres" class="tiles sim"></div></details>`}
 function bindSim(){$('btn-sim')?.addEventListener('click',()=>{const s=readSettings();const r=simulate(Math.max(10,Math.min(5000,+$('sim-n').value||500)),$('sim-strat').value,s);const pc=x=>Math.round(100*x/r.games)+'%';
-  $('simres').innerHTML=`<div class="tile"><div class="v">${pc(r.won)}</div><div class="k">Teamziel</div></div><div class="tile"><div class="v">${pc(r.projectReached)}</div><div class="k">Projekt voll</div></div><div class="tile"><div class="v">${pc(r.lostStanding)}</div><div class="k">Vertrauen 0</div></div><div class="tile"><div class="v num">${r.avgProject.toFixed(1)}</div><div class="k">Ø Projekt</div></div><div class="tile"><div class="v num">${r.avgStanding.toFixed(1)}</div><div class="k">Ø Vertrauen</div></div><div class="tile"><div class="v num">${(r.follow/r.games).toFixed(1)}</div><div class="k">Folgekarten/Partie</div></div><div class="tile"><div class="v num">${(r.rolls/r.games).toFixed(0)}</div><div class="k">Würfe/Partie</div></div><div class="tile"><div class="v">${Math.round(100*r.zielRate)}%</div><div class="k">Wochenziel erreicht</div></div>`})}
+  $('simres').innerHTML=`<div class="tile"><div class="v">${pc(r.won)}</div><div class="k">Teamziel</div></div><div class="tile"><div class="v">${pc(r.projectReached)}</div><div class="k">Projekt voll</div></div><div class="tile"><div class="v">${pc(r.lostStanding)}</div><div class="k">Vertrauen 0</div></div><div class="tile"><div class="v num">${r.avgProject.toFixed(1)}</div><div class="k">Ø Projekt</div></div><div class="tile"><div class="v num">${r.avgStanding.toFixed(1)}</div><div class="k">Ø Vertrauen</div></div><div class="tile"><div class="v num">${r.avgDoneWeek?'W'+r.avgDoneWeek.toFixed(1):'–'}</div><div class="k">Vorstudie fertig in</div></div><div class="tile"><div class="v num">${(r.follow/r.games).toFixed(1)}</div><div class="k">Folgekarten/Partie</div></div><div class="tile"><div class="v num">${(r.rolls/r.games).toFixed(0)}</div><div class="k">Würfe/Partie</div></div><div class="tile"><div class="v">${Math.round(100*r.zielRate)}%</div><div class="k">Wochenziel erreicht</div></div>`})}
 function eigOptions(sel){return EIGENARTEN.map(g=>`<option value="${g.key}" ${sel===g.key?'selected':''}>${g.nr} · ${g.name}</option>`).join('')}
 function eigPreview(k){const g=EIG(k);return `<div class="kcard eig small"><div class="kh">Eigenart · ${g.nr} · steckt dahinter: ${esc(g.staerke)}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>${g.preis?`<div class="kp">${pill('chip','')} Preise: ${esc(preisText(g))}</div>`:''}</div>`}
 // Zufällig aus dem Eigenart-Stapel. Ist die Eigenart schon vergeben: nochmal.
@@ -407,7 +433,7 @@ function rollEig(i){const taken=setupPlayers.filter((x,j)=>j!==i).map(x=>x.eig);
 function szInfo(k){const z=SZEN(k);return `<div class="muted">${esc(z.kurz)}</div>${z.regeln.length?`<ul class="szr">${z.regeln.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${z.ziele?`<div class="muted">Wochenziele (Linie/Projekt): ${esc(z.ziele.split(',').join(' · '))}${z.projectTarget?` · Projektziel ${z.projectTarget}`:''}</div>`:''}`}
 function showSetup(){
   const ov=$('ov');ov.hidden=false;$('app').style.visibility='hidden';
-  ov.innerHTML=`<div class="box"><h1>Planspiel Hot-Seat</h1><div class="muted">Vier Rollen, eine Spielleitung, ein Bildschirm. Figur wählen, Namen eintragen, Eigenart wählen oder ziehen, Szenario wählen, los. Regelstand v3.1, Prototyp für die Brettspielfassung.</div>
+  ov.innerHTML=`<div class="box"><h1>Planspiel Hot-Seat</h1><div class="muted">Vier Rollen, eine Spielleitung, ein Bildschirm. Figur wählen, Namen eintragen, Eigenart wählen oder ziehen, Szenario wählen, los. Regelstand ${RULES_VERSION}, Prototyp für die Brettspielfassung.</div>
     <div class="scen">${esc(SCENARIO.intro)}</div>
     <div class="szpick"><label><b>Szenario</b> <select id="s-szen">${SZENARIEN.map(z=>`<option value="${z.key}" ${setupSettings.szenario===z.key?'selected':''}>${esc(z.name)}</option>`).join('')}</select></label><div id="sz-info">${szInfo(setupSettings.szenario)}</div></div>
     <div class="row"><button id="btn-rollall">${d12SVG(EIGENARTEN.length,22)} Alle Eigenarten ziehen</button><span class="muted">${EIGENARTEN.length} Eigenart-Karten, jede mit Bonus, Malus und Preisen. Doppelt gezogen? Nochmal.</span></div>
@@ -417,7 +443,7 @@ function showSetup(){
       <div class="eigpick"><select data-s="${i}" aria-label="Eigenart">${eigOptions(sp.eig)}</select><button class="small" data-roll="${i}" title="Zufällig ziehen" aria-label="Eigenart zufällig ziehen">${d12SVG(sp.eig?EIG(sp.eig).nr:EIGENARTEN.length,22)}</button></div>
       <div id="sd-${i}">${eigPreview(sp.eig)}</div></div>`}).join('')}</div>
     <details><summary>Regeln anpassen</summary><div style="margin-top:8px">${settingsHtml({...DEFAULT_SETTINGS,...setupSettings})}</div></details>${simHtml()}
-    <div class="row"><button class="big primary" id="btn-start">Spiel starten</button>${hasSaved()?'<button id="btn-resume">Spielstand fortsetzen</button>':''}<button class="ghost" id="btn-komp0">Making-of lesen</button><button class="ghost" id="btn-druck0">Druckvorlagen</button><button class="ghost ed-btn" id="btn-ed0" title="Gestaltung umschalten: Grunddesign oder BVG-Edition">${edLabel()}</button></div></div>`;
+    <div class="row"><button class="big primary" id="btn-start">Spiel starten</button>${hasSaved()?'<button id="btn-resume">Spielstand fortsetzen</button>':''}<button class="ghost" id="btn-komp0">Making-of lesen</button><button class="ghost" id="btn-regel0">Spielregel</button><button class="ghost" id="btn-druck0">Druckvorlagen</button><button class="ghost ed-btn" id="btn-ed0" title="Gestaltung umschalten: Grunddesign oder BVG-Edition">${edLabel()}</button></div></div>`;
   ov.querySelectorAll('[data-n]').forEach(i=>i.addEventListener('input',e=>setupPlayers[+i.dataset.n].name=e.target.value));
   ov.querySelectorAll('.pgrid').forEach(g=>g.querySelectorAll('.pp').forEach(pp=>pp.addEventListener('click',()=>{const i=+g.dataset.pg;const pt=PORT(pp.dataset.pid);setupPlayers[i].portrait=pt.id;const inp=ov.querySelector(`[data-n="${i}"]`);if(!inp.value||PORTRAITS.some(x=>x.name===inp.value)){setupPlayers[i].name=pt.name;inp.value=pt.name}$('pf-'+i).innerHTML=portraitSVG(pt,150);$('pl-'+i).textContent=pt.line;g.querySelectorAll('.pp').forEach(x=>x.classList.toggle('on',x.dataset.pid===pt.id))})));
   const setEig=(i,k,rolled)=>{setupPlayers[i].eig=k;ov.querySelector(`[data-s="${i}"]`).value=k;$('sd-'+i).innerHTML=eigPreview(k);const b=ov.querySelector(`[data-roll="${i}"]`);b.innerHTML=d12SVG(EIG(k).nr,22,rolled?'roll':'')};
@@ -429,12 +455,13 @@ function showSetup(){
   $('btn-start').addEventListener('click',startGame);
   $('btn-komp0').addEventListener('click',()=>MO.kompendium());
   $('btn-druck0').addEventListener('click',()=>window.open('druckbogen.html','_blank'));
+  $('btn-regel0').addEventListener('click',()=>window.open('druckbogen.html?nur=rg&rueck=0&marken=0','_blank'));
   $('btn-ed0').addEventListener('click',toggleEdition);
   $('btn-resume')?.addEventListener('click',()=>{try{S=JSON.parse(localStorage.getItem(STORE));migrate();UI.call=UI.call||{q:CALL_QUESTIONS[0],done:false};closeOverlay();if(timed()&&S.turn!==null)startTurnTimer();render()}catch(e){}});
 }
 function showSettings(){
   const ov=$('ov');ov.hidden=false;
-  ov.innerHTML=`<div class="box"><h1>Einstellungen</h1><div class="muted">Regeländerungen gelten ab dem nächsten Spiel, die Making-of-Einstellung sofort. Regelstand v3.1. Das Szenario wählt ihr beim Aufbau.</div>${settingsHtml({...DEFAULT_SETTINGS,...(S?S.settings:setupSettings)})}${simHtml()}
+  ov.innerHTML=`<div class="box"><h1>Einstellungen</h1><div class="muted">Regeländerungen gelten ab dem nächsten Spiel, die Making-of-Einstellung sofort. Regelstand ${RULES_VERSION}. Das Szenario wählt ihr beim Aufbau.</div>${settingsHtml({...DEFAULT_SETTINGS,...(S?S.settings:setupSettings)})}${simHtml()}
     <div class="row"><button class="primary" id="btn-apply">Übernehmen</button><button id="btn-copy">Protokoll kopieren</button><button id="btn-new">Neues Spiel</button><button class="ghost" id="btn-close">Schließen</button></div></div>`;
   bindDice();bindSim();
   $('btn-apply').addEventListener('click',()=>{setupSettings=readSettings();if(S){S.settings.makingOf=setupSettings.makingOf;render()}closeOverlay()});

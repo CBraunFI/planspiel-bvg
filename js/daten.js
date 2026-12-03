@@ -11,7 +11,7 @@ const ROLES = [
   {key:'TB', role:'Teamleitung Linie', focus:'Linie', color:'--p2', ability:'Störung durchziehen: 2 Chips, ohne Wurf und ohne Nebenwirkung (1×/Spiel)', abilityKey:'solve',
    malus:'Der Tagesbetrieb geht vor: Projekt-Wagnisse sind bei dir −1.', wurf:{Projekt:-1},
    goal:'Jede Störung in der Runde lösen, in der sie kommt', info:'{MA} hat ein Angebot von Frau Brandt aus Süd und hat es dir im Vertrauen gesagt'},
-  {key:'TP', role:'Teamleitung Projekt', focus:'Projekt', color:'--p3', ability:'Projektschub: 2 Chips für +3 Projekt, ohne Nebenwirkung (1×/Spiel)', abilityKey:'push',
+  {key:'TP', role:'Teamleitung Projekt', focus:'Projekt', color:'--p3', ability:'Projektschub: 2 Chips für Projekt +2, ohne Wurf und ohne Nebenwirkung (1×/Spiel, erst ab Projekt 3)', abilityKey:'push',
    malus:'Du denkst in Arbeitspaketen: Bei Team-Karten sind deine Wagnisse −1.', wurf:{Team:-1},
    goal:'Das Projekt darf nie zwei Runden in Folge stehen bleiben', info:'Frau Brandt will die Vorstudie nach Süd holen. Es gab schon ein Gespräch mit Dr. Kessler'},
   {key:'MA', role:'Mitarbeitende:r', focus:'Team', color:'--p4', ability:'Störungsbereitschaft: +2 auf Wagnisse bei Störungen (passiv)', abilityKey:'standby',
@@ -275,7 +275,7 @@ const CARD=id=>ALL_CARDS.find(c=>c.id===id);
 const SEEDED_EVENTS=[8,10];
 const PROJECT_OPTS=[
   {id:'g',label:'Gründlich',text:'Sauber recherchiert, sauber geschrieben, und sonst diese Woche nichts.',chips:2,project:1,endRound:true,out:'Ein Kapitel steht. Du hast es ganz geschrieben, und sonst nichts.'},
-  {id:'s',label:'Schnell',text:'Erst mal etwas Vorzeigbares.',chips:1,project:1,later:{card:108,delay:2},out:'Zehn Seiten in zwei Tagen. Sie sehen gut aus.'},
+  {id:'s',label:'Schnell',text:'Erst mal etwas Vorzeigbares.',chips:1,project:1,later:{card:108,delay:1},out:'Zehn Seiten in zwei Tagen. Sie sehen gut aus.'},
   {id:'n',label:'Süd einbinden',text:'Die haben Leute und Interesse.',chips:1,project:1,nachbar:true,out:'Zwei Leute aus Süd schreiben mit. Frau Brandt bekommt den Entwurf in Kopie.'},
   {id:'w',label:'Wagnis',text:'Du setzt auf eine Idee, die entweder trägt oder nicht.',chips:1,project:1,roll:{project:true,fail:{}},out:'Du schreibst die Idee auf und zeigst sie herum.'},
 ];
@@ -350,12 +350,27 @@ const ENTWICKLERIN={id:'dev',name:'Die Entwicklerin',line:'hat das Spiel gebaut 
 const MILESTONES=[3,6];
 const SKEPSIS=3;
 
+// Regelstand. Steht auf jedem Druckbogen und im Simulator.
+const RULES_VERSION='v3.2';
+
 // Wochenziel: zu Beginn jeder Woche gibt Dr. Kessler das Gruppenziel vor. „Linie/Projekt“ je Woche:
 // Linie = so viele Karten vom Tisch (erledigt), Projekt = so viele Felder Fortschritt in dieser Woche.
 const DEFAULT_SETTINGS={dice:'d6',chips:3,standingStart:6,standingMax:10,projectTarget:8,rounds:4,diffMin:4,diffMax:6,eigenarten:true,turnTimer:false,turnSec:60,timeoutMode:'hard',
-  events:'2,3,3,4',escPen:2,callFail:true,critOnce:true,helpB:2,bereit:5,pd:'4,5,7',wagnisPlus:1,
+  events:'3,4,4,5',escPen:2,callFail:true,critOnce:true,helpB:2,bereit:5,pd:'5,6,7',wagnisPlus:1,
   puffer:true,overtime:true,stillstand:true,prio:true,kopplung:true,makingOf:'jeder',
-  wochenziel:true,ziele:'2/2,2/2,3/2,3/2',zielBonus:1,szenario:'standard'};
+  wochenziel:true,ziele:'2/2,2/2,3/2,3/2',zielBonus:1,szenario:'standard',
+  // v3.2 Balancing:
+  // pushGain/pushFrom: Projektschub bringt +pushGain, erst ab Projektstand pushFrom
+  // bonusCap: Begründung, Helfer:in und Lernkarte zusammen höchstens +bonusCap auf einen Wurf (0 = ohne Deckel)
+  // weekCap: Die Projektfigur rückt pro Woche höchstens weekCap Felder vor (0 = ohne Deckel). Am Brett: der Wochenstein
+  // bereitOnce: Bereitschaft geht einmal pro Woche fürs ganze Team
+  // patzer: 'fehl' = nur eine 1 bei einem misslungenen Wurf, höchstens einmal pro Woche; 'immer' = jede 1 (bis v3.1)
+    // folgeEinmal: jede Folgekarte gibt es einmal. Ist sie unterwegs oder offen, ist jeder Weg gesperrt, der sie bringen würde.
+  //   Kommt sie trotzdem (Fehlschlag eines Wagnisses), wird die vorhandene schwerer (Hürde +1).
+  // folgeEnde: Folgekarten, die nach der letzten Woche fällig wären, kosten am Spielende je so viel Vertrauen
+  // suedEnde: am Spielende kosten je so viele Süd-Marker 1 Vertrauen (0 = aus)
+  // winV: Gewonnen hat das Team, wenn die Vorstudie fertig ist und das Vertrauen am Ende mindestens winV beträgt (4 = über dem roten Skepsis-Bereich)
+  winV:4,pushGain:2,pushFrom:3,bonusCap:3,weekCap:3,bereitOnce:true,patzer:'fehl',folgeEinmal:true,folgeEnde:1,suedEnde:2};
 
 // ---------- Szenarien ----------
 // Ein Szenario ist die Lage in Berlin, in der die vier Wochen spielen. Es ändert

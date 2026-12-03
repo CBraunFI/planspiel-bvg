@@ -10,6 +10,9 @@ const wag=e=>e.diff+WPLUS;
 const PROJ_HURDLES=String(ST.pd).split(',').map(n=>+n+WPLUS);
 const EV_COUNTS=String(ST.events).split(',').map(Number);
 const ZIELE=String(ST.ziele).split(',').map(x=>x.split('/').map(Number));
+const CAP=ST.bonusCap,WCAP=ST.weekCap,WINV=ST.winV,PENL=PEN+1;
+const PUSH=ROLES.find(r=>r.abilityKey==='push');
+const sgnv=n=>(n>0?'+':'−')+Math.abs(n);
 const chips=n=>`<span class="ctoks">${Array.from({length:n},()=>glyph('chip',13)).join('')}</span>`;
 
 // Zusätzliche Symbole nur für Plättchen und Brett
@@ -17,6 +20,7 @@ const XGLYPH={
   tea:`<path d="M4 8h10v4a5 5 0 0 1-10 0z" fill="${BONE}" stroke="${INK}" stroke-width="1.4"/><path d="M14 9.5h1.5a2 2 0 0 1 0 4H13.6" fill="none" stroke="${INK}" stroke-width="1.4"/><path d="M7 2.5q-1 1.5 0 3M10 2.5q-1 1.5 0 3" fill="none" stroke="${SLATE}" stroke-width="1.2" stroke-linecap="round"/><path d="M3 17.5h12" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
   ear:`<path d="M6 8a5 5 0 0 1 10 0c0 3-3 4-3 6.5a2.5 2.5 0 0 1-5 0" fill="${BONE}" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/><path d="M9 8.5a2 2 0 0 1 4 0c0 1.5-1.5 2-1.5 3" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/><path d="M2.5 6q-1.5 3 0 6M17.8 4.5q1.4 2 .2 4.5" fill="none" stroke="${RUST}" stroke-width="1.3" stroke-linecap="round"/>`,
   phone:`<path d="M4 6q0-3 6-3t6 3v2h-3.5V6.5h-5V8H4z" fill="${INK}"/><path d="M5 9.5h10l1.5 7.5h-13z" fill="${MUST}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="13" r="2" fill="none" stroke="${INK}" stroke-width="1.2"/>`,
+  wstone:`<path d="M10 2.5L18 17H2z" fill="${RUST}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><text x="10" y="15" text-anchor="middle" font-size="7.5" font-weight="800" fill="${PAPER}" font-family="sans-serif">+${DEFAULT_SETTINGS.weekCap}</text>`,
   star:`<path d="M10 1.8l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6l5.6-.6z" fill="${MUST}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`,
   puf:`<circle cx="10" cy="10" r="7" fill="${TEAL}" stroke="${INK}" stroke-width="1.6"/><circle cx="10" cy="10" r="3.2" fill="none" stroke="${PAPER}" stroke-width="1"/>`,
   plus:`<text x="10" y="14.5" text-anchor="middle" font-size="13" font-weight="800" fill="${TEAL}" font-family="sans-serif">+1</text>`,
@@ -85,7 +89,7 @@ function roleFront(r){
   const types=FOCUS_MATCH[r.focus].join(', ');
   return `<div class="pc kc role" style="--pc:var(${r.color})"><div class="kh"><span>Rolle · ${esc(r.focus)}</span></div>
     <div class="kt">${esc(r.role)}</div>
-    <div class="kb"><b>Schwerpunkt:</b> +2 auf Wagnisse bei ${esc(types)}-Karten</div>
+    <div class="kb"><b>Schwerpunkt:</b> +2 auf Wagnisse bei ${esc(types)}-Karten${r.focus==='Projekt'?' und beim Projekt-Wagnis':''}</div>
     <div class="kb"><b>Fähigkeit:</b> ${esc(fill(r.ability))}</div>
     ${r.malus?`<div class="km">${pill('boom','')} ${esc(r.malus)}</div>`:''}
     <div class="kf">Die Fähigkeit ist der günstigste saubere Weg im Spiel.</div></div>`;
@@ -101,9 +105,10 @@ const goalBack=r=>`<div class="pc back b-goal" style="--pc:var(${r.color})"><div
 function projFront(x){
   let o={...x};let note='';
   if(x.id==='g')note=`<div class="kf">Ab Projekt 6 (Abschluss): ${chips(3)} · Perfektionist:in: +1 Chip, Projekt +2</div>`;
-  if(x.id==='w')note=`<div class="kf">Hürde je Phase: Anlauf ${PROJ_HURDLES[0]} · Kernarbeit ${PROJ_HURDLES[1]} · Abschluss ${PROJ_HURDLES[2]}</div>`;
+  if(x.id==='w')note=`<div class="kf">Hürde je Phase: Anlauf ${PROJ_HURDLES[0]} · Kernarbeit ${PROJ_HURDLES[1]} · Abschluss ${PROJ_HURDLES[2]} · je offene Störung −1 · Vertrauen 1–${SKEPSIS}: −1</div>`;
+  if(x.id==='s'&&x.later)note=`<div class="kf">Nur wenn „${esc(CARD(x.later.card).title)}“ im Folgestapel liegt.</div>`;
   return `<div class="pc kc proj"><div class="kh"><span>Aktionskarte · Projekt</span>${glyph('p',16)}</div>
-    <div class="popts">${optP(o,null)}</div>${note}<div class="kq">${esc(x.out)}</div></div>`;
+    <div class="popts">${optP(o,null)}</div>${note}<div class="kf">Nie über den Wochenstein.</div><div class="kq">${esc(x.out)}</div></div>`;
 }
 const projBack=()=>`<div class="pc back b-proj"><div class="bf"><div class="bk">Aktionskarte</div><svg viewBox="0 0 20 20" class="bgl">${GLYPH.p}</svg><div class="bt">Projekt</div><div class="bs">Vorstudie „Depot der Zukunft“</div></div></div>`;
 function callFront(r,side){
@@ -116,11 +121,11 @@ function callFront(r,side){
 const callBack=r=>`<div class="pc back b-moon" style="--pc:var(${r.color})"><div class="bf"><div class="bk">Ansage · Rückseite</div><svg viewBox="0 0 20 20" class="bgl">${GLYPH.moon}</svg><div class="bt">Fertig für<br>die Woche</div><div class="bs">${esc(r.role)}</div></div></div>`;
 const lernFront=()=>`<div class="pc kc lern"><div class="kh"><span>Lernkarte</span>${xg('star',16)}</div>
   <div class="kb">Ein Satz, den ihr in der Reflexion gelernt habt:</div><div class="lines">${'<i></i>'.repeat(6)}</div>
-  <div class="kf">+1 auf ein Wagnis oder 1 Chip sparen. Laut sagen, wie der Satz gerade hilft, dann umdrehen. Gilt einmal.</div></div>`;
+  <div class="kf">+1 auf ein Wagnis (zählt zum Deckel +${CAP}) oder 1 Chip sparen bei einem Weg ab 2 Chips. Laut sagen, wie der Satz gerade hilft, dann umdrehen. Gilt einmal, höchstens eine Lernkarte pro Person und Woche.</div></div>`;
 const lernBack=()=>`<div class="pc back b-lern"><div class="bf"><div class="bk">Lernkarte</div><svg viewBox="0 0 20 20" class="bgl">${XGLYPH.star}</svg><div class="bt">Gelernt</div><div class="bs">aus der Reflexion</div></div></div>`;
 
 // ---------- Vorstands-Call: Fragekarten (63 × 88 mm) ----------
-const callCond=q=>q.startsWith('Warum stehen')?'nur wenn Karten offen liegen':q.startsWith('Wer hat entschieden')?'nur wenn eine Störung offen liegt':q.includes('Süd')?'nur bei Schuld bei Süd':'';
+const callCond=q=>q.startsWith('Warum stehen')?'nur wenn Karten offen liegen':q.startsWith('Wer hat entschieden')?'nur wenn eine Störung offen liegt':q.includes('Süd')?'nur bei Schuld bei Süd':q.startsWith('Warum sehe ich keinen Fortschritt')?'nur wenn das Projekt diese Woche nicht vorankam':'';
 function kessFront(q,i){
   const c=callCond(q);
   return `<div class="pc kc kess"><div class="kh"><span>Vorstands-Call · Frage ${i+1}</span>${xg('phone',16)}</div>
@@ -130,27 +135,76 @@ function kessFront(q,i){
 }
 const kessBack=()=>`<div class="pc back b-kess"><div class="bf"><div class="bk">Vorstands-Call</div><svg viewBox="0 0 20 20" class="bgl">${XGLYPH.phone}</svg><div class="bt">Dr. Kessler<br>ruft an</div><div class="bs">Spielleitung zieht eine passende Frage</div></div></div>`;
 
-// ---------- Spielhilfe (95 × 135 mm, vier je Bogen) ----------
+// ---------- Spielhilfe (190 × 135 mm quer, zwei je Bogen) ----------
+// Alle Zahlen kommen aus DEFAULT_SETTINGS: Ändert sich eine Regel, ändert sich die Spielhilfe mit.
+const V=v=>pill('v',v),PP=v=>pill('p',v);
 function hilfeFront(){
   const step=(n,t,x)=>`<li><b>${n} · ${t}</b><span>${x}</span></li>`;
-  return `<div class="pc hilfe"><div class="hh"><span>Spielhilfe</span><b>Eine Woche</b></div><ol class="hsteps">
-    ${step(1,'Ereignis',`Dr. Kessler ruft an, W6: 1–3 ${xg('phone',10)} Linie, 4–6 Projekt. Die Spielleitung deckt die Ereignisse der Woche auf (${EV_COUNTS.join(' / ')}) und die fälligen Folgekarten. Dann das Gruppenziel der Woche auf die Zieltafel: Linie so viele Karten vom Tisch, Projekt so viele Felder.`)}
-    ${step(2,'Ansage','Alle legen verdeckt Linie oder Projekt und decken gleichzeitig auf. Helfen darf nur, wer dieselbe Ansage hat.')}
-    ${step(3,'Spielphase',`Reihum je ein Zug, ${ST.turnSec} Sekunden Sanduhr, ${ST.chips} Chips Führungszeit. Wer fertig ist, dreht die Ansage auf ${glyph('moon',10)}.`)}
-    ${step(4,'Wochenende',`Jede liegen gebliebene Karte ${pill('v',sgn(-PEN))} (bei Linie ${pill('v',sgn(-(PEN+1)))}) und Hürde +1. Niemand am Projekt ${pill('p','−1')}, niemand in der Linie ${pill('v','−1')}. Chancen verfallen. 2 übrige Chips = 1 Puffer-Chip.`)}
+  return `<div class="pc hilfe wide"><div class="hh"><span>Spielhilfe</span><b>Eine Woche</b></div><ol class="hsteps">
+    ${step(1,'Anruf und Ereignisse',`Prioritätswürfel: 1–3 ${xg('phone',10)} Linie, 4–6 Projekt. Gruppenziel auf die Zieltafel. Wochenstein ${WCAP} Felder vor die Projektfigur. Ereignisse ziehen (Woche 1–${ST.rounds}: ${EV_COUNTS.join(' / ')}) und die fälligen Folgekarten aufdecken, vorlesen, offen auslegen.`)}
+    ${step(2,'Ansage','Reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt offen hinlegen. Gilt die ganze Woche. Ist die Vorstudie abgegeben, sagen alle Linie an.')}
+    ${step(3,'Spielphase',`Reihum je eine Handlung (Rückseite), bis alle fertig sind. Jede Person handelt mindestens einmal. Fertig: Ansagekarte auf ${glyph('moon',10)} drehen.`)}
+    ${step(4,'Wochenende',`Jede offene Karte: ${V(sgnv(-PEN))} (bei ${xg('phone',10)} Linie ${V(sgnv(-PENL))}) und ein Hürde-Plättchen +1. Chancen verfallen. Niemand am Projekt: ${PP('−1')} (${xg('phone',10)} Projekt ${PP('−2')}). Niemand in der Linie: ${V('−1')} (${xg('phone',10)} Linie ${V('−2')}). ${xg('phone',10)} Projekt ohne Fortschritt: ${V('−1')}. Gruppenziel ganz erreicht: ${V('+'+ST.zielBonus)}. Je 2 übrige Chips: 1 Puffer-Chip (höchstens 2 in der Schale). Bereitschaftsfeld leeren.`)}
     ${step(5,'Abrechnung','Die Spielleitung liest jede Bewegung auf den Leisten mit ihrem Grund vor.')}
-    ${step(6,'Vorstands-Call','Eine Frage von Dr. Kessler. Die Bereichsleitung antwortet und würfelt.')}
-    ${step(7,'Reflexion','Was ist passiert, was nehmt ihr mit? Ein Satz auf eine Lernkarte.')}
-  </ol><div class="hf">Ziel: Projekt ${ST.projectTarget} in ${ST.rounds} Wochen, ohne das Vertrauen des Vorstands zu verspielen.</div></div>`;
+    ${step(6,'Vorstands-Call',`Eine Fragekarte. Die Bereichsleitung antwortet, dann W6: ab 4 ${V('+1')}, sonst ${V('−1')}. Wer offen widerspricht: ${V('−1')}, selbst nächste Woche +1 Chip.`)}
+    ${step(7,'Reflexion','Ein Satz auf eine Lernkarte. Dann neue Woche: alle wieder '+ST.chips+' Chips, dazu oder ab, was auf „nächste Woche“ liegt.')}
+  </ol><div class="hf">Ziel: Nach Woche ${ST.rounds} ist die Vorstudie fertig (Projekt ${ST.projectTarget}, im Szenario oft 7) und das Vertrauen mindestens ${WINV}, also außerhalb des roten Bereichs. Vertrauen 0: Süd übernimmt, noch eine Woche mit je einem Chip weniger, dann ist das Spiel verloren.</div></div>`;
 }
 function hilfeBack(){
-  return `<div class="pc hilfe hb"><div class="hh"><span>Spielhilfe</span><b>Dein Zug</b></div>
-    <div class="hk"><b>Karte erledigen</b> Einen Weg wählen und seine Chips zahlen. Jeder Weg hat einen Preis, nur die Fähigkeiten der Rollen sind sauber.</div>
-    <div class="hk"><b>Wagnis</b> W6 gegen die Zahl im gestrichelten Würfel. Boni: Schwerpunkt +2 · laut begründen +1 · je Helfer:in +2 (zahlt selbst 1 Chip) · Lernkarte +1.
-      <div class="hrow">${dieSVG(1,18)}<span><b>Patzer:</b> ein zweites Ereignis</span>${dieSVG(6,18)}<span><b>Glanzwurf:</b> ${pill('v','+1')}, einmal pro Woche</span></div></div>
-    <div class="hk"><b>Projekt</b> Gründlich, Schnell, Süd einbinden oder Wagnis (Hürde ${PROJ_HURDLES.join(' / ')} je Phase). Jede offene Störung −1, Skepsis (Vertrauen ≤ ${SKEPSIS}) −1.</div>
-    <div class="hk"><b>Keine Chips mehr?</b> Überstunden: 1 Chip jetzt, nächste Woche einer weniger, ein Strich Erschöpfung. Beim dritten fällst du eine Woche aus.</div>
-    <div class="hk"><b>Leisten</b> Meilenstein ${MILESTONES.join(' und ')}: ${pill('v','+1')} einmalig. Vertrauen 0: Süd übernimmt.</div></div>`;
+  return `<div class="pc hilfe hb wide"><div class="hh"><span>Spielhilfe</span><b>Dein Zug: eine Handlung</b></div><div class="hcols">
+    <div class="hk"><b>Karte bearbeiten <small>(Ansage Linie)</small></b> Einen Weg wählen, Chips zahlen, Wirkung sofort. Eigenart und Szenario ändern den Preis je Art, nie unter 1 Chip. Ab 2 Chips darf eine Helferin oder ein Helfer mit gleicher Ansage 1 Chip davon zahlen. Eine Lernkarte spart 1 Chip.</div>
+    <div class="hk"><b>Wagnis</b> 1 Chip, W6 gegen den gestrichelten Würfel (Hürde-Plättchen dazurechnen). Schwerpunkt der Rolle +2, dazu Rolle, Eigenart und Szenario je Kartentyp. Laut begründen +1 · Helfer:in +2 (zahlt selbst 1 Chip) · Lernkarte +1: <strong>diese drei zusammen höchstens +${CAP}</strong>. Fehlschlag: Chip weg, Wirkung „Fehlschlag“, Karte bleibt.
+      <div class="hrow">${dieSVG(6,18)}<span><b>Glanzwurf:</b> ${V('+1')}, einmal pro Woche, kurz erzählen, was lief</span>${dieSVG(1,18)}<span><b>Patzer:</b> eine 1 bei misslungenem Wurf, ein zusätzliches Ereignis, einmal pro Woche</span></div></div>
+    <div class="hk"><b>Projekt <small>(Ansage Projekt)</small></b> Eine Aktionskarte. Wagnis-Hürde je Phase ${PROJ_HURDLES.join(' / ')}, je offene Störung −1, Vertrauen 1–${SKEPSIS} −1. Nie über den Wochenstein: Steht die Figur dort, darfst du ohne Zug fertig sagen.</div>
+    <div class="hk"><b>Bereitschaft <small>(Linie, Tisch leer)</small></b> 1 Chip ins Bereitschaftsfeld, W6 ab ${ST.bereit}: ${V('+1')}. Einmal pro Woche fürs Team.</div>
+    <div class="hk"><b>Fähigkeit</b> Steht auf der Rollenkarte. Sie ist der sauberste Weg im Spiel.</div>
+    <div class="hk"><b>Folgekarte ${glyph('folge',11)}</b> Kommt verdeckt auf die Wochenleiste. Jede gibt es einmal: Liegt sie nicht im Folgestapel, ist der Weg gesperrt. Kommt sie durch einen Fehlschlag trotzdem: Hürde-Plättchen +1 auf die vorhandene.</div>
+    <div class="hk"><b>Süd ${glyph('sued',11)}</b> Jeder Süd-Marker macht „Süd greift zu“ um 1 schwerer. Ist die Karte nicht mehr im Stapel, kommt nächste Woche „Süd will mitreden“.</div>
+    <div class="hk"><b>Ohne Zug, zusätzlich</b> Puffer-Chip nehmen. Eigenart-Aktionen mit „kostet keinen Zug“. <b>Keine Chips mehr?</b> Überstunden (einmal pro Woche): 1 Chip jetzt, nächste Woche einer weniger, ein Strich Erschöpfung, beim dritten eine Woche aus. Oder fertig.</div>
+  </div><div class="hf">Spielende: Jede Folgekarte, die noch auf der Wochenleiste liegt, ${V(sgnv(-ST.folgeEnde))}. Je ${ST.suedEnde} Süd-Marker ${V('−1')}. Dann Ziel prüfen und die verdeckten Seiten aufdecken.</div></div>`;
+}
+
+// ---------- Spielregel (A4, Vorder- und Rückseite) ----------
+function regelHtml(){
+  const z=ZIELE.map((x,i)=>`W${i+1} ${x[0]}/+${x[1]}`).join(' · ');
+  const p1=`<div class="ovw regel"><h1>Spielregel <span>Fachgebiet Nord-Ost · Regelstand ${RULES_VERSION}</span></h1>
+    <p class="lead">Vier Personen führen ein Fachgebiet, eine Spielleitung spielt den Vorstand und die Welt. ${ST.rounds} Wochen lang läuft der Betrieb (die <b>Linie</b>), gleichzeitig soll die <b>Vorstudie</b> „Depot der Zukunft“ fertig werden. Ihr spielt zusammen, jede Rolle hat dazu ein verdecktes eigenes Ziel.</p>
+    <div class="rbox"><b>Ihr gewinnt gemeinsam,</b> wenn nach Woche ${ST.rounds} die Vorstudie fertig ist (Projekt ${ST.projectTarget}; das Szenario kann 7 sagen) <b>und</b> das Vertrauen des Vorstands mindestens ${WINV} beträgt, also außerhalb des roten Bereichs steht. Fällt das Vertrauen auf 0, übernimmt Süd: Es folgt noch eine letzte Woche mit je einem Chip weniger, dann ist das Spiel verloren.</div>
+    <div class="rcols">
+    <h2>Aufbau</h2>
+    <ul><li>Brett in die Mitte. Vertrauensfigur auf ${ST.standingStart}, Projektfigur auf 0, Meilenstein-Sterne auf ${MILESTONES.join(' und ')}.</li>
+      <li>Szenario wählen und die Szenario-Tafel offen hinlegen. Ihre Sonderregeln gelten das ganze Spiel. Ereignisstapel nach der Tafel bauen: Szenario-Karte zuoberst, „früh einmischen“ in die oberen Karten, „heraus“ in die Schachtel.</li>
+      <li>Jede Person: Tableau, Rollenkarte und Eigenart-Karte offen, Zielkarte verdeckt, zwei Ansagekarten, ${ST.chips} Chips. Die Eigenart wird gewählt oder verdeckt gezogen.</li>
+      <li>Spielleitung: Ereignisstapel, Folgestapel (jede Folgekarte einmal), Fragekarten, Zieltafel, Abrechnungsblock, Wochenstein, Würfel.</li></ul>
+    <h2>Eine Woche</h2>
+    <ol>
+      <li><b>Anruf und Ereignisse.</b> Prioritätswürfel: 1–3 Linie, 4–6 Projekt (Telefon-Plättchen auf die Woche). Gruppenziel auf die Zieltafel (Standard: ${z}; Linie = so viele Karten vom Tisch, Projekt = so viele Felder). Wochenstein ${WCAP} Felder vor die Projektfigur. Dann ${EV_COUNTS.join(' / ')} Ereignisse ziehen (ist der Stapel leer, die Ablage mischen) und die Folgekarten der Woche aufdecken, vorlesen und offen auslegen.</li>
+      <li><b>Ansage.</b> Reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt offen vor sich legen. Die Ansage gilt die ganze Woche. Helfen kann nur, wer dieselbe Ansage hat.</li>
+      <li><b>Spielphase.</b> Reihum macht jede Person eine Handlung (siehe Rückseite), bis alle fertig sind. Wer fertig ist, dreht die Ansagekarte um. Jede Person handelt mindestens einmal, außer wer Projekt angesagt hat und den Wochenstein schon erreicht sieht.</li>
+      <li><b>Wochenende.</b> Jede offene Karte kostet ${PEN} Vertrauen (bei Priorität Linie ${PENL}, das Szenario kann 1 dazulegen) und bekommt ein Hürde-Plättchen +1. Chancen verfallen auf die Ablage. Hat niemand am Projekt gearbeitet: Projekt −1 (bei Priorität Projekt −2). Hat niemand in der Linie gehandelt: Vertrauen −1 (bei Priorität Linie −2). Priorität Projekt, aber kein Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +${ST.zielBonus}. Je zwei übrige Chips des Teams werden ein Puffer-Chip (höchstens zwei in der Schale). Das Bereitschaftsfeld wird geleert.</li>
+      <li><b>Abrechnung.</b> Die Spielleitung liest jede Bewegung auf den Leisten mit ihrem Grund vor.</li>
+      <li><b>Vorstands-Call.</b> Die Spielleitung zieht eine passende Fragekarte und spielt Dr. Kessler. Die Bereichsleitung antwortet (Folienkönig:in darf statt ihrer, mit +2), dann W6: ab 4 Vertrauen +1, sonst −1. Wer der Bereichsleitung offen widerspricht, kostet das Team Vertrauen −1 und bekommt nächste Woche einen Chip mehr.</li>
+      <li><b>Reflexion.</b> Was war die schwerste Entscheidung, wer wusste was? Ein Satz auf eine Lernkarte. Neue Woche: alle wieder ${ST.chips} Chips, plus oder minus, was auf dem Feld „nächste Woche“ liegt.</li></ol>
+    </div></div>`;
+  const p2=`<div class="ovw regel"><h1>Spielregel <span>Dein Zug, Leisten, Spielende</span></h1><div class="rcols">
+    <h2>Dein Zug: eine Handlung</h2>
+    <p><b>Karte bearbeiten (Ansage Linie).</b> Einen Weg auf einer offenen Karte wählen und seine Chips zahlen. Die Wirkung gilt sofort, die Karte ist erledigt. Jeder Weg hat eine Art (S, A, G, D, H, V). Eigenart und Szenario machen eine Art 1 Chip teurer oder billiger, nie unter 1 Chip. Ab 2 Chips darf eine Helferin oder ein Helfer mit gleicher Ansage 1 Chip davon zahlen. Eine Lernkarte spart 1 Chip (höchstens eine Lernkarte pro Person und Woche). Steht unter den Chips „von …“, zahlt diese Rolle, auch wenn sie Projekt angesagt hat.</p>
+    <p><b>Wagnis.</b> 1 Chip, dann W6. Gelingt der Wurf, wenn er mindestens die Zahl im gestrichelten Würfel erreicht, Hürde-Plättchen eingerechnet. Dazu zählen: <i>Schwerpunkt</i> +2, wenn der Kartentyp zur Rolle passt (Teamleitung Projekt auch beim Projekt-Wagnis); was Rolle, Eigenart und Szenario für diesen Kartentyp sagen; <i>laut begründet</i> +1 (die Spielleitung nickt); <i>zu zweit</i> +2 (die Helferin oder der Helfer hat dieselbe Ansage und zahlt selbst 1 Chip); <i>Lernkarte</i> +1. Begründung, Hilfe und Lernkarte zählen <b>zusammen höchstens +${CAP}</b>. Erfolg: Wirkung „Erfolg“, Karte erledigt. Fehlschlag: Chip weg, Wirkung „Fehlschlag“, die Karte bleibt liegen. Eine <b>6</b> ist ein Glanzwurf: Vertrauen +1, höchstens einmal pro Woche. Eine <b>1</b> bei einem misslungenen Wurf ist ein Patzer: Die Spielleitung zieht sofort ein Ereignis, höchstens einmal pro Woche.</p>
+    <p><b>Projekt (Ansage Projekt).</b> Eine der vier Aktionskarten: Gründlich (2 Chips, ab Projekt 6: 3), Schnell, Süd einbinden oder Wagnis gegen die Hürde der Phase (${PROJ_HURDLES.join(' / ')}). Beim Projekt-Wagnis kostet jede offene Störung −1, ein skeptischer Vorstand (Vertrauen 1–${SKEPSIS}) noch einmal −1. Die Projektfigur rückt nie über den Wochenstein.</p>
+    <p><b>Fähigkeit.</b> Was auf der Rollenkarte steht. ${esc(fill(PUSH.ability))}.</p>
+    <p><b>Bereitschaft (Ansage Linie, Tisch leer).</b> 1 Chip ins Bereitschaftsfeld, W6 ab ${ST.bereit}: Vertrauen +1. Liegt dort schon ein Chip, geht es diese Woche nicht mehr.</p>
+    <p><b>Ohne Zug, jederzeit in deinem Zug.</b> Einen Puffer-Chip nehmen. Eigenart-Aktionen, die „kostet keinen Zug“ sagen. <b>Keine Chips mehr:</b> Überstunden, einmal pro Woche (1 Chip jetzt, nächste Woche einer weniger, ein Strich Erschöpfung; beim dritten Strich fällt die Person eine Woche aus) oder fertig.</p>
+    <h2>Symbole auf den Karten</h2>
+    <p>${pill('ok','')} erledigt · ${V('±')} Vertrauen · ${PP('±')} Projekt · ${pill('chip','+1')} Chip für alle · ${pill('folge','')} Folgekarte · ${pill('sued','+1')} Süd-Marker · ${pill('lock','')} gebunden: kann diese Woche nicht helfen · ${pill('moon','')} danach fertig für die Woche · ${pill('next','')} nächste Woche · ${pill('pair','')} zählt als „zu zweit“ · ${pill('boom','')} eskaliert sofort (Vertrauen −${PEN}, Hürde +1)</p>
+    <h2>Folgekarten und Süd</h2>
+    <p>Eine Folgekarte kommt verdeckt auf die Wochenleiste, so viele Wochen weiter, wie der Weg sagt. Jede Folgekarte gibt es einmal: Liegt sie nicht im Folgestapel, ist jeder Weg gesperrt, der sie bringen würde. Kommt sie durch einen Fehlschlag trotzdem, bekommt die vorhandene ein Hürde-Plättchen +1. Erledigte Folgekarten gehen zurück in den Folgestapel.</p>
+    <p>Jeder Süd-Marker macht „Süd greift zu“ um 1 schwerer. Ist diese Karte nicht mehr im Stapel oder auf dem Tisch, kommt nächste Woche „Süd will mitreden“.</p>
+    <h2>Die Leisten</h2>
+    <p>Meilensteine bei ${MILESTONES.join(' und ')}: Vertrauen einmalig +1. Vertrauen 1–${SKEPSIS} (rot): Projekt-Wagnisse −1. Höchstens ${ST.standingMax}. Erreicht die Projektfigur das Ziel, ist die Vorstudie <b>abgegeben</b>: Die Leiste ist gesperrt, niemand sagt mehr Projekt an, Stillstand und Priorität Projekt kosten nichts mehr, das Projekt-Wochenziel gilt als erreicht.</p>
+    <h2>Spielende</h2>
+    <p>Nach der Reflexion der Woche ${ST.rounds} kommt die <b>Schlussrechnung</b>: Jede Folgekarte, die noch auf der Wochenleiste liegt, kostet ${ST.folgeEnde} Vertrauen. Je ${ST.suedEnde} Süd-Marker kosten 1 Vertrauen. Dann prüft ihr das Ziel (Vorderseite). Zum Schluss decken alle ihre Zielkarte auf: Wer hat sein Ziel erreicht, wer hat es geopfert, wer hat geschwiegen?</p>
+    </div></div>`;
+  return [p1,p2];
 }
 
 // ---------- Würfel zum Basteln ----------
@@ -208,7 +262,7 @@ function coverHtml(){
     <div class="cv-s">Vorstudie „Depot der Zukunft“</div>
     <div class="cv-art">${ROLES.map(r=>`<span><i class="rdot" style="background:var(${r.color})"></i>${esc(r.role)}</span>`).join('')}</div>
     <div class="cv-meta"><span><b>4</b> Spielende + Spielleitung</span><span><b>${ST.rounds}</b> Wochen</span><span>Führen zwischen Linie und Projekt</span></div>
-    <div class="cv-f">JUMP-Programm · Prototyp · Regelstand v3.1</div></div></div>`;
+    <div class="cv-f">JUMP-Programm · Prototyp · Regelstand ${RULES_VERSION}</div></div></div>`;
 }
 function inventoryHtml(){
   const row=(n,t,who)=>`<tr><td class="cb">☐</td><td class="n">${n}</td><td>${t}</td><td class="muted">${who||''}</td></tr>`;
@@ -229,11 +283,13 @@ function inventoryHtml(){
     ${row(EIGENARTEN.length,'Eigenart-Karten','je Person 1')}
     ${row(PROJECT_OPTS.length,'Projekt-Aktionskarten','Tischmitte')}
     ${row(4,'Spielhilfen','je Person 1')}
+    ${row(1,'Spielregel (A4, beidseitig)','obenauf')}
     ${row('',"Blanko-Lernkarten",'Reflexion')}
     ${row(27,'Chips Führungszeit','je Person 3')}
     ${row(4,'Puffer-Chips','Puffer-Schale')}
-    ${row(8,'Süd-Marker','Süd-Feld')}
-    ${row(12,'Plättchen +1 und −1','Vorrat')}
+    ${row(10,'Süd-Marker','Süd-Feld')}
+    ${row(16,'Hürde-Plättchen +1 und −1','Vorrat')}
+    ${row(1,'Wochenstein','Projektleiste')}
     ${row(16,'Plättchen Schloss, Teetasse, Ohr, Mond','Vorrat')}
     ${row(4,'Telefon-Plättchen Priorität','Wochenleiste')}
     ${row(2,'Meilenstein-Sterne','Projektleiste')}
@@ -249,7 +305,7 @@ function inventoryHtml(){
 // ---------- Bögen mit Schneidemarken ----------
 const SIZES={a4p:[210,297],a4l:[297,210],a3l:[420,297]};
 function sheet(sec,size,inner,label,extra){
-  return `<section class="sheet ${size} ${extra||''}" data-sec="${sec}">${inner}<div class="slabel">Planspiel BVG · Regelstand v3.1 · ${esc(label)}</div></section>`;
+  return `<section class="sheet ${size} ${extra||''}" data-sec="${sec}">${inner}<div class="slabel">Planspiel BVG · Regelstand ${RULES_VERSION} · ${esc(label)}</div></section>`;
 }
 function grid(cells,cols,rows,w,h,size){
   const [W,H]=SIZES[size];const x0=(W-cols*w)/2,y0=(H-rows*h)/2;const gw=cols*w,gh=rows*h;
@@ -276,7 +332,7 @@ function boardHtml(){
   const vmax=ST.standingMax,pmax=ST.projectTarget;
   const vcells=Array.from({length:vmax+1},(_,i)=>{
     const cls=i===0?'z-zero':i<=SKEPSIS?'z-low':'';
-    const tag=i===0?'Übernahme':i<=SKEPSIS?'Skepsis':i===ST.standingStart?'Start':i===vmax?'höchstens':'';
+    const tag=i===0?'Übernahme':i<=SKEPSIS?'Skepsis':i===ST.standingStart?'Start':i===WINV?`Ziel ab ${WINV}`:i===vmax?'höchstens':'';
     return `<div class="bc ${cls}"><b>${i}</b>${tag?`<span>${tag}</span>`:''}</div>`}).join('');
   const phase=i=>i<3?'z-a':i<6?'z-k':'z-s';
   const pcells=Array.from({length:pmax+1},(_,i)=>{
@@ -294,14 +350,16 @@ function boardHtml(){
     <div class="bmid">
       <div class="tracks">
         <div class="trk v"><div class="th">${glyph('v',20)} Vertrauen des Vorstands</div><div class="tcells" style="grid-template-columns:repeat(${vmax+1},1fr)">${vcells}</div>
-          <div class="tleg"><span>Felder 1–${SKEPSIS} rot: Vorstand skeptisch, Projekt-Wagnisse −1</span><span>0: Übernahme durch Süd</span></div></div>
+          <div class="tleg"><span>Felder 1–${SKEPSIS} rot: Vorstand skeptisch, Projekt-Wagnisse −1</span><span>Spielende: mindestens ${WINV}</span><span>0: Übernahme durch Süd</span></div></div>
         <div class="trk p"><div class="th">${glyph('p',20)} Projekt · Vorstudie</div>
           <div class="tcells" style="grid-template-columns:repeat(${pmax+1},1fr)">${ph}${pcells}</div>
-          <div class="tleg"><span>★ Meilenstein: Vertrauen einmalig +1, Stern umdrehen</span><span>${pmax}: Vorstudie fertig</span></div></div>
+          <div class="tleg"><span>★ Meilenstein: Vertrauen einmalig +1, Stern umdrehen</span><span>${xg('wstone',12)} Wochenstein: höchstens +${WCAP} pro Woche</span><span>${pmax}: abgegeben, Leiste gesperrt</span></div></div>
       </div>
       <div class="bside">
-        <div class="fld sued"><div class="fh">${glyph('sued',20)} Süd</div><div class="fx2">Schuld bei Süd: je Gefallen ein Süd-Marker</div><div class="sdots">${'<i></i>'.repeat(6)}</div></div>
-        <div class="fld puffer"><div class="fh">Puffer-Schale <span class="fx2">höchstens 2 · jede:r darf nehmen</span></div><div class="bowl2"><i></i><i></i></div></div>
+        <div class="fld sued"><div class="fh">${glyph('sued',20)} Süd</div><div class="fx2">Je Gefallen ein Marker. Jeder macht „Süd greift zu“ um 1 schwerer. Spielende: je ${ST.suedEnde} Marker ${pill('v','−1')}</div><div class="sdots">${'<i></i>'.repeat(8)}</div></div>
+
+        <div class="brow2"><div class="fld bereit"><div class="fh">Bereitschaft</div><div class="fx2">Tisch leer: 1 Chip hierher, W6 ab ${ST.bereit} ${pill('v','+1')}. Einmal pro Woche.</div><div class="bslot"><i></i></div></div>
+        <div class="fld puffer"><div class="fh">Puffer <span class="fx2">höchstens 2 · alle dürfen nehmen</span></div><div class="bowl2"><i></i><i></i></div></div></div>
       </div>
     </div>
     <div class="bbot"><div class="wh">Wochenleiste <span>· Ereignisstapel und Ablage liegen neben dem Brett bei der Spielleitung</span></div><div class="wrow">${weeks}</div></div>
@@ -330,9 +388,10 @@ function tokensHtml(){
   return [`<div class="tokens-page">
     ${grp('Chips · Führungszeit','3 je Person, Rest für Überstunden und Verstärkung',rep(27,()=>disc(glyph('chip',40),'chip')))}
     ${grp('Puffer-Chips','in die Puffer-Schale',rep(4,()=>disc(xg('puf',40),'puf')))}
-    ${grp('Süd-Marker','aufs Süd-Feld',rep(8,()=>disc(glyph('sued',40),'sued')))}
+    ${grp('Süd-Marker','aufs Süd-Feld',rep(10,()=>disc(glyph('sued',40),'sued')))}
   </div>`,`<div class="tokens-page">
-    ${grp('Vertrauen auf der Karte','Glanzwurf, Hilfe von außen',rep(6,()=>disc(xg('plus',44),'plus'))+rep(6,()=>disc(xg('minus',44),'minus')))}
+    ${grp('Hürde-Plättchen auf Karten','+1: liegen geblieben, sofort eskaliert, Folgekarte doppelt · −1: Hilfe von außen',rep(12,()=>disc(xg('plus',44),'plus'))+rep(4,()=>disc(xg('minus',44),'minus')))}
+    ${grp('Wochenstein',`${WCAP} Felder vor die Projektfigur`,disc(xg('wstone',40),'wst'))}
     ${grp('Zustände','',rep(4,()=>disc(glyph('lock',30),'',`gebunden`))+rep(4,()=>disc(xg('tea',30),'',`Ruhe selbst`))+rep(4,()=>disc(xg('ear',30),'',`Flurfunk`))+rep(4,()=>disc(glyph('moon',30),'',`fertig`)))}
     ${grp('Telefon · Priorität der Woche','W6: 1–3 Linie, 4–6 Projekt',rep(2,()=>disc(xg('phone',26),'',`Linie`))+rep(2,()=>disc(xg('phone',26),'',`Projekt`)))}
     ${grp('Meilensteine','auf die Sterne der Projektleiste',rep(2,()=>disc(xg('star',38),'star')))}
@@ -357,14 +416,15 @@ function ledgerHtml(){
     <div class="lcols">${Array.from({length:ST.rounds},(_,i)=>col(i+1)).join('')}</div>
     <div class="lfoot"><b>Am Wochenende:</b> jede liegen gebliebene Karte ${pill('v',sgn(-PEN))} und Hürde +1 (bei ${xg('phone',11)} Linie ${pill('v',sgn(-(PEN+1)))}) ·
       niemand am Projekt ${pill('p','−1')} (bei ${xg('phone',11)} Projekt ${pill('p','−2')}, ohne Fortschritt zusätzlich ${pill('v','−1')}) · niemand in der Linie ${pill('v','−1')} ·
-      Meilenstein ${MILESTONES.join(' und ')} ${pill('v','+1')} · übrige Chips: 2 = 1 Puffer-Chip · Chancen verfallen. Jede Bewegung eine Zeile mit Grund.</div></div>`;
+      Meilenstein ${MILESTONES.join(' und ')} ${pill('v','+1')} · Gruppenziel ganz erreicht ${pill('v','+'+ST.zielBonus)} · übrige Chips: 2 = 1 Puffer-Chip · Chancen verfallen. Jede Bewegung eine Zeile mit Grund.<br>
+      <b>Schlussrechnung nach Woche ${ST.rounds}:</b> Folgekarten auf der Wochenleiste ___ × ${pill('v',sgnv(-ST.folgeEnde))} · Süd-Marker ___ : ${ST.suedEnde} = ___ × ${pill('v','−1')} · Vertrauen am Ende ___ (Ziel: mindestens ${WINV}) · Projekt ___ / ${ST.projectTarget}</div></div>`;
 }
 
 // ---------- Übersicht ----------
 function overviewHtml(){
   return `<div class="ovw">
     <h1>Druckbogen · Brett- und Kartenfassung</h1>
-    <p class="lead">Alle Spielmaterialien für einen Papier-Prototyp, erzeugt aus denselben Daten wie der Simulator (Regelstand v3.1). Ändert sich eine Karte in <code>js/daten.js</code>, ändert sie sich hier mit.</p>
+    <p class="lead">Alle Spielmaterialien für einen Papier-Prototyp, erzeugt aus denselben Daten wie der Simulator (Regelstand ${RULES_VERSION}). Ändert sich eine Karte in <code>js/daten.js</code>, ändert sie sich hier mit.</p>
     <h2>Inhalt</h2>
     <table><tr><th>Material</th><th>Stück</th><th>Format</th></tr>
       <tr><td>Ereigniskarten (Grundstapel)</td><td>${EVENTS.length}</td><td>90 × 128 mm, 4 je Bogen</td></tr>
@@ -375,7 +435,8 @@ function overviewHtml(){
       <tr><td>Ansagekarten Linie und Projekt (Rückseite: Mond)</td><td>${ROLES.length*2}</td><td>63 × 88 mm</td></tr>
       <tr><td>Fragekarten Vorstands-Call</td><td>${CALL_QUESTIONS.length}</td><td>63 × 88 mm</td></tr>
       <tr><td>Blanko-Lernkarten</td><td>füllen den letzten Bogen</td><td>63 × 88 mm</td></tr>
-      <tr><td>Spielhilfe (Eine Woche / Dein Zug)</td><td>4</td><td>95 × 135 mm, 4 je Bogen</td></tr>
+      <tr><td>Spielregel</td><td>1</td><td>A4, beidseitig</td></tr>
+      <tr><td>Spielhilfe (Eine Woche / Dein Zug)</td><td>4</td><td>190 × 135 mm, 2 je Bogen</td></tr>
       <tr><td>Tableaus</td><td>${ROLES.length}</td><td>A5 quer, 2 je Bogen</td></tr>
       <tr><td>Spielbrett</td><td>1</td><td>A3 quer (oder verkleinert A4 quer)</td></tr>
       <tr><td>Plättchen, Chips, Spielfiguren</td><td>2 Bögen</td><td>Ø 20 mm</td></tr>
@@ -431,9 +492,10 @@ function build(){
   const tabs=[];for(let i=0;i<ROLES.length;i+=2)tabs.push(sheet('tab','a4p',`<div class="tabpair">${tableau(ROLES[i])}<div class="cutline"><span>✂</span></div>${ROLES[i+1]?tableau(ROLES[i+1]):''}</div>`,`Tableaus · Bogen ${i/2+1}/${Math.ceil(ROLES.length/2)}`));
   $('sheets').innerHTML=
     sheet('ov','a4p',overviewHtml(),'Übersicht')+
+    regelHtml().map((h,i)=>sheet('rg','a4p',h,`Spielregel · Seite ${i+1}/2 · beidseitig drucken`)).join('')+
     cardSheets('ev',evCards,2,2,90,128,'Ereignis- und Folgekarten')+
     cardSheets('kc',small,3,3,63,88,'Eigenart, Rolle, Ziel, Projekt, Ansage, Lernkarten')+
-    cardSheets('sh',Array.from({length:4},()=>({front:hilfeFront(),back:hilfeBack()})),2,2,95,135,'Spielhilfe')+
+    cardSheets('sh',Array.from({length:4},()=>({front:hilfeFront(),back:hilfeBack()})),1,2,190,135,'Spielhilfe')+
     cardSheets('sz',szCards,2,2,95,135,'Szenario-Tafeln und Zieltafel')+
     tabs.join('')+
     sheet('brett','a3l',`<div class="bwrap">${boardHtml()}</div>`,'Spielbrett · A3 quer','brett')+
@@ -446,7 +508,7 @@ function build(){
 }
 
 // ---------- Werkzeugleiste (nur am Bildschirm) ----------
-const SECS=[['ov','Übersicht'],['ev','Ereignis- und Folgekarten'],['kc','Kleine Karten'],['sh','Spielhilfe'],['sz','Szenarien'],['tab','Tableaus'],['brett','Spielbrett'],['pl','Plättchen'],['ab','Abrechnungsblock'],['wu','Würfel'],['box','Schachtel']];
+const SECS=[['ov','Übersicht'],['rg','Spielregel'],['ev','Ereignis- und Folgekarten'],['kc','Kleine Karten'],['sh','Spielhilfe'],['sz','Szenarien'],['tab','Tableaus'],['brett','Spielbrett'],['pl','Plättchen'],['ab','Abrechnungsblock'],['wu','Würfel'],['box','Schachtel']];
 function bindToolbar(){
   const box=$('secs');
   box.innerHTML=SECS.map(([k,l])=>`<label><input type="checkbox" data-sec="${k}" checked> ${l}</label>`).join('');
@@ -456,7 +518,7 @@ function bindToolbar(){
     document.body.classList.toggle('no-marks',!$('opt-marks').checked);
     const a4=$('opt-brett').value==='a4';const b=document.querySelector('.sheet.brett');
     b.classList.toggle('a3l',!a4);b.classList.toggle('a4l',a4);
-    b.querySelector('.slabel').textContent=`Planspiel BVG · Regelstand v3.1 · Spielbrett · ${a4?'A4 quer, verkleinert auf 71 %':'A3 quer'}`;
+    b.querySelector('.slabel').textContent=`Planspiel BVG · Regelstand ${RULES_VERSION} · Spielbrett · ${a4?'A4 quer, verkleinert auf 71 %':'A3 quer'}`;
     const n=[...document.querySelectorAll('.sheet')].filter(s=>getComputedStyle(s).display!=='none').length;
     $('count').textContent=`${n} Seiten`;
   };
@@ -465,7 +527,7 @@ function bindToolbar(){
   if(q.get('brett')==='a4')$('opt-brett').value='a4';
   if(q.get('rueck')==='0')$('opt-backs').checked=false;
   if(q.get('marken')==='0')$('opt-marks').checked=false;
-  if(q.get('nur')){const keep=q.get('nur').split(',');box.querySelectorAll('input').forEach(i=>i.checked=keep.includes(i.dataset.sec))}
+  if(q.get('nur')){const keep=q.get('nur').split(',');box.querySelectorAll('input').forEach(i=>i.checked=keep.includes(i.dataset.sec));document.body.classList.add('nur')}
   document.querySelectorAll('.tb input,.tb select').forEach(i=>i.addEventListener('change',apply));
   $('btn-print').addEventListener('click',()=>window.print());
   apply();

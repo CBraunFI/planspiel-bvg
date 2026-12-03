@@ -377,3 +377,36 @@ body.no-marks .marks{display:none}
 .pc.gcard.o4 .po{padding:.9mm 1.6mm}
 .pc.gcard.o4 .px{font-size:6.6pt;line-height:1.15}
 .pc.gcard.o4 .pw{font-size:6.4pt}
+
+/* ---------- v3.2: Spielregel, breite Spielhilfe, Bereitschaftsfeld, Wochenstein ---------- */
+.ovw.regel{inset:12mm 14mm 14mm;font-size:9.6pt;line-height:1.36}
+.ovw.regel h1{font-size:17pt;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:.6mm solid var(--ink);padding-bottom:1.5mm;margin-bottom:2.5mm}
+.ovw.regel h1 span{font-size:8.5pt;font-weight:700;color:var(--ink-soft)}
+.ovw.regel h2{font-size:10.5pt;margin:2.6mm 0 1mm;break-after:avoid}
+.ovw.regel .lead{font-size:9.4pt;margin:0 0 2mm}
+.ovw.regel .rbox{border:.5mm solid var(--ink);background:var(--paper-2);padding:2mm 3mm;margin-bottom:1mm;font-size:9.2pt}
+.ovw.regel .rcols{column-count:2;column-gap:7mm}
+.ovw.regel p{margin:0 0 1.6mm}
+.ovw.regel ol{margin:0;padding-left:4.5mm}
+.ovw.regel ol li,.ovw.regel ul li{margin-bottom:1.2mm}
+.ovw.regel .pill{vertical-align:-.5mm}
+.pc.hilfe.wide{font-size:9pt;line-height:1.32;padding:5mm 6mm 4.5mm}
+.pc.hilfe.wide .hsteps{display:block;column-count:2;column-gap:6mm}
+.pc.hilfe.wide .hsteps li{break-inside:avoid;margin-bottom:1.8mm;display:block}
+.pc.hilfe.wide .hsteps li b{display:block}
+.pc.hilfe.wide .hcols{column-count:2;column-gap:6mm}
+.pc.hilfe.wide .hcols .hk{break-inside:avoid;margin-bottom:1.6mm}
+.pc.hilfe.wide .hk small{font-weight:600;color:var(--ink-soft);font-size:7pt}
+.pc.hilfe.wide .hf{font-size:7.4pt}
+.fld.bereit .bslot{display:flex;gap:2mm;margin-top:1mm}
+.fld.bereit .bslot i{width:9mm;height:9mm;border-radius:50%;border:.5mm dashed var(--ink)}
+.disc.wst{background:var(--paper)}
+
+.brow2{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.brow2 .fld{padding:2mm 2.2mm}
+.brow2 .fld .fh{font-size:10.5pt}
+.brow2 .bowl2{width:auto;padding:1mm 3mm 3mm}
+.brow2 .bowl2 i{width:8mm;height:8mm}
+.fld.sued .sdots{gap:1.5mm}
+.fld.sued .sdots i{width:7.5mm;height:7.5mm}
+body.nur .sheet.skip{display:none}

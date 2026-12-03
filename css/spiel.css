@@ -74,6 +74,7 @@ textarea{width:100%;min-height:56px;resize:vertical}
 .track.p .cell.z-a{background:#ece6c9}.track.p .cell.z-k{background:#dfe3c2}.track.p .cell.z-s{background:#cdd4a6}
 .track.p .cell.goal{border-width:3.5px;box-shadow:inset 0 0 0 2px var(--mustard)}
 .cell .ms{position:absolute;right:3px;top:0;font-size:14px;color:var(--line)}
+.cell .wstone{position:absolute;left:3px;bottom:1px;font-size:13px;line-height:1;color:var(--rust)}
 .cell .ms.got{color:var(--mustard);text-shadow:0 0 1px var(--ink)}
 .cell .pawn{position:relative;z-index:2;filter:drop-shadow(2px 2px 0 rgba(36,31,27,.35))}
 .ring{position:absolute;inset:3px;border-radius:50%;z-index:1}
