@@ -426,8 +426,10 @@ function escalate(){
 }
 function toCall(){S.phase='call';UI.call={q:pickQuestion(),done:false};logPhase('Vorstands-Call');MO.note('call',{});render()}
 function pickQuestion(){
-  const qs=CALL_QUESTIONS.filter(q=>!(q.startsWith('Warum stehen')&&!S.open.length)&&!(q.startsWith('Wer hat entschieden')&&!S.open.some(e=>e.type==='Störung'))&&!(q.includes('Süd')&&!S.nachbarDebt)&&!(q.startsWith('Warum sehe ich keinen Fortschritt')&&(S.project>S.projectAtStart||projectLocked())));
-  return qs[Math.floor(Math.random()*qs.length)]||CALL_QUESTIONS[2];
+  // Passende Fragen; gestellte Fragekarten liegen auf der Ablage und kommen erst wieder, wenn alle passenden durch sind
+  const fits=CALL_QUESTIONS.filter(q=>!(q.startsWith('Warum stehen')&&!S.open.length)&&!(q.startsWith('Wer hat entschieden')&&!S.open.some(e=>e.type==='Störung'))&&!((q.includes('Süd')||q.includes('Frau Brandt'))&&!S.nachbarDebt)&&!(q.startsWith('Warum sehe ich keinen Fortschritt')&&(S.project>S.projectAtStart||projectLocked())));
+  S.asked=S.asked||[];const fresh=fits.filter(q=>!S.asked.includes(q));const qs=fresh.length?fresh:fits;
+  const q=qs[Math.floor(Math.random()*qs.length)]||CALL_QUESTIONS[2];S.asked.push(q);return q;
 }
 const callers=()=>S.players.filter((p,i)=>i===0||has(p,'folien'));
 function callAnswer(key){

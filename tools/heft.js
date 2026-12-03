@@ -53,7 +53,7 @@ function cardMd(e){
   h+=`| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |\n|---|---|---|---|---|\n${e.opts.map(x=>optRow(x,false)).join('\n')}\n`;
   return h;
 }
-const callCond=q=>q.startsWith('Warum stehen')?'nur wenn Karten offen liegen':q.startsWith('Wer hat entschieden')?'nur wenn eine Störung offen liegt':q.includes('Süd')?'nur bei Schuld bei Süd':q.startsWith('Warum sehe ich keinen Fortschritt')?'nur wenn das Projekt diese Woche nicht vorankam':'';
+const callCond=q=>q.startsWith('Warum stehen')?'nur wenn Karten offen liegen':q.startsWith('Wer hat entschieden')?'nur wenn eine Störung offen liegt':(q.includes('Süd')||q.includes('Frau Brandt'))?'nur bei Schuld bei Süd':q.startsWith('Warum sehe ich keinen Fortschritt')?'nur wenn das Projekt diese Woche nicht vorankam':'';
 
 const L=[];const P=s=>L.push(s);
 P(`# Spielleitungs-Heft – Fachgebiet Nord-Ost\n\nStand: ${today} · Regelstand ${D.RULES_VERSION} · zum Vorlesen und Nachschlagen während des Spiels. Erzeugt mit \`node tools/heft.js\` aus \`js/daten.js\` und \`js/makingof.js\`, genau wie Simulator und Druckbogen.\n`);
@@ -114,7 +114,7 @@ D.SZENARIEN.filter(z=>z.key!=='standard').forEach(z=>{
 P(`## Grundstapel (${D.EVENTS.length} Karten)\n`);D.EVENTS.forEach(e=>P(cardMd(e)));
 P(`## Folgekarten (kommen nur über Entscheidungen, jede einmal)\n`);D.FOLLOW.forEach(e=>P(cardMd(e)));
 P(`## Szenario-Karten (je Szenario eine)\n`);D.SZEN_CARDS.forEach(e=>P(cardMd(e)));
-P(`## Vorstands-Call: Fragen von Dr. Kessler\n\nDie Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6: Vertrauen +1, sonst −1. Wer offen widerspricht: Vertrauen −1, nächste Woche +1 Chip. Fragen nach Spielstand wählen:\n\n${D.CALL_QUESTIONS.map(q=>`- „${q}“${callCond(q)?` *(${callCond(q)})*`:''}`).join('\n')}\n`);
+P(`## Vorstands-Call: Fragen von Dr. Kessler\n\nDie Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6: Vertrauen +1, sonst −1. Wer offen widerspricht: Vertrauen −1, nächste Woche +1 Chip. Fragen nach Spielstand wählen. Eine gestellte Frage kommt auf die Ablage und erst wieder, wenn keine andere passende mehr übrig ist:\n\n${D.CALL_QUESTIONS.map(q=>`- „${q}“${callCond(q)?` *(${callCond(q)})*`:''}`).join('\n')}\n`);
 P(`## Designnotizen (Making-of)\n\nDieselben Texte erscheinen im Simulator als Making-of-Kommentare. Je Spielelement steht hier, warum es so gebaut ist und wie es am echten Tisch aussieht.\n`);
 Object.values(D.MO_TEXTS).forEach(d=>P(`### ${d.t}\n\n${d.warum}\n\n*Am echten Tisch:* ${d.tisch}\n${d.sl?`\n*Für die Spielleitung:* ${d.sl}\n`:''}`));
 

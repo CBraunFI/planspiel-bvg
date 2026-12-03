@@ -862,13 +862,13 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle 4 Wochen. Es ändert den 
 
 ## Vorstands-Call: Fragen von Dr. Kessler
 
-Die Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6: Vertrauen +1, sonst −1. Wer offen widerspricht: Vertrauen −1, nächste Woche +1 Chip. Fragen nach Spielstand wählen:
+Die Bereichsleitung antwortet. Wer die Eigenart Folienkönig:in hat, darf stattdessen antworten, mit +2. Überzeugt ab 4 auf dem W6: Vertrauen +1, sonst −1. Wer offen widerspricht: Vertrauen −1, nächste Woche +1 Chip. Fragen nach Spielstand wählen. Eine gestellte Frage kommt auf die Ablage und erst wieder, wenn keine andere passende mehr übrig ist:
 
 - „Warum stehen noch Karten offen, obwohl Sie vier Leute haben?“ *(nur wenn Karten offen liegen)*
 - „Wer hat entschieden, die Störung liegen zu lassen?“ *(nur wenn eine Störung offen liegt)*
 - „Wie weit ist die Vorstudie, in einem Satz?“
 - „Was wusste Ihr Team, das Sie mir nicht gesagt haben?“
-- „Warum habe ich das von Frau Brandt erfahren?“
+- „Warum habe ich das von Frau Brandt erfahren?“ *(nur bei Schuld bei Süd)*
 - „Was ist Ihr Plan, falls das nächste Woche wieder passiert?“
 - „Wen in Ihrem Team haben Sie diese Woche überfordert?“
 - „Was hätten Sie anders gemacht?“

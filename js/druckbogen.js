@@ -125,15 +125,15 @@ const lernFront=()=>`<div class="pc kc lern"><div class="kh"><span>Lernkarte</sp
 const lernBack=()=>`<div class="pc back b-lern"><div class="bf"><div class="bk">Lernkarte</div><svg viewBox="0 0 20 20" class="bgl">${XGLYPH.star}</svg><div class="bt">Gelernt</div><div class="bs">aus der Reflexion</div></div></div>`;
 
 // ---------- Vorstands-Call: Fragekarten (63 × 88 mm) ----------
-const callCond=q=>q.startsWith('Warum stehen')?'nur wenn Karten offen liegen':q.startsWith('Wer hat entschieden')?'nur wenn eine Störung offen liegt':q.includes('Süd')?'nur bei Schuld bei Süd':q.startsWith('Warum sehe ich keinen Fortschritt')?'nur wenn das Projekt diese Woche nicht vorankam':'';
+const callCond=q=>q.startsWith('Warum stehen')?'nur wenn Karten offen liegen':q.startsWith('Wer hat entschieden')?'nur wenn eine Störung offen liegt':(q.includes('Süd')||q.includes('Frau Brandt'))?'nur bei Schuld bei Süd':q.startsWith('Warum sehe ich keinen Fortschritt')?'nur wenn das Projekt diese Woche nicht vorankam':'';
 function kessFront(q,i){
   const c=callCond(q);
   return `<div class="pc kc kess"><div class="kh"><span>Vorstands-Call · Frage ${i+1}</span>${xg('phone',16)}</div>
     <div class="kwho">Dr. Kessler fragt:</div><div class="kt kq2">„${esc(q)}“</div>
     ${c?`<div class="kcond">${esc(c)}</div>`:''}
-    <div class="kf">Bereichsleitung antwortet (Folienkönig:in darf, +2). W6 ab 4: überzeugt ${pill('v','+1')}, sonst ${pill('v','−1')}. Wer offen widerspricht: ${pill('v','−1')}, nächste Woche +1 Chip.</div></div>`;
+    <div class="kf">Bereichsleitung antwortet (Folienkönig:in darf, +2). W6 ab 4: überzeugt ${pill('v','+1')}, sonst ${pill('v','−1')}. Wer offen widerspricht: ${pill('v','−1')}, nächste Woche +1 Chip. Danach auf die Ablage.</div></div>`;
 }
-const kessBack=()=>`<div class="pc back b-kess"><div class="bf"><div class="bk">Vorstands-Call</div><svg viewBox="0 0 20 20" class="bgl">${XGLYPH.phone}</svg><div class="bt">Dr. Kessler<br>ruft an</div><div class="bs">Spielleitung zieht eine passende Frage</div></div></div>`;
+const kessBack=()=>`<div class="pc back b-kess"><div class="bf"><div class="bk">Vorstands-Call</div><svg viewBox="0 0 20 20" class="bgl">${XGLYPH.phone}</svg><div class="bt">Dr. Kessler<br>ruft an</div><div class="bs">Spielleitung zieht eine passende Frage, gestellte auf die Ablage</div></div></div>`;
 
 // ---------- Spielhilfe (190 × 135 mm quer, zwei je Bogen) ----------
 // Alle Zahlen kommen aus DEFAULT_SETTINGS: Ändert sich eine Regel, ändert sich die Spielhilfe mit.
