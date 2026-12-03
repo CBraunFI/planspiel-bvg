@@ -700,3 +700,4 @@ button.fold:hover .zlabel{transform:rotate(-1deg) translateY(-1px);box-shadow:3p
   .zc-gain::before,.h-gain::before{content:"Gewinn";font-size:12px;font-weight:800;text-transform:uppercase;color:var(--good);margin-right:4px}
   .zc-loss::before,.h-loss::before{content:"Risiko";font-size:12px;font-weight:800;text-transform:uppercase;color:var(--crit);margin-right:4px}
 }
+.ritual{font-weight:800;font-size:14px;color:var(--narr);font-style:italic}

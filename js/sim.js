@@ -2,12 +2,12 @@
 // Spielt ganze Partien mit der echten Regel-Engine aus spiel.js durch, ohne Oberfläche.
 // Damit misst die Sim jede Regel, die im Spiel gilt, auch neue, ohne eigene Nachbildung.
 // Gespielt wird von vier Bots mit einer gemeinsamen Spielweise (strat):
-//   klug    – kooperativ: begründen, zu zweit, Wagnis ab 67 %, sonst ein Weg ohne Nebenwirkung, Fähigkeiten und Puffer nutzen
-//   allein  – wie klug, aber ohne Helfen und ohne Begründen
+//   klug    – kooperativ: zu zweit, Wagnis ab 67 %, sonst ein Weg ohne Nebenwirkung, Fähigkeiten und Puffer nutzen
+//   allein  – wie klug, aber ohne Helfen
 //   sicher  – immer der teuerste saubere Weg, Wagnis nur, wenn nichts anderes geht
 //   billig  – immer der billigste Weg, Nebenwirkungen egal
 //   wagnis  – immer Wagnis, allein
-const SIM_STRATS={klug:'klug: begründen, zu zweit, Wagnis ab 67 %, sonst sauber',allein:'allein: wie klug, ohne Helfen und Begründen',sicher:'sicher: immer der teure, saubere Weg',billig:'billig: immer der billigste Weg',wagnis:'wagnis: immer Wagnis, allein'};
+const SIM_STRATS={klug:'klug: zu zweit, Wagnis ab 67 %, sonst sauber',allein:'allein: wie klug, ohne Helfen',sicher:'sicher: immer der teure, saubere Weg',billig:'billig: immer der billigste Weg',wagnis:'wagnis: immer Wagnis, allein'};
 
 function simulate(n,strat,settings){
   const keep={S,UI};
@@ -90,7 +90,7 @@ function simTurn(p,strat){
 }
 // Summe der Boni so, wie wagnisRoll sie rechnen würde (mit Deckel, falls die Regel gilt)
 function simBonus(p,base,h,reason,lern){
-  const extra=[];if(reason&&!has(p,'bauch'))extra.push({v:1,l:'Begründung'});if(h)extra.push({v:helpVal(h,p),l:h.name});if(lern&&canLern(p))extra.push({v:1,l:'Lernkarte'});
+  const extra=[];if(reason&&S.settings.begruendung&&!has(p,'bauch'))extra.push({v:1,l:'Begründung'});if(h)extra.push({v:helpVal(h,p),l:h.name});if(lern&&canLern(p))extra.push({v:1,l:'Lernkarte'});
   return sumParts(base)+(typeof capExtra==='function'?capExtra(extra):sumParts(extra));
 }
 function simProject(p,strat,helperFor,reason,chance){

@@ -182,7 +182,7 @@ function renderStage(){
         <button class="side st" id="c-standing"><span class="kh">Ansagekarte</span><span class="big">Linie</span><span>${S.open.length} Karte${S.open.length===1?'':'n'} auf dem Tisch${n?` · ${n}× ${pill('v',sgn(-pen))} wenn sie liegen bleiben`:''}</span><span class="muted">bisher ${sideCount('standing')}${S.settings.stillstand&&!sideCount('standing')?` · ohne Linie: ${pill('v',sgn(-(S.prio==='standing'?2:1)))}`:''}</span></button>
         <button class="side pr" id="c-project" ${projectLocked()?'disabled title="Die Vorstudie ist abgegeben"':''}><span class="kh">Ansagekarte</span><span class="big">Projekt</span><span>${projectLocked()?'Die Vorstudie ist abgegeben. Alle Hände in die Linie.':`Die Vorstudie voranbringen · ${projectPhaseName()}`}${S.settings.weekCap&&!projectLocked()?` · Wochenstein bei Feld ${weekCapAt()}`:''}${S.project>=6?' · gründlich kostet 3 Chips':''}${openStoerungen()?` · ${openStoerungen()} Störung${openStoerungen()>1?'en':''} bremsen das Wagnis`:''}</span><span class="muted">bisher ${sideCount('project')}${S.settings.stillstand&&!sideCount('project')?` · ohne Projekt: ${pill('p',sgn(-(S.prio==='project'?2:1)))}`:''}</span></button>
       </div>
-      <div class="muted">Die Ansage gilt für die ganze Woche. Passen geht jederzeit.</div></div>`;
+      <div class="muted">Die Ansage gilt für die ganze Woche. In der Spielphase ist jede Person einmal dran.</div></div>`;
     $('c-standing').addEventListener('click',()=>chooseSide(p,'standing'));
     $('c-project').addEventListener('click',()=>chooseSide(p,'project'));
     return;
@@ -256,7 +256,7 @@ function renderPlayerStage(p){
     h+=`<div class="result fail">${lr.total} gegen ${lr.diff}: daneben</div><div class="prompt">Bauchmensch: nachlegen? Ein Chip, Nachwurf mit denselben Boni · Chance ${pct(pSuccess(lr.diff,lr.bonus))}</div><div class="acts"><button class="primary" id="s-reroll">Nachlegen</button><button id="s-keep">Dabei belassen</button></div>`;
     return h+'</div>';
   }
-  h+=`<div class="optlabel">Dein Zug: eine Handlung oder passen${has(p,'bauch')&&!p.rolled?' · Bauchmensch: Wenn du handelst, zuerst ein Wagnis':''}</div>
+  h+=`<div class="optlabel">${S.settings.zug==='reihum'?'Dein Zug: eine Handlung oder passen':`Dein Zug für diese Woche: handle, solange deine Chips reichen${p.rolled?'':', und sag vor jeder Handlung laut, warum'}. Dann „Fertig“.`}${has(p,'bauch')&&!p.rolled?' · Bauchmensch: Wenn du handelst, zuerst ein Wagnis':''}</div>
     <div class="zm">
     <div class="zm-h" aria-hidden="true"><span>Zug</span><span>Kostet</span><span class="g">Gewinn</span><span class="r">Risiko</span></div>`;
   for(const o of options(p)){
@@ -271,7 +271,7 @@ function renderPlayerStage(p){
   }
   return h+`</div></div>`;
 }
-function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});const t=sumParts(r),c=capExtra(r);if(c<t)r.push({v:c-t,l:`Deckel +${S.settings.bonusCap}`});return r}
+function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&S.settings.begruendung&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});const t=sumParts(r),c=capExtra(r);if(c<t)r.push({v:c-t,l:`Deckel +${S.settings.bonusCap}`});return r}
 function extraBonus(p){return sumParts(extraParts(p))}
 // ---------- Wirkung auf einen Blick ----------
 // Netto gegenüber „nichts tun mit dieser Karte“: Eine erledigte Karte rettet ihren Vertrauensverlust am Wochenende.
@@ -317,7 +317,7 @@ function gainLoss(p,x,e,isProj,chance){
 }
 // Das Zug-Menü: immer dieselben sieben Züge in derselben Reihenfolge wie auf der Spielhilfe.
 // Was gerade nicht geht, bleibt sichtbar, ausgegraut, mit dem Grund in einer Zeile (why).
-const ZUG=['','Karte bearbeiten','Projekt voranbringen','Bereitschaft','Fähigkeit','Eigenart','Zeit holen','Passen'];
+const ZUG=['','Karte bearbeiten','Projekt voranbringen','Bereitschaft','Fähigkeit','Eigenart','Zeit holen','Fertig'];
 function options(p){
   const o=[];const c=p.chips;const bauch=has(p,'bauch')&&!p.rolled;const L=p.side==='standing',Pj=p.side==='project';
   const chip=n=>`${n} ${glyph('chip',14)}`;
@@ -366,12 +366,12 @@ function options(p){
    if(S.settings.overtime){const why=ff?'Feierabend ist heilig: keine Überstunden':p.overtimeUsed?'Diese Woche schon gemacht':c>0?'Erst, wenn du keine Chips mehr hast':'';
      o.push({nr:6,id:'overtime',kind:'overtime',title:'Überstunden',sub:`Einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,why,cost:'kein Zug',gainH:'<span class="wt g">+1 Chip jetzt</span>',lossH:`<span class="wt r">−1 Chip nächste Woche</span><span class="wt r">Erschöpfung ${p.erschoepfung+1}/3${p.erschoepfung>=2?', dann fällst du aus':''}</span>`,disabled:!!why})}}
   // 7 · Passen: geht immer
-  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:'',gainH:c>0&&S.settings.puffer?'<span class="wt g">übrige Zeit wird Puffer fürs Team</span>':'<span class="bd0">nichts</span>',lossH:c>0&&!S.settings.puffer?`<span class="wt r">${c} Chip${c===1?'':'s'} ${c===1?'verfällt':'verfallen'}</span>`:'<span class="bd0 ok">kein Risiko</span>',cls:'pass'});
+  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:S.settings.zug==='reihum'?'Du bist für diese Woche fertig':'Die nächste Person ist dran',cost:'',gainH:c>0&&S.settings.puffer?'<span class="wt g">übrige Zeit wird Puffer fürs Team</span>':'<span class="bd0">nichts</span>',lossH:c>0&&!S.settings.puffer?`<span class="wt r">${c} Chip${c===1?'':'s'} ${c===1?'verfällt':'verfallen'}</span>`:'<span class="bd0 ok">kein Risiko</span>',cls:'pass'});
   return o;
 }
 function modRow(p,a,hasLern,extra){
   const helpers=S.players.filter(h=>h.key!==p.key&&h.side===p.side&&!h.noPair&&!h.out);
-  return `<div class="opts">${has(p,'bauch')?'<span class="muted">Bauchmensch: Begründen zählt bei dir nicht</span>':`<label><input type="checkbox" id="o-reason" ${a.reason?'checked':''}> Begründet (laut sagen, warum) +1 auf Wagnisse</label>`}${hasLern?`<label><input type="checkbox" id="o-lern" ${a.lern?'checked':''}> Lernkarte: +1 auf Wagnis oder 1 Chip sparen</label>`:''}
+  return `<div class="opts">${!S.settings.begruendung?'<span class="ritual">Sag laut, warum du das tust.</span>':has(p,'bauch')?'<span class="muted">Bauchmensch: Begründen zählt bei dir nicht</span>':`<label><input type="checkbox" id="o-reason" ${a.reason?'checked':''}> Begründet (laut sagen, warum) +1 auf Wagnisse</label>`}${hasLern?`<label><input type="checkbox" id="o-lern" ${a.lern?'checked':''}> Lernkarte: +1 auf Wagnis oder 1 Chip sparen</label>`:''}
     <span class="muted">Zu zweit:</span>${helpers.length?helpers.map(h=>`<label><input type="radio" name="helper" data-h="${h.key}" ${a.helpers.includes(h.key)?'checked':''} ${h.chips<1?'disabled':''}> <span style="color:var(${h.color})">${esc(h.name)}</span> +${helpVal(h,p)} oder zahlt 1 Chip</label>`).join('')+`<label><input type="radio" name="helper" data-h="" ${!a.helpers.length?'checked':''}> allein</label>`:'<span class="muted">niemand auf deiner Seite</span>'}${extra||''}</div>`;
 }
 // Eine Option als Zeile (Ereigniskarte) oder als Aktionskarte (Projekt)
@@ -382,7 +382,7 @@ function optRow(p,x,e,isProj){
   const costTxt=c.payer!==p?`${toks}<small>zahlt ${esc(c.payer.name)}</small>`:`${toks}${c.helperPays?`<small>+1 von ${esc(c.helper.name)}</small>`:''}${c.notes.length?`<small class="pn">${esc(c.notes.join(', '))}</small>`:''}`;
   const gl=gainLoss(p,x,e,isProj,ch);
   return `<div class="orow hrow ${wag?'wag':''} ${avail?'':'dis'}" data-prev="${x.id}" tabindex="-1">
-    <div class="h-name"><div class="ol">${esc(fill(x.label))}${wag?` <span class="wtag">${dieSVG(5,16)} Wagnis</span>`:x.art&&ARTEN[x.art]?` <span class="atag a-${x.art}" title="Art der Handlung: Eigenarten und Szenario verschieben ihren Preis">${esc(ARTEN[x.art].l)}</span>`:''}</div><div class="ox">${esc(fill(x.text))}</div>
+    <div class="h-name"><div class="ol">${esc(fill(x.label))}${wag?` <span class="wtag">${dieSVG(5,16)} Wagnis</span>`:x.art&&ARTEN[x.art]?` <span class="atag a-${x.art}" title="Art der Handlung: Ein Szenario kann ihren Preis für alle verschieben">${esc(ARTEN[x.art].l)}</span>`:''}</div><div class="ox">${esc(fill(x.text))}</div>
       ${wag?`<div class="wl">${hurdleSVG(diff,20)} Wurf ${sgn(bonus)}${parts.length?` <span class="muted">(${esc(partsTxt(parts))})</span>`:''}</div>`:''}
       ${block?`<div class="blk">${esc(block)}</div>`:''}</div>
     <div class="h-cost">${costTxt}</div>
@@ -523,6 +523,8 @@ function settingsHtml(s){
     <label class="ck"><input id="s-kopplung" type="checkbox" ${s.kopplung?'checked':''}> Leisten gekoppelt (Meilensteine, Skepsis)</label>
     <label class="ck"><input id="s-puffer" type="checkbox" ${s.puffer?'checked':''}> Puffer (übrige Chips werden Teamzeit)</label>
     <label class="ck"><input id="s-overtime" type="checkbox" ${s.overtime?'checked':''}> Überstunden erlaubt</label>
+    <label>Züge in der Spielphase<select id="s-zug"><option value="block" ${s.zug!=='reihum'?'selected':''}>ein Zug pro Person und Woche</option><option value="reihum" ${s.zug==='reihum'?'selected':''}>reihum, eine Handlung pro Zug (v3.3)</option></select></label>
+    <label class="ck"><input id="s-begr" type="checkbox" ${s.begruendung?'checked':''}> Begründung als Häkchen (+1 aufs Wagnis, v3.3)</label>
     <label class="ck"><input id="s-stillstand" type="checkbox" ${s.stillstand?'checked':''}> Stillstand kostet</label>
     <label class="ck"><input id="s-prio" type="checkbox" ${s.prio?'checked':''}> Priorität der Woche</label>
     <label class="ck"><input id="s-callfail" type="checkbox" ${s.callFail?'checked':''}> Call-Fehlschlag kostet Vertrauen</label>
@@ -546,7 +548,7 @@ function readSettings(){
   const g=id=>$(id);const s={...DEFAULT_SETTINGS,...setupSettings};if(!g('s-dice'))return s;
   s.dice=g('s-dice').value;s.makingOf=g('s-mo').value;s.chips=+g('s-chips').value;s.rounds=+g('s-rounds').value;s.standingStart=+g('s-standing').value;s.standingMax=+g('s-standingmax').value;s.projectTarget=+g('s-project').value;
   s.diffMin=+g('s-diffmin').value;s.diffMax=+g('s-diffmax').value;s.turnSec=+g('s-turnsec').value;s.timeoutMode=g('s-timeout').value;s.turnTimer=g('s-turntimer').checked;s.eigenarten=g('s-eig').checked;s.kopplung=g('s-kopplung').checked;
-  s.events=g('s-events').value||DEFAULT_SETTINGS.events;s.pd=g('s-pd').value||DEFAULT_SETTINGS.pd;s.escPen=+g('s-escpen').value||1;s.bereit=+g('s-bereit').value||5;s.helpB=+g('s-helpb').value||1;s.callFail=g('s-callfail').checked;s.critOnce=g('s-critonce').checked;s.wagnisPlus=+g('s-wagplus').value||0;s.puffer=g('s-puffer').checked;s.overtime=g('s-overtime').checked;s.stillstand=g('s-stillstand').checked;s.prio=g('s-prio').checked;s.wochenziel=g('s-wz').checked;s.ziele=g('s-ziele').value||'2/2,2/2,3/2,3/2';s.zielBonus=+g('s-zbonus').value||0;if(g('s-szen'))s.szenario=g('s-szen').value;
+  s.events=g('s-events').value||DEFAULT_SETTINGS.events;s.pd=g('s-pd').value||DEFAULT_SETTINGS.pd;s.escPen=+g('s-escpen').value||1;s.bereit=+g('s-bereit').value||5;s.helpB=+g('s-helpb').value||1;s.callFail=g('s-callfail').checked;s.critOnce=g('s-critonce').checked;s.wagnisPlus=+g('s-wagplus').value||0;s.puffer=g('s-puffer').checked;s.overtime=g('s-overtime').checked;s.zug=g('s-zug').value;s.begruendung=g('s-begr').checked;s.stillstand=g('s-stillstand').checked;s.prio=g('s-prio').checked;s.wochenziel=g('s-wz').checked;s.ziele=g('s-ziele').value||'2/2,2/2,3/2,3/2';s.zielBonus=+g('s-zbonus').value||0;if(g('s-szen'))s.szenario=g('s-szen').value;
   s.winV=+g('s-winv').value||1;s.pushGain=+g('s-pushgain').value||1;s.pushFrom=+g('s-pushfrom').value||0;s.bonusCap=+g('s-bonuscap').value||0;s.weekCap=+g('s-weekcap').value||0;s.patzer=g('s-patzer').value;s.suedEnde=+g('s-suedende').value||0;s.folgeEnde=+g('s-folgeende').value||0;s.bereitOnce=g('s-bereitonce').checked;s.folgeEinmal=g('s-folgeeinmal').checked;return s;
 }
 function bindDice(){$('s-dice')?.addEventListener('change',e=>{if(e.target.value==='2d6'){$('s-diffmin').value=7;$('s-diffmax').value=9}else{$('s-diffmin').value=4;$('s-diffmax').value=6}})}

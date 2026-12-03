@@ -194,7 +194,7 @@ function wagBase(p,e){
 const sumParts=a=>a.reduce((s,x)=>s+x.v,0);
 function mods(p,opt,parts){
   let b=0;
-  if(opt.reason&&!has(p,'bauch')){b+=1;parts.push({v:1,l:'Begründung'});MO.note('begruendung',{p})}
+  if(opt.reason&&S.settings.begruendung&&!has(p,'bauch')){b+=1;parts.push({v:1,l:'Begründung'});MO.note('begruendung',{p})}
   (opt.helpers||[]).forEach(k=>{const h=P(k);if(!h||h.chips<1||h.side!==p.side||h.noPair||h.out)return;h.chips--;helped(h,p);const v=helpVal(h,p);b+=v;parts.push({v,l:h.name});MO.note('helfer',{p,h,v})});
   if(opt.lern&&canLern(p)){const k=S.lern.find(x=>!x.used);k.used=true;p.lernUsed=true;b+=1;parts.push({v:1,l:'Lernkarte'});MO.note('lern',{p,text:k.text,wag:true})}
   const cap=S.settings.bonusCap;if(cap&&b>cap){parts.push({v:cap-b,l:`Deckel +${cap}`});b=cap;MO.note('deckel',{p,cap})}
@@ -292,7 +292,9 @@ function beginTurn(){
   if(playOver()){endPlay();return}
   UI.act=null;UI.lastRoll=null;S.waitReroll=false;UI.secretOpen=false;UI.preview=null;startTurnTimer();
 }
-function advanceTurn(){const p=S.players[S.turn];if(p.endRound){p.passed=true;p.endRound=false}S.turn=(S.turn+1)%S.players.length;beginTurn()}
+// Ein Zug pro Person und Woche: Wer dran ist, handelt, bis die Chips aufgebraucht sind oder er „fertig“ sagt.
+// Mit zug:'reihum' (alte Regel) wechselt der Zug nach jeder Handlung.
+function advanceTurn(){const p=S.players[S.turn];if(p.endRound){p.passed=true;p.endRound=false}else if(S.settings.zug!=='reihum'&&!p.passed&&canAct(p)){beginTurn();return}S.turn=(S.turn+1)%S.players.length;beginTurn()}
 // Ohne mögliche Handlung darf man auch ohne Zug fertig sagen (Projekt am Wochenstein oder abgegeben)
 const sideBlocked=p=>p.side==='project'&&(projectLocked()||weekCapReached());
 // Passen geht immer: Wer passt, ist für die Woche fertig, übrige Chips verfallen am Wochenende
