@@ -106,7 +106,7 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder zieht sie verdec
 - Spielbrett: Wochenleiste (4 Wochen, mit Gruppenziel je Woche, Feldern für verdeckte Folgekarten und dem Telefon-Plättchen für die Priorität), Linienleiste 0 bis 10 (Felder 1 bis 3 rot: Skepsis; Ziel am Ende mindestens 4), Projektleiste 0 bis 8 (Anlauf, Kernarbeit, Abschluss, Sterne bei 3 und 6), Süd-Feld, Bereitschaftsfeld, Puffer-Schale
 - Zieltafel (abwischbar) für das Gruppenziel der Woche, Wochenstein
 - Zwei Spielfiguren für die Leisten
-- 30 Ereigniskarten, 8 Folgekarten (eigene Rückseite, jede einmal), 5 Szenario-Karten, 5 Szenario-Tafeln
+- 31 Ereigniskarten, 8 Folgekarten (eigene Rückseite, jede einmal), 5 Szenario-Karten, 5 Szenario-Tafeln
 - Je Person: Tableau, Rollenkarte, Eigenart-Karte, verdeckte Zielkarte, zwei Ansagekarten (Linie, Projekt), Erschöpfungsmarker mit drei Feldern
 - 3 Projekt-Aktionskarten (Gründlich, Schnell, Wagnis)
 - 25 Eigenart-Karten, zwei W6 und der Prioritätswürfel
@@ -203,7 +203,7 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle 4 Wochen. Es ändert den 
 
 **Stapel:** zuerst „Eisregen über Nacht“ (205); früh einmischen: Sturmwarnung (14), Krankheitswelle Frühschicht (2), Zu wenig Bahnen: die Reserve ist leer (21), Lkw blockiert die Ausfahrt (3); heraus: Besuch aus dem Vorstand (11), Interview-Anfrage Fachzeitschrift (19), Dienstplan-App: Pilot gesucht (30).
 
-## Grundstapel (30 Karten)
+## Grundstapel (31 Karten)
 
 ### 1 · Oberleitungsschaden (Störung, an TL Linie, Wagnis-Hürde 5)
 
@@ -638,6 +638,20 @@ Das Szenario wird vor dem Spiel gewählt und gilt alle 4 Wochen. Es ändert den 
 | **Zusagen und loslegen** · Die IT kommt Montag, die Schicht erfährt es Montag. | Selbst anpacken | 1 Chip | erledigt, Projekt +1, Folgekarte „Gerücht: Die Leitung hat die Kontrolle verloren“ in 1 Woche | Die App läuft. Im Pausenraum heißt es, die Chefetage teste jetzt Apps an Menschen. |
 | **Pilot mit Auswertung für die Vorstudie** · Gemeinsamer Plan, Messpunkte, ein Kapitel für die Vorstudie. | Vollprogramm | 3 Chips | erledigt, Projekt +2, danach fertig für die Woche | Nach zwei Wochen gibt es die ersten Zahlen: 30 Prozent weniger Telefonate im Leitstand. Das Kapitel schreibt sich fast von allein. |
 | **Die IT macht das schon** · Ihr sagt zu, die IT kümmert sich. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt, Projekt +1 · Fehlschlag: Chip weg, Karte bleibt | Die IT schickt eine Einladung mit 14 Anhängen. |
+
+### 31 · Das Rote Rathaus ruft! (Politik, an TL Linie, Wagnis-Hürde 5)
+
+**Vorlesen:** Ein Anruf aus der Senatskanzlei, kurz nach acht: Um elf beraten Senat und Verkehrsbetriebe im Roten Rathaus über die Baustellen im Herbst. Man erwartet jemanden aus Nord-Ost, „der weiß, wie es auf der Strecke wirklich aussieht“. Gemeint ist die Teamleitung Linie. Heute noch.
+
+**Rückfragen:** „Muss das heute sein?“ Um elf. „Kann jemand anders gehen?“ Kann. Ob das im Rathaus gut ankommt, ist eine andere Frage. „Was wollen die hören?“ Zahlen, und ob ihr den Herbst schafft.
+
+**Wenn sie liegen bleibt:** Im Rathaus wurde ohne euch beraten. Was beschlossen ist, steht morgen in der Zeitung. (Linie −2, bei Priorität Linie −3, Hürde +1)
+
+| Handlung | Art | Kosten | Folge | Ausgang (vorlesen) |
+|---|---|---|---|---|
+| **Schriftliche Stellungnahme schicken** · Zwei Seiten per Mail an die Senatskanzlei, dazu eine Entschuldigung. | Dienstweg | 1 Chip | erledigt, Linie −1 | Die Stellungnahme kommt an. In der Beratung liest sie niemand vor. Dr. Kessler hört davon: „Man hat Sie vermisst.“ |
+| **Persönlich hin, mit Zahlen im Gepäck** · Unterlagen packen, U-Bahn bis Rotes Rathaus, den halben Tag im Sitzungssaal. | Selbst anpacken | 2 Chips | erledigt, Linie +1, danach fertig für die Woche | Im Säulensaal fragt die Senatorin nach den Baustellen. Nord-Ost antwortet mit Zahlen, ohne Folien. Dr. Kessler bekommt am Abend eine Mail aus der Senatskanzlei: „Gute Leute haben Sie da.“ Der Rest der Woche bleibt liegen. |
+| **Spontan hin, ohne Unterlagen** · Losfahren und auf die eigene Erfahrung vertrauen. | Wagnis | 1 Chip | Wurf gegen die Hürde · Erfolg: erledigt · Fehlschlag: Linie −2 | Um elf steht jemand aus Nord-Ost im Rathaus, ohne Papier, mit vielen Jahren Strecke im Kopf. |
 
 ## Folgekarten (kommen nur über Entscheidungen, jede einmal)
 
