@@ -12,7 +12,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const P=key=>S.players.find(p=>p.key===key);
 const fill=t=>String(t).replace(/\{MA\}/g,(S&&P('MA')||{}).name||'Mitarbeitende:r');
 const two=()=>S.settings.dice==='2d6';
-const callThreshold=()=>two()?7:4;
+const callThreshold=()=>(S.settings.callDiff||5)+(two()?3:0);
 const eventsFor=round=>{const a=String(S.settings.events).split(',').map(x=>+x||1);return a[Math.min(round,a.length)-1]||1};
 function projectDiff(){const pd=String(S.settings.pd).split(',').map(x=>+x);const i=S.project<3?0:S.project<6?1:2;const v=(pd[i]||String(DEFAULT_SETTINGS.pd).split(',').map(Number)[i])+(S.settings.wagnisPlus||0);return two()?v+3:v}
 const wagDiff=e=>e.diff+(S.settings.wagnisPlus||0);
@@ -68,7 +68,7 @@ function newState(settings,players){
   return {settings:{...settings},round:1,phase:'event',standing:settings.standingStart,project:0,restructuring:false,restructuringRound:null,over:false,won:null,
     players:players.map((p,i)=>({...ROLES[i],name:p.name,eig:p.eig,portrait:p.portrait||PORTRAITS[i].id,chips:settings.chips,abilityUsed:false,eigUsed:false,lernUsed:false,helpUsed:false,extraChips:0,paired:0,helpCount:0,passed:false,left:false,side:null,rolled:false,noPair:false,erschoepfung:0,overtimeUsed:false,debt:0,out:false})),
     deck,discard:[],open:[],lern:[],log:[],stats:{rolls:0,ones:0,sixes:0,fails:0,succ:0,timeouts:0,wagnis:0,sicher:0},projectHist:[0],eventDone:false,turn:null,waitReroll:false,lastAddressed:null,
-    scheduled:[],nachbarDebt:0,critUsed:false,puffer:0,prio:null,standingActed:false,projectActed:false,projectAtStart:0,milestones:[],week:[],weekStart:{v:settings.standingStart,p:0},ziel:null,weekResolved:0,zielErgebnis:null};
+    scheduled:[],suedWoche:0,suedGesamt:0,critUsed:false,puffer:0,prio:null,standingActed:false,projectActed:false,projectAtStart:0,milestones:[],week:[],weekStart:{v:settings.standingStart,p:0},ziel:null,weekResolved:0,zielErgebnis:null};
 }
 function roll(){const d=two()?[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)]:[1+Math.floor(Math.random()*6)];return{d,total:d.reduce((a,b)=>a+b,0),crit:d.every(x=>x===6),fumble:d.every(x=>x===1)}}
 
@@ -100,9 +100,9 @@ function diceFlash(dice,parts,total,diff,ok,label){
 // ---------- Leisten ----------
 function setStanding(v,why){
   const from=S.standing;S.standing=Math.max(0,Math.min(S.settings.standingMax,v));const d=S.standing-from;
-  if(d){logTrack('Vertrauen',from,S.standing,why);S.week.push({k:'v',d,why:why||''});UI.deltas.push({k:'v',d,why:why||'',t:Date.now()});flash(`Vertrauen ${sgn(d)}${why?': '+why:''}`,d>0?'good':'bad',1200)}
-  if(S.settings.kopplung&&from>SKEPSIS&&S.standing<=SKEPSIS&&S.standing>0){logSys(`Vertrauen bei ${S.standing}: Der Vorstand ist skeptisch. Projekt-Wagnisse −1, solange das so bleibt.`);MO.note('skepsis',{v:S.standing})}
-  if(S.standing===0&&!S.restructuring&&!S.over){S.restructuring=true;S.restructuringRound=S.round;logNarr(`Dr. Kessler hat genug gesehen. Der Vorstand übernimmt ${SCENARIO.bereich}, kommissarisch über ${SCENARIO.nachbar}. Es folgt eine letzte Woche mit einem Chip weniger pro Person.`);flash('Der Vorstand übernimmt euer Fachgebiet!','bad',2400);MO.note('uebernahme',{})}
+  if(d){logTrack('Linie',from,S.standing,why);S.week.push({k:'v',d,why:why||''});UI.deltas.push({k:'v',d,why:why||'',t:Date.now()});flash(`Linie ${sgn(d)}${why?': '+why:''}`,d>0?'good':'bad',1200)}
+  if(S.settings.kopplung&&from>SKEPSIS&&S.standing<=SKEPSIS&&S.standing>0){logSys(`Linie bei ${S.standing}: Der Vorstand ist skeptisch. Projekt-Wagnisse −1, solange das so bleibt.`);MO.note('skepsis',{v:S.standing})}
+  if(S.standing===0&&!S.restructuring&&!S.over){S.restructuring=true;S.restructuringRound=S.round;logNarr(`Dr. Kessler hat genug gesehen. Der Vorstand setzt für ${SCENARIO.bereich} eine kommissarische Leitung ein. Es folgt eine letzte Woche mit einem Chip weniger pro Person.`);flash('Der Vorstand setzt eine kommissarische Leitung ein!','bad',2400);MO.note('uebernahme',{})}
 }
 function setProject(v,why){
   const from=S.project;
@@ -120,6 +120,7 @@ function forecast(h){
   if(S.settings.kopplung)MILESTONES.forEach(m=>{if(S.project<m&&pr>=m&&!S.milestones.includes(m))v++});
   const pen=basePen();
   S.open.forEach(e=>{if(e.type==='Chance'||e.protected||(h&&h.resolve===e.id))return;v-=penFor(e)});
+  v-=(S.suedWoche||0)+(h?.sued||0);
   if(S.settings.stillstand){
     const pAct=S.projectActed||h?.side==='project',sAct=S.standingActed||h?.side==='standing';
     if(!pAct&&!projectLocked())pr=Math.max(0,pr-(S.prio==='project'?2:1));
@@ -135,7 +136,6 @@ function drawEvent(reason,card){
   let e;
   if(card){e=mkCard(card);mapDifficulty([e],S.settings)}
   else{if(!S.deck.length){S.deck=shuffle(S.discard);S.discard=[];logSys('Ereignisstapel neu gemischt.')}if(!S.deck.length){logSys('Keine Ereigniskarten mehr.');return null}e=S.deck.shift()}
-  if(e.id===8)e.diff+=S.nachbarDebt;
   S.open.push(e);
   L('sys',null,`Ereignis${reason?' ('+reason+')':''}: ${e.title} [${e.type}, Wagnis ab ${wagDiff(e)}], an ${P(e.to).name}.`,`Ereignis${reason?' ('+esc(reason)+')':''}: <b>${esc(e.title)}</b> <span class="calc">[${e.type}, Wagnis ab ${wagDiff(e)}]</span>, an ${nm(e.to)}.`);
   logNarr(e.text);
@@ -145,7 +145,7 @@ function drawEvent(reason,card){
 function drawRound(){
   S.week=[];S.weekStart={v:S.standing,p:S.project};
   if(S.round===1&&szen().intro){logNarr(szen().intro);szen().regeln.forEach(t=>logSys('Szenario: '+t))}
-  if(S.settings.prio){S.prio=Math.random()<.5?'standing':'project';const t=S.prio==='standing'?`${SCENARIO.vorstand} ruft an: „Diese Woche zählt die Linie. Ich will keine Schlagzeilen.“ Liegengebliebene Karten kosten diese Woche 3 Vertrauen.`:`${SCENARIO.vorstand} ruft an: „Diese Woche will ich Fortschritt bei der Vorstudie sehen.“ Ohne Projektfortschritt kostet die Woche Vertrauen, Projektstillstand kostet doppelt.`;logNarr(t);flash(`Priorität der Woche: ${SIDE[S.prio]}`,'',1800)}
+  if(S.settings.prio){S.prio=Math.random()<.5?'standing':'project';const t=S.prio==='standing'?`${SCENARIO.vorstand} ruft an: „Diese Woche zählt die Linie. Ich will keine Schlagzeilen.“ Liegengebliebene Karten kosten diese Woche die Linie 3.`:`${SCENARIO.vorstand} ruft an: „Diese Woche will ich Fortschritt bei der Vorstudie sehen.“ Ohne Projektfortschritt kostet die Woche Punkte auf der Linie, Projektstillstand kostet doppelt.`;logNarr(t);flash(`Priorität der Woche: ${SIDE[S.prio]}`,'',1800)}
   S.projectAtStart=S.project;S.bereitDone=false;S.patzerUsed=false;S.standingActed=false;S.projectActed=false;S.weekResolved=0;S.zielErgebnis=null;
   if(S.settings.wochenziel){S.ziel=zielFor(S.round);logNarr(`${SCENARIO.vorstand}: „Mein Ziel für diese Woche: Linie ${S.ziel.l} ${S.ziel.l===1?'Karte':'Karten'} vom Tisch, Vorstudie +${S.ziel.p}.“`);flash('','ziel',2600,`<div class="dk">Gruppenziel Woche ${S.round}</div><div class="zl"><span>Linie <b>${S.ziel.l}</b> ${S.ziel.l===1?'Karte':'Karten'}</span><span>Projekt <b>+${S.ziel.p}</b></span></div>`)}else S.ziel=null;
   const n=eventsFor(S.round);
@@ -172,7 +172,7 @@ function resolveEvent(e,byKey,byText){
   L('act',byKey,`${P(byKey).name}: „${e.title}“ erledigt${byText?' ('+byText+')':''}.`,`${nm(byKey)}: <b>„${esc(e.title)}“ erledigt</b>${byText?' ('+esc(byText)+')':''}.`);
 }
 function afterRoll(p,r,ok){
-  if(r.crit){S.stats.sixes++;if(S.settings.critOnce&&S.critUsed){logSys('Glanzwurf, aber das Vertrauen ist diese Woche schon einmal gestiegen.')}else{S.critUsed=true;logNarr(`${p.name}, erzähl, was so gut lief.`);flash(`Glanzleistung! ${p.name}, erzähl, was so gut lief.`,'good');setStanding(S.standing+1,'Glanzwurf');MO.note('glanz',{p})}}
+  if(r.crit){S.stats.sixes++;if(S.settings.critOnce&&S.critUsed){logSys('Glanzwurf, aber die Linie ist diese Woche schon einmal gestiegen.')}else{S.critUsed=true;logNarr(`${p.name}, erzähl, was so gut lief.`);flash(`Glanzleistung! ${p.name}, erzähl, was so gut lief.`,'good');setStanding(S.standing+1,'Glanzwurf');MO.note('glanz',{p})}}
   if(r.fumble&&S.settings.patzer==='fehl'&&(ok||S.patzerUsed)){if(!ok)logSys('Eine 1, aber diese Woche gab es schon einen Patzer.');return}
   if(r.fumble){S.stats.ones++;S.patzerUsed=true;logSys('Patzer! Ein zusätzliches Ereignis.');flash('Patzer! Ein zweites Ereignis bricht herein.','bad');const e=drawEvent('Patzer');MO.note('patzer',{p,title:e?.title})}
 }
@@ -205,7 +205,7 @@ function consText(o,ctx){
   const t=[];
   if(o.resolve&&!ctx?.project)t.push('erledigt');
   if(o.project)t.push(`Projekt ${sgn(o.project)}`);
-  if(o.standing)t.push(`Vertrauen ${sgn(o.standing)}`);
+  if(o.standing)t.push(`Linie ${sgn(o.standing)}`);
   if(o.chipsAll)t.push(`alle +${o.chipsAll} Chip`);
   if(o.later)t.push(`„${CARD(o.later.card).title}“ kommt in Woche ${S.round+o.later.delay}`);
   if(o.nachbar)t.push('ihr schuldet Süd etwas');
@@ -222,7 +222,8 @@ function applyEffects(p,o,e,label){
   if(o.project)setProject(S.project+o.project,why);
   if(o.chipsAll){S.players.forEach(x=>x.chips+=o.chipsAll);logSys(`Alle erhalten ${o.chipsAll} Chip.`);MO.note('chipsall',{})}
   if(o.later){const r=schedule(o.later.card,o.later.delay);MO.note('folge-geplant',{title:CARD(o.later.card).title,round:r})}
-  if(o.nachbar){const n=has(p,'netzwerk')?2:1;S.nachbarDebt+=n;const c8=S.open.find(x=>x.id===8);if(c8)c8.diff+=n;logSys(`Süd merkt sich das (${S.nachbarDebt}×)${n>1?', doppelt: Netzwerker:in':''}.`);if(!S.deck.some(x=>x.id===8)&&!c8&&!S.scheduled.some(x=>x.card===109))schedule(109,1);MO.note('sued',{debt:S.nachbarDebt})}
+  // Hilfe von Süd: sofort billig, am Wochenende kostet sie die Linie 1 (Netzwerker:in 2). Der Vorstand hört davon.
+  if(o.nachbar){const n=(S.settings.suedPen||1)+(has(p,'netzwerk')?1:0);S.suedWoche=(S.suedWoche||0)+n;S.suedGesamt=(S.suedGesamt||0)+n;logSys(`Hilfe von Süd: Am Wochenende kostet das die Linie ${n}${n>1?' (Netzwerker:in)':''}. Der Vorstand hört davon.`);MO.note('sued',{n,woche:S.suedWoche})}
   if(o.noPair){const t=P(o.noPair);t.noPair=true;logSys(`${t.name} ist diese Woche gebunden und kann nicht helfen.`);MO.note('gebunden',{t})}
   if(o.endRound){p.endRound=true;logSys(`${p.name} ist danach für diese Woche fertig.`);MO.note('endround',{p})}
   if(o.nextChips){p.extraChips+=o.nextChips;logSys(`${p.name} hat nächste Woche ${o.nextChips} Chip.`);MO.note('nextchips',{p})}
@@ -392,7 +393,7 @@ function doAction(p,kind,opt={}){
   if(kind==='eig'){
     const k=eigOf(p);if(p.eigUsed)return startTurnTimer();
     if(k==='flurfunk'){const t=S.deck[0];p.eigUsed=true;if(t){t.peeked=true;UI.peek=`${t.title} (${t.type}): ${fill(t.text)}`}else UI.peek='Der Stapel ist leer.';logAct(p.key,'hört sich im Flur um und kennt die nächste Karte.');MO.note('e-flurfunk',{p,title:t?.title})}
-    if(k==='ruhe'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||e.type==='Chance')return startTurnTimer();e.protected=true;p.eigUsed=true;logAct(p.key,`bleibt ruhig: „${e.title}“ darf heute liegen bleiben.`);flash(`${p.name} bleibt ruhig. „${e.title}“ kostet kein Vertrauen.`,'');MO.note('e-ruhe',{p,e})}
+    if(k==='ruhe'){const e=S.open.find(x=>x.id===opt.eventId);if(!e||e.type==='Chance')return startTurnTimer();e.protected=true;p.eigUsed=true;logAct(p.key,`bleibt ruhig: „${e.title}“ darf heute liegen bleiben.`);flash(`${p.name} bleibt ruhig. „${e.title}“ kostet die Linie nichts.`,'');MO.note('e-ruhe',{p,e})}
     if(k==='delegier'){if(optBlock(p,{},false))return startTurnTimer();const t=P(opt.target);if(!t||p.chips<1)return startTurnTimer();p.chips--;t.chips++;p.eigUsed=true;p.rolled=true;logAct(p.key,`gibt einen Chip an ${t.name} ab.`);flash(`${p.name} delegiert: ${t.name} hat einen Chip mehr.`,'');MO.note('e-delegier',{p,t});ends=true}
   }
   UI.act=null;
@@ -407,39 +408,50 @@ function escalate(){
   logPhase('Eskalation');
   const pen=basePen();
   if(!S.open.length)logNarr('Nichts offen. Ein ruhiger Abend im Fachgebiet.');
-  const keep=[];
+  const keep=[];S.weekClean=!S.open.some(e=>e.type!=='Chance');
   S.open.forEach(e=>{
     if(e.type==='Chance'){if(e.id<100)S.discard.push(e);logSys(`Chance „${e.title}“ ungenutzt.`);logNarr(e.esc);return}
-    if(e.protected){e.protected=false;e.diff+=2;logSys(`„${e.title}“ bleibt liegen, ohne Vertrauensverlust. Dafür doppelt schwerer: Wagnis jetzt ab ${wagDiff(e)}.`)}
+    if(e.protected){e.protected=false;e.diff+=2;logSys(`„${e.title}“ bleibt liegen, ohne Verlust auf der Linie. Dafür doppelt schwerer: Wagnis jetzt ab ${wagDiff(e)}.`)}
     else{e.diff++;logSys(`„${e.title}“ eskaliert. Wagnis jetzt ab ${wagDiff(e)}.`);setStanding(S.standing-pen-((szen().escTyp||{})[e.type]||0),`„${e.title}“ bleibt liegen`);if(e.peeked){setStanding(S.standing-1,`Flurfunk: „Sie wussten es doch!“`);e.peeked=false}}
     logNarr(e.esc);keep.push(e);
   });
   S.open=keep;
+  if(S.suedWoche){setStanding(S.standing-S.suedWoche,`Hilfe von Süd: Der Vorstand hört davon`);S.suedWoche=0}
   if(S.settings.stillstand){
     if(!S.projectActed&&!projectLocked()){const d=S.prio==='project'?2:1;logNarr('Niemand hat diese Woche an der Vorstudie gearbeitet. Was liegen bleibt, veraltet.');setProject(S.project-d,'Stillstand: niemand war am Projekt');MO.note('stillstand',{was:'Projekt'})}
     if(!S.standingActed){const d=S.prio==='standing'?2:1;logNarr('Niemand hat sich diese Woche um die Linie gekümmert. Das Depot merkt es, der Vorstand auch.');setStanding(S.standing-d,'Stillstand: niemand war in der Linie');MO.note('stillstand',{was:'Linie'})}
   }
   if(S.prio==='project'&&S.project<=S.projectAtStart&&!projectLocked()){logNarr(`${SCENARIO.vorstand} wollte Fortschritt sehen. Es gab keinen.`);setStanding(S.standing-1,'Priorität Projekt, aber kein Fortschritt')}
   // Wochenziel abrechnen
-  if(S.settings.wochenziel&&S.ziel){const z=zielStand();const okL=z.l>=S.ziel.l,okP=z.p>=S.ziel.p||projectLocked();S.zielErgebnis={okL,okP,l:z.l,p:z.p};
+  if(S.settings.wochenziel&&S.ziel){const z=zielStand();const okL=z.l>=S.ziel.l,okP=z.p>=S.ziel.p||projectLocked();S.zielErgebnis={okL,okP,l:z.l,p:z.p,plusL:z.l>S.ziel.l,plusP:z.p>S.ziel.p};
     logSys(`Wochenziel: Linie ${z.l}/${S.ziel.l} ${okL?'erreicht':'verfehlt'}, Projekt ${sgn(z.p)}/+${S.ziel.p} ${okP?'erreicht':'verfehlt'}.`);
     if(okL&&okP){logNarr(`${SCENARIO.vorstand}: „Ziel erreicht. So stelle ich mir das vor.“`);if(S.settings.zielBonus)setStanding(S.standing+S.settings.zielBonus,'Wochenziel erreicht')}
     MO.note('ziel-ende',{okL,okP,z,ziel:S.ziel})}
-  S.phase='abrechnung';MO.note('abrechnung',{start:S.weekStart,v:S.standing,p:S.project,n:S.week.length});render();
+  toCall();
 }
-function toCall(){S.phase='call';UI.call={q:pickQuestion(),done:false};logPhase('Vorstands-Call');MO.note('call',{});render()}
+// Vorstands-Call: vor der Abrechnung, damit sein Ergebnis in der Wochenbilanz steht. Eine gute Woche macht ihn leichter.
+function toCall(){S.phase='call';S.callErgebnis=null;UI.call={q:pickQuestion(),done:false};logPhase('Vorstands-Call');MO.note('call',{});render()}
+function toAbrechnung(){S.phase='abrechnung';logPhase('Abrechnung');MO.note('abrechnung',{start:S.weekStart,v:S.standing,p:S.project,n:S.week.length});render()}
+// Boni auf den Überzeugungswurf aus der Woche (ohne die antwortende Person)
+function callParts(){
+  const r=[];const z=S.zielErgebnis;
+  if(z){if(z.okL)r.push({v:1,l:'Linie-Ziel erfüllt'});if(z.plusL)r.push({v:1,l:'Linie-Ziel übertroffen'});if(z.okP)r.push({v:1,l:'Projekt-Ziel erfüllt'});if(z.plusP)r.push({v:1,l:'Projekt-Ziel übertroffen'})}
+  if(S.weekClean)r.push({v:1,l:'nichts liegen geblieben'});
+  return r;
+}
 function pickQuestion(){
   // Passende Fragen; gestellte Fragekarten liegen auf der Ablage und kommen erst wieder, wenn alle passenden durch sind
-  const fits=CALL_QUESTIONS.filter(q=>!(q.startsWith('Warum stehen')&&!S.open.length)&&!(q.startsWith('Wer hat entschieden')&&!S.open.some(e=>e.type==='Störung'))&&!((q.includes('Süd')||q.includes('Frau Brandt'))&&!S.nachbarDebt)&&!(q.startsWith('Warum sehe ich keinen Fortschritt')&&(S.project>S.projectAtStart||projectLocked())));
+  const fits=CALL_QUESTIONS.filter(q=>!(q.startsWith('Warum stehen')&&!S.open.length)&&!(q.startsWith('Wer hat entschieden')&&!S.open.some(e=>e.type==='Störung'))&&!((q.includes('Süd')||q.includes('Frau Brandt'))&&!S.suedGesamt)&&!(q.startsWith('Warum sehe ich keinen Fortschritt')&&(S.project>S.projectAtStart||projectLocked())));
   S.asked=S.asked||[];const fresh=fits.filter(q=>!S.asked.includes(q));const qs=fresh.length?fresh:fits;
   const q=qs[Math.floor(Math.random()*qs.length)]||CALL_QUESTIONS[2];S.asked.push(q);return q;
 }
 const callers=()=>S.players.filter((p,i)=>i===0||has(p,'folien'));
 function callAnswer(key){
   if(UI.call.done)return;const p=P(key)||S.players[0];logNarr(`Vorstand: „${UI.call.q}“`);
-  const r=roll();S.stats.rolls++;const parts=[{v:r.d.join('+'),l:null}];if(has(p,'folien'))parts.push({v:2,l:'Folienkönig:in'});
+  const r=roll();S.stats.rolls++;const parts=[{v:r.d.join('+'),l:null},...callParts()];if(has(p,'folien'))parts.push({v:2,l:'Folienkönig:in'});
   const total=r.total+sumParts(parts.slice(1)),ok=total>=callThreshold();
   logAct(p.key,'antwortet dem Vorstand.');logRoll(p.key,parts,total,callThreshold(),ok,'Überzeugungswurf');diceFlash(r.d,parts,total,callThreshold(),ok,`${p.name} antwortet`);
+  S.callErgebnis={ok,total,who:p.key};
   if(ok)setStanding(S.standing+1,'Vorstands-Call: überzeugend');else if(S.settings.callFail)setStanding(S.standing-1,'Vorstands-Call: nicht überzeugend');
   MO.note('call-antwort',{p,ok,folien:has(p,'folien')});
   UI.call.done=true;render();
@@ -447,14 +459,15 @@ function callAnswer(key){
 function callObject(key){
   if(UI.call.done)return;logNarr(`Vorstand: „${UI.call.q}“`);const p=P(key);
   logAct(key,'widerspricht der Bereichsleitung offen vor dem Vorstand.');flash(`${p.name} widerspricht offen vor dem Vorstand!`,'bad');
-  setStanding(S.standing-1,`${p.name} widerspricht vor dem Vorstand`);p.extraChips++;logSys(`${p.name} bekommt nächste Woche einen Chip extra.`);
+  S.callErgebnis={obj:true,who:key};setStanding(S.standing-1,`${p.name} widerspricht vor dem Vorstand`);p.extraChips++;logSys(`${p.name} bekommt nächste Woche einen Chip extra.`);
   MO.note('widerspruch',{p});
   UI.call.done=true;render();
 }
 const lastRound=()=>(S.restructuring&&S.round>S.restructuringRound)||S.round>=S.settings.rounds;
 const lernCount=()=>S.players.some(p=>has(p,'sinn'))?2:1;
-function finishReflection(cards){
-  cards.slice(0,lernCount()).filter(t=>t.trim()).forEach(t=>{S.lern.push({text:t.trim(),used:false});logRef(`Lernkarte: „${t.trim()}“`)});
+// Reflexion: Die Fragen werden besprochen, nichts aufgeschrieben. Das Team bekommt dafür eine Lernkarte (Sinnsucher:in: zwei).
+function finishReflection(){
+  if(!lastRound())for(let i=0;i<lernCount();i++){const t=`aus Woche ${S.round}`;S.lern.push({text:t,used:false});logRef(`Lernkarte ${t}: +1 auf ein Wagnis oder 1 Chip sparen.`)}
   S.projectHist.push(S.project);
   if(lastRound()){endGame();return}
   const notes={};
@@ -467,11 +480,10 @@ function finishReflection(cards){
   MO.note('neue-woche',{round:S.round,...notes});render();
 }
 function endGame(){
-  // Schlussrechnung: Folgekarten nach dem Spielende und die Schuld bei Süd
-  if(S.settings.suedEnde&&S.nachbarDebt>=S.settings.suedEnde&&!S.restructuring){const n=Math.floor(S.nachbarDebt/S.settings.suedEnde);logNarr(`Frau Brandt erzählt Dr. Kessler, wer euch alles geholfen hat (${S.nachbarDebt} Süd-Marker).`);setStanding(S.standing-n,`Schlussrechnung: Schuld bei Süd (${S.nachbarDebt})`)}
+  // Schlussrechnung: Folgekarten nach dem Spielende
   if(S.settings.folgeEnde&&S.scheduled.length&&!S.restructuring){const n=S.scheduled.length*S.settings.folgeEnde;logNarr(`Die Rechnung kommt trotzdem: ${S.scheduled.length} Folgekarte${S.scheduled.length>1?'n':''} auf der Wochenleiste nach dem Spielende.`);setStanding(S.standing-n,`Schlussrechnung: Folgekarten nach dem Spielende (${S.scheduled.length})`);S.scheduled=[]}
   S.over=true;S.phase='end';stopTurnTimer();S.won=S.project>=S.settings.projectTarget&&S.standing>=Math.max(1,S.settings.winV||1);
-  logPhase('Spielende');logSys(`Projekt ${S.project}/${S.settings.projectTarget}, Vertrauen ${S.standing}. ${S.won?'Teamziel erreicht.':'Teamziel verfehlt.'}`);
+  logPhase('Spielende');logSys(`Projekt ${S.project}/${S.settings.projectTarget}, Linie ${S.standing}. ${S.won?'Teamziel erreicht.':'Teamziel verfehlt.'}`);
   flash(S.won?'Teamziel erreicht!':'Teamziel verfehlt.',S.won?'good':'bad',2600);MO.note('ende',{won:S.won});render();
 }
 function next(){
@@ -480,7 +492,7 @@ function next(){
   else if(S.phase==='commit'){S.players.forEach(p=>{if(!p.side)p.side='standing'});stopTurnTimer();startPlay()}
   else if(S.phase==='play')endPlay();
   else if(S.phase==='escalation'){escalate();return}
-  else if(S.phase==='abrechnung'){toCall();return}
-  else if(S.phase==='call'){if(!UI.call.done)logSys('Vorstands-Call übersprungen.');S.phase='reflection';UI.refl=['',''];logPhase('Reflexion');logNarr('Pause im Fachgebiet.');MO.note('reflexion',{n:lernCount()})}
+  else if(S.phase==='call'){if(!UI.call.done)logSys('Vorstands-Call übersprungen.');toAbrechnung();return}
+  else if(S.phase==='abrechnung'){S.phase='reflection';UI.refl=['',''];logPhase('Reflexion');logNarr('Pause im Fachgebiet.');MO.note('reflexion',{n:lernCount()})}
   render();
 }

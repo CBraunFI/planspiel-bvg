@@ -1,13 +1,13 @@
 // ---------- Stammdaten ----------
 const SCENARIO={
   bereich:'Fachgebiet Nord-Ost', vorstand:'Dr. Kessler', nachbar:'Fachgebiet Süd (Leitung Brandt)',
-  intro:'Ihr seid das Fachgebiet Nord-Ost: zwei Straßenbahnlinien, ein Betriebshof, 140 Leute. Seit Montag liegt die Vorstudie „Depot der Zukunft“ auf eurem Tisch, Abgabe in vier Wochen, Dr. Kessler aus dem Vorstand hat sie persönlich bestellt. Gleichzeitig läuft die Linie weiter: Frühschicht, Störungen, Dienstpläne, Presse. Fachgebiet Süd unter Frau Brandt hat Kapazität übrig und ein Auge auf euer Thema. Euer Vertrauen beim Vorstand ist solide, nicht mehr. Jede Woche ist eine Runde. Jede Runde ruft Dr. Kessler an.',
+  intro:'Ihr seid das Fachgebiet Nord-Ost: zwei Straßenbahnlinien, ein Betriebshof, 140 Leute. Seit Montag liegt die Vorstudie „Depot der Zukunft“ auf eurem Tisch, Abgabe in vier Wochen, Dr. Kessler aus dem Vorstand hat sie persönlich bestellt. Gleichzeitig läuft die Linie weiter: Frühschicht, Störungen, Dienstpläne, Presse. Fachgebiet Süd unter Frau Brandt hat Kapazität übrig und ein Auge auf euer Thema. Eure Linie steht beim Vorstand solide da, nicht mehr. Jede Woche ist eine Runde. Jede Runde ruft Dr. Kessler an.',
 };
 // Rollen: Schwerpunkt (+2 auf passende Karten), Fähigkeit, und ein Malus (wurf = Wagnis-Modifikator je Kartentyp)
 const ROLES = [
   {key:'BL', role:'Bereichsleitung', focus:'Politik', color:'--p1', ability:'Hilfe von außen: 1 Chip, ein Wagnis wird um 1 leichter (1× pro Woche)', abilityKey:'help',
    malus:'Weit weg vom Gleis: Bei Störungen sind deine Wagnisse −1.', wurf:{Störung:-1},
-   goal:'Das Vertrauen des Vorstands darf nie unter 4 fallen', info:'Dr. Kessler plant eine Umstrukturierung, falls die Vorstudie kippt. Nord-Ost würde unter Süd aufgehen'},
+   goal:'Die Linie darf nie unter 4 fallen', info:'Dr. Kessler plant eine Umstrukturierung, falls die Vorstudie kippt. Nord-Ost würde unter Süd aufgehen'},
   {key:'TB', role:'Teamleitung Linie', focus:'Linie', color:'--p2', ability:'Störung durchziehen: 2 Chips, ohne Wurf und ohne Nebenwirkung (1×/Spiel)', abilityKey:'solve',
    malus:'Der Tagesbetrieb geht vor: Projekt-Wagnisse sind bei dir −1.', wurf:{Projekt:-1},
    goal:'Jede Störung in der Runde lösen, in der sie kommt', info:'{MA} hat ein Angebot von Frau Brandt aus Süd und hat es dir im Vertrauen gesagt'},
@@ -239,12 +239,7 @@ const FOLLOW = [
    read:'Das Kapitel, das ihr schnell geschrieben habt, ist durch die Fachprüfung gefallen: falsche Annahmen bei den Hallenmaßen, eine Tabelle aus dem alten Konzept. Es muss neu, bevor es jemand im Vorstand liest.',qa:'„Wie viel ist falsch?“ Genug. „Hat es schon jemand gesehen?“ Noch nicht.',opts:[
     {id:'a',label:'So lassen',text:'Ein Kapitel fliegt raus.',chips:1,art:'dienstweg',resolve:true,project:-1,out:'Das Kapitel wird gestrichen. Die Vorstudie ist dünner.'},
     {id:'b',label:'Nacharbeiten',text:'Diesmal gründlich, und diese Woche nichts anderes.',chips:2,art:'gruendlich',resolve:true,endRound:true,out:'Das Kapitel wird neu geschrieben. Es ist jetzt gut. Die Woche ist vorbei.'},
-    {id:'w',label:'Mit Fußnote einreichen',text:'Eine Einschränkung im Kleingedruckten.',chips:1,roll:{fail:{project:-1}},resolve:true,out:'Ihr setzt eine Fußnote.'}]},
-  {id:109,type:'Politik',title:'Süd will in der Vorstudie mitentscheiden',diff:5,to:'TP',icon:'point',text:'Frau Brandt erinnert an ihre Hilfe und will jetzt in der Vorstudie mitentscheiden.',esc:'Süd präsentiert eure Vorstudie als gemeinsame.',
-   read:'Frau Brandt ruft an, freundlich wie immer. Süd habe ja geholfen, und jetzt wolle man gern „die Perspektive von Süd“ in der Vorstudie sehen. Ein Kapitel, ein Logo, ein Name auf dem Deckblatt.',qa:'„Hat sie ein Recht darauf?“ Kein formales. „Kann sie uns schaden?“ Sie kann bei Dr. Kessler anrufen.',opts:[
-    {id:'a',label:'Mitreden lassen',text:'Ein Kapitel geht in fremde Hände.',chips:1,art:'extern',resolve:true,project:-1,out:'Das Deckblatt hat jetzt zwei Logos.'},
-    {id:'b',label:'Freundlich abgrenzen',text:'Dank ja, Mitsprache nein.',chips:2,art:'gespraech',resolve:true,standing:-1,out:'Frau Brandt sagt: „Natürlich.“ Am Abend telefoniert sie mit Dr. Kessler.'},
-    {id:'w',label:'Süd ein Gegenangebot machen',text:'Ihr helft Süd beim nächsten Mal.',chips:1,roll:{fail:{project:-1}},resolve:true,out:'Du bietest einen Tausch an.'}]},
+    {id:'w',label:'Mit Fußnote einreichen',text:'Eine Einschränkung im Kleingedruckten.',chips:1,roll:{fail:{project:-1}},resolve:true,out:'Ihr setzt eine Fußnote.'}]}
 ];
 const ALL_CARDS=[...EVENTS,...FOLLOW];
 const CARD=id=>ALL_CARDS.find(c=>c.id===id);
@@ -269,9 +264,9 @@ const EIGENARTEN = [
   {key:'bauch',nr:3,name:'Bauchmensch',quote:'„Wird schon.“',staerke:'Mut',aktiv:true,
    bonus:'Nach einem misslungenen Wagnis darfst du nachlegen: 1 Chip, Nachwurf mit denselben Boni (1× pro Woche).',malus:'Wenn du handelst, ist deine erste Handlung jeder Woche ein Wagnis.'},
   {key:'flurfunk',nr:4,name:'Flurfunk-Antenne',quote:'„Ich hab da was gehört …“',staerke:'Neugier',aktiv:true,
-   bonus:'Du darfst die oberste Ereigniskarte ansehen (1× pro Woche, kostet keinen Zug).',malus:'Kommt genau diese Karte und bleibt liegen, kostet sie 1 Vertrauen extra: „Sie wussten es doch!“'},
+   bonus:'Du darfst die oberste Ereigniskarte ansehen (1× pro Woche, kostet keinen Zug).',malus:'Kommt genau diese Karte und bleibt liegen, kostet sie die Linie 1 extra: „Sie wussten es doch!“'},
   {key:'ruhe',nr:5,name:'Die Ruhe selbst',quote:'„Abwarten und Tee trinken.“',staerke:'Gelassenheit',aktiv:true,
-   bonus:'Eine Karte darf liegen bleiben, ohne Vertrauen zu kosten (1× pro Woche, kostet keinen Zug).',malus:'Diese Karte wird dafür doppelt schwerer: Hürde +2 statt +1.'},
+   bonus:'Eine Karte darf liegen bleiben, ohne die Linie zu belasten (1× pro Woche, kostet keinen Zug).',malus:'Diese Karte wird dafür doppelt schwerer: Hürde +2 statt +1.'},
   {key:'folien',nr:6,name:'Folienkönig:in',quote:'„Ich hab da mal was vorbereitet.“',staerke:'Begeisterung',wurf:{Störung:-1},
    bonus:'Im Vorstands-Call darfst du statt der Bereichsleitung antworten, mit +2.',malus:'Bei Störungen sind deine Wagnisse −1. Im Leitstand helfen keine Folien.'},
   {key:'delegier',nr:7,name:'Delegier-Weltmeister:in',quote:'„Kannst du das mal eben übernehmen?“',staerke:'Führungsvermögen',aktiv:true,wurf:{Störung:-1},
@@ -279,7 +274,7 @@ const EIGENARTEN = [
   {key:'feierabend',nr:8,name:'Feierabend ist heilig',quote:'„Um vier ist Schluss.“',staerke:'Besonnenheit',wurf:{Team:1},
    bonus:'Du schützt auch die Pausen deiner Leute: Bei Team-Karten sind deine Wagnisse +1.',malus:'Keine Überstunden: Um vier ist Schluss, auch wenn noch etwas liegt.'},
   {key:'sinn',nr:9,name:'Sinnsucher:in',quote:'„Aber wozu machen wir das eigentlich?“',staerke:'Sinnstiftung',wurf:{Störung:-1},
-   bonus:'In der Reflexion schreibt ihr zwei Lernkarten statt einer.',malus:'Bei Störungen sind deine Wagnisse −1. Im Notfall ist keine Zeit für das Warum.'},
+   bonus:'Nach der Reflexion bekommt das Team zwei Lernkarten statt einer.',malus:'Bei Störungen sind deine Wagnisse −1. Im Notfall ist keine Zeit für das Warum.'},
   {key:'hase',nr:10,name:'Alter Hase',quote:'„Hab ich alles schon gesehen.“',staerke:'Erfahrung',wurf:{Folge:2,Chance:-1},
    bonus:'Bei Folgekarten, den Rechnungen von früher, sind deine Wagnisse +2.',malus:'Lernkarten wirken bei dir nicht, und bei Chancen sind deine Wagnisse −1. „Haben wir immer so gemacht.“'},
   {key:'zahlen',nr:11,name:'Zahlenmensch',quote:'„Haben Sie dafür eine Quelle?“',staerke:'Klarsicht',wurf:{Politik:1,Team:-2},
@@ -290,7 +285,7 @@ const EIGENARTEN = [
   {key:'krise',nr:13,name:'Krisenmodus',quote:'„Endlich passiert was.“',staerke:'Entschlossenheit',wurf:{Störung:2,Chance:-2},
    bonus:'Bei Störungen sind deine Wagnisse +2.',malus:'Bei Chancen sind deine Wagnisse −2. Ruhige Gelegenheiten langweilen dich.'},
   {key:'netzwerk',nr:14,name:'Netzwerker:in',quote:'„Ich kenn da wen.“',staerke:'Beziehungspflege',wurf:{Politik:1},
-   bonus:'Bei Politik-Karten sind deine Wagnisse +1.',malus:'Jede Hilfe von außen merkt sich jemand: Holst du Süd, zählt die Schuld bei Süd doppelt.'},
+   bonus:'Bei Politik-Karten sind deine Wagnisse +1.',malus:'Jede Hilfe von außen merkt sich jemand: Holst du Süd, kostet das die Linie am Wochenende 1 mehr.'},
   {key:'paragraf',nr:15,name:'Paragrafenreiter:in',quote:'„Steht so in der Dienstanweisung.“',staerke:'Verlässlichkeit',wurf:{Politik:1,Team:-1},
    bonus:'Bei Politik-Karten sind deine Wagnisse +1. Der Dienstweg ist dein Revier.',malus:'Bei Team-Karten sind deine Wagnisse −1. Menschen lesen keine Anweisungen.'},
   {key:'macher',nr:16,name:'Macher:in',quote:'„Nicht reden, machen.“',staerke:'Tatkraft',wurf:{Projekt:1,Team:-1},
@@ -321,19 +316,19 @@ const preisText=g=>Object.entries(g.preis||{}).map(([a,d])=>`${ARTEN[a].l} ${d>0
 // Die Erzählerin der Making-of-Kommentare
 const ENTWICKLERIN={id:'dev',name:'Die Entwicklerin',line:'hat das Spiel gebaut und erklärt es euch',skin:'#e0bfa0',hair:'bun',hairc:'#6a3a22',cloth:'sweater',clothc:'#b8452b',bg:'#4a4f66',glasses:true,acc:'#d0a033'};
 
-// Kopplung der Leisten: Projekt-Meilensteine bringen Vertrauen, wenig Vertrauen bremst das Projekt.
+// Kopplung der Leisten: Projekt-Meilensteine bringen Punkte auf der Linie, eine schwache Linie bremst das Projekt.
 const MILESTONES=[3,6];
 const SKEPSIS=3;
 
 // Regelstand. Steht auf jedem Druckbogen und im Simulator.
-const RULES_VERSION='v3.4';
+const RULES_VERSION='v3.5';
 
 // Wochenziel: zu Beginn jeder Woche gibt Dr. Kessler das Gruppenziel vor. „Linie/Projekt“ je Woche:
 // Linie = so viele Karten vom Tisch (erledigt), Projekt = so viele Felder Fortschritt in dieser Woche.
 const DEFAULT_SETTINGS={dice:'d6',chips:3,standingStart:6,standingMax:10,projectTarget:8,rounds:4,diffMin:4,diffMax:6,eigenarten:true,turnTimer:false,turnSec:60,timeoutMode:'hard',
   events:'3,4,4,4',escPen:2,callFail:true,critOnce:true,helpB:2,bereit:5,pd:'5,6,6',wagnisPlus:0,
   zug:'block',begruendung:false,puffer:false,overtime:true,stillstand:true,prio:true,kopplung:true,makingOf:'jeder',
-  wochenziel:true,ziele:'2/2,2/2,3/2,3/2',zielBonus:1,szenario:'standard',
+  wochenziel:true,ziele:'2/2,2/2,3/2,3/2',zielBonus:0,szenario:'standard',
   // v3.2 Balancing:
   // pushGain/pushFrom: Projektschub bringt +pushGain, erst ab Projektstand pushFrom
   // bonusCap: Begründung, Helfer:in und Lernkarte zusammen höchstens +bonusCap auf einen Wurf (0 = ohne Deckel)
@@ -342,16 +337,17 @@ const DEFAULT_SETTINGS={dice:'d6',chips:3,standingStart:6,standingMax:10,project
   // patzer: 'fehl' = nur eine 1 bei einem misslungenen Wurf, höchstens einmal pro Woche; 'immer' = jede 1 (bis v3.1)
     // folgeEinmal: jede Folgekarte gibt es einmal. Ist sie unterwegs oder offen, ist jeder Weg gesperrt, der sie bringen würde.
   //   Kommt sie trotzdem (Fehlschlag eines Wagnisses), wird die vorhandene schwerer (Hürde +1).
-  // folgeEnde: Folgekarten, die nach der letzten Woche fällig wären, kosten am Spielende je so viel Vertrauen
-  // suedEnde: am Spielende kosten je so viele Süd-Marker 1 Vertrauen (0 = aus)
-  // winV: Gewonnen hat das Team, wenn die Vorstudie fertig ist und das Vertrauen am Ende mindestens winV beträgt (4 = über dem roten Skepsis-Bereich)
-  winV:4,pushGain:2,pushFrom:3,bonusCap:0,weekCap:3,bereitOnce:true,patzer:'fehl',folgeEinmal:true,folgeEnde:1,suedEnde:2};
+  // folgeEnde: Folgekarten, die nach der letzten Woche fällig wären, kosten am Spielende je so viel auf der Linie
+  // suedPen: Hilfe von Süd kostet die Linie am Wochenende so viel (Netzwerker:in +1). callDiff: Vorstands-Call gelingt ab W6 + Boni ≥ callDiff
+  // suedEnde: alte Regel (v3.4): am Spielende kosten je so viele Süd-Marker 1 (0 = aus, Marker gibt es nicht mehr)
+  // winV: Gewonnen hat das Team, wenn die Vorstudie fertig ist und die Linie am Ende mindestens winV beträgt (4 = über dem roten Skepsis-Bereich)
+  winV:4,pushGain:2,pushFrom:3,bonusCap:0,weekCap:3,bereitOnce:true,patzer:'fehl',folgeEinmal:true,folgeEnde:1,suedEnde:0,callDiff:5,suedPen:2};
 
 // ---------- Szenarien ----------
 // Ein Szenario ist die Lage in Berlin, in der die vier Wochen spielen. Es ändert
 // (a) den Stapel: plus = kommt sicher und früh (die eigene Szenario-Karte 2xx zuerst), minus = fliegt raus,
 // (b) die Wochenziele (ziele, „Linie/Projekt“ je Woche) und ggf. das Projektziel,
-// (c) Sonderregeln für alle: wurf (Wagnis je Kartentyp), preis (Chips je Art der Handlung), escTyp (Vertrauen extra, wenn eine Karte dieses Typs liegen bleibt).
+// (c) Sonderregeln für alle: wurf (Wagnis je Kartentyp), preis (Chips je Art der Handlung), escTyp (Linie extra, wenn eine Karte dieses Typs liegen bleibt).
 const SZEN_CARDS=[
   {id:201,type:'Politik',title:'Staatsbesuch sperrt die Hauptlinie',diff:5,to:'BL',icon:'visitor',text:'Die Polizei sperrt eure Hauptlinie für eine Staatskolonne, mit zwei Stunden Vorlauf.',esc:'Fahrgäste stehen an gesperrten Haltestellen, die Presse hat Bilder.',
    read:'Das Lagezentrum der Polizei ruft an: Um 14 Uhr fährt die Kolonne des Staatsgasts vom Hotel zum Kanzleramt. Eure Hauptlinie wird an drei Kreuzungen für jeweils zwanzig Minuten gesperrt. Mehr wird nicht verraten. Es ist 12:05 Uhr.',qa:'„Dürfen wir es ankündigen?“ Nur „Behinderungen“, keine Uhrzeit. „Wie oft noch?“ Jeden Tag, solange der Besuch dauert.',opts:[
@@ -388,22 +384,22 @@ const SZENARIEN=[
    intro:'Diese Woche kommt ein Staatsgast nach Berlin, vier Tage lang. Das Regierungsviertel ist Sicherheitszone, die Polizei sperrt kurzfristig, und eure Hauptlinie fährt mitten hindurch. Dr. Kessler sagt es knapp: „Die Welt schaut auf Berlin. Ich will keine Bilder von wartenden Fahrgästen.“',
    ziele:'2/1,3/2,3/2,3/2',projectTarget:7,plus:[201,13,23,27,9],minus:[20,30,12],
    wurf:{Politik:-1},preis:{dienstweg:-1},escTyp:{Politik:1},
-   regeln:['Alle Augen auf Berlin: Politik-Wagnisse sind für alle −1.','Die Behörden sind im Einsatzmodus: Der Dienstweg kostet 1 Chip weniger.','Projektziel 7 statt 8: Diese Woche gehört der Straße. Jede Politik-Karte, die liegen bleibt, kostet 1 Vertrauen extra.']},
+   regeln:['Alle Augen auf Berlin: Politik-Wagnisse sind für alle −1.','Die Behörden sind im Einsatzmodus: Der Dienstweg kostet 1 Chip weniger.','Projektziel 7 statt 8: Diese Woche gehört der Straße. Jede Politik-Karte, die liegen bleibt, kostet die Linie 1 extra.']},
   {key:'pandemie',name:'Pandemie in Berlin',kurz:'Eine neue Welle. Personal fällt aus, Nähe wird zum Risiko, das Projekt muss trotzdem fertig werden.',
    intro:'Eine neue Welle rollt durch die Stadt. Die Krankmeldungen verdoppeln sich, im Pausenraum sitzen alle mit Abstand, Besprechungen laufen per Video. Dr. Kessler: „Fahren hat Vorrang. Die Vorstudie bitte trotzdem.“',
    ziele:'2/1,2/2,2/2,3/2',projectTarget:7,plus:[202,2,15,17,16],minus:[11,19,26],
    wurf:{Team:-1},preis:{gespraech:1,team:-1},escTyp:{Team:1},
-   regeln:['Abstand: Team-Wagnisse sind für alle −1.','Gespräche laufen per Video: Gespräch kostet 1 Chip mehr. Abgeben kostet 1 Chip weniger, aus der Ferne entscheiden alle mehr selbst.','Projektziel 7 statt 8. Jede Team-Karte, die liegen bleibt, kostet 1 Vertrauen extra.']},
+   regeln:['Abstand: Team-Wagnisse sind für alle −1.','Gespräche laufen per Video: Gespräch kostet 1 Chip mehr. Abgeben kostet 1 Chip weniger, aus der Ferne entscheiden alle mehr selbst.','Projektziel 7 statt 8. Jede Team-Karte, die liegen bleibt, kostet die Linie 1 extra.']},
   {key:'stromausfall',name:'Stromausfall in Berlin',kurz:'Ein durchtrenntes Kabel legt den Nordosten lahm. Ohne Strom keine Straßenbahn.',
    intro:'Bei Bauarbeiten ist ein Hochspannungskabel durchtrennt worden. Der Nordosten der Stadt hat keinen Strom, der Netzbetreiber spricht von Tagen. Eure Bahnen brauchen Fahrstrom. Dr. Kessler: „Sie halten die Leute mobil. Wie, ist Ihre Sache.“',
    ziele:'3/1,3/2,3/2,4/2',projectTarget:7,plus:[203,1,13,21,24],minus:[19,20,10],
    wurf:{Störung:-1},preis:{selbst:-1,gruendlich:1},escTyp:{Störung:1},
-   regeln:['Ohne Strom ist alles schwerer: Störungs-Wagnisse sind für alle −1.','Jede Hand zählt: Selbst anpacken kostet 1 Chip weniger. Das Vollprogramm kostet 1 Chip mehr, Notbetrieb ist teuer.','Projektziel 7 statt 8. Jede Störung, die liegen bleibt, kostet 1 Vertrauen extra.']},
+   regeln:['Ohne Strom ist alles schwerer: Störungs-Wagnisse sind für alle −1.','Jede Hand zählt: Selbst anpacken kostet 1 Chip weniger. Das Vollprogramm kostet 1 Chip mehr, Notbetrieb ist teuer.','Projektziel 7 statt 8. Jede Störung, die liegen bleibt, kostet die Linie 1 extra.']},
   {key:'fussball',name:'Fußball-Sommer',kurz:'Ein Turnier, eine Fanmeile, Hunderttausende Gäste. Die Stadt feiert, die Linie fährt am Limit.',
    intro:'Berlin ist Gastgeber eines großen Fußballturniers. Fanmeile, Public Viewing, Hunderttausende Gäste. Die Stimmung ist großartig, die Bahnen sind voll bis zum letzten Platz. Dr. Kessler: „Das ist unsere Visitenkarte. Und die Vorstudie ist die nächste.“',
    ziele:'2/2,3/2,3/2,3/2',plus:[204,27,23,29,26],minus:[16,18,22],
    wurf:{Chance:1},preis:{extern:-1},escTyp:{Störung:1},
-   regeln:['Rückenwind: Chance-Wagnisse sind für alle +1.','Alle helfen sich: Hilfe holen kostet 1 Chip weniger.','Jede Störung, die liegen bleibt, kostet 1 Vertrauen extra. Die Welt schaut zu.']},
+   regeln:['Rückenwind: Chance-Wagnisse sind für alle +1.','Alle helfen sich: Hilfe holen kostet 1 Chip weniger.','Jede Störung, die liegen bleibt, kostet die Linie 1 extra. Die Welt schaut zu.']},
   {key:'eiswinter',name:'Eiswinter',kurz:'Zwei Wochen Frost, Eisregen, Schnee. Weichen frieren fest, Leute fallen aus.',
    intro:'Der Wetterdienst sagt zwei Wochen Dauerfrost voraus, mit Eisregen zum Auftakt. Weichen frieren fest, Fahrdraht vereist, und wer morgens zur Frühschicht muss, rutscht auf dem Weg dahin. Dr. Kessler: „Winter ist kein Ausnahmezustand. Zeigen Sie das.“',
    ziele:'2/1,3/2,3/2,3/2',projectTarget:7,plus:[205,14,2,21,3],minus:[11,19,30],

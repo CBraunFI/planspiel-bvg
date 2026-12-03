@@ -45,9 +45,9 @@ function simGame(strat,settings){
       }
     }
     else if(S.phase==='escalation'){escalate();out.weeks++;if(S.zielErgebnis&&S.zielErgebnis.okL&&S.zielErgebnis.okP)out.zielOk++}
-    else if(S.phase==='abrechnung'){S.week.forEach(x=>{const k=x.k+':'+simWhy(x.why);out.why[k]=(out.why[k]||0)+x.d});toCall()}
     else if(S.phase==='call'){const c=callers();callAnswer(c[c.length-1].key);next()}
-    else if(S.phase==='reflection'){if(!out.doneWeek&&S.project>=S.settings.projectTarget)out.doneWeek=S.round;finishReflection(['Erst reden, dann würfeln.','Hilfe holen, bevor es brennt.'])}
+    else if(S.phase==='abrechnung'){S.week.forEach(x=>{const k=x.k+':'+simWhy(x.why);out.why[k]=(out.why[k]||0)+x.d});next()}
+    else if(S.phase==='reflection'){if(!out.doneWeek&&S.project>=S.settings.projectTarget)out.doneWeek=S.round;finishReflection()}
     else break;
   }
   if(!S.over)out.stuck=true;
@@ -112,7 +112,6 @@ function simProject(p,strat,helperFor,reason,chance){
   const g=opts.find(o=>o.id==='g');if(g&&afford(g)&&S.round<S.settings.rounds)return go(g,true);
   const s=opts.find(o=>o.id==='s');if(s&&S.round>=S.settings.rounds-1)return go(s,false); // Nacharbeit kommt erst nach dem Spiel
   if(W&&pc>=0.5)return go(W,true);
-  const nb=opts.find(o=>o.id==='n');if(nb&&!S.nachbarDebt)return go(nb,false);
   if(s)return go(s,false);
   return go(W,true);
 }

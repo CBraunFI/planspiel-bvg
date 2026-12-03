@@ -2,7 +2,7 @@
 const PORT=id=>PORTRAITS.find(x=>x.id===id)||PORTRAITS[0];
 const pf=(p,cls)=>`<div class="pf ${cls||''}">${portraitSVG(PORT(p.portrait),150)}</div>`;
 const chipRow=(n,max,cls)=>`<span class="tokens ${cls||''}">${Array.from({length:Math.max(n,max||0)},(_,k)=>`<i class="tok ${k<n?'':'off'}"></i>`).join('')}</span>`;
-const PHASES=[['event','Ereignis'],['commit','Ansage'],['play','Spielphase'],['escalation','Wochenende'],['abrechnung','Abrechnung'],['call','Vorstands-Call'],['reflection','Reflexion']];
+const PHASES=[['event','Ereignis'],['commit','Ansage'],['play','Spielphase'],['escalation','Wochenende'],['call','Vorstands-Call'],['abrechnung','Abrechnung'],['reflection','Reflexion']];
 
 function render(){
   if(SIM.on)return;
@@ -12,6 +12,23 @@ function render(){
   MO.flush();
 }
 
+// Ampel für die beiden Punktestände: Wo steht das Team gerade?
+// Linie: rot im Skepsis-Bereich, gelb knapp über der Siegschwelle, grün darüber.
+// Projekt: grün im Plan, gelb knapp (nur mit mehr als dem Wochenschnitt), rot, wenn das Ziel selbst mit dem Wochenstein nicht mehr erreichbar ist.
+function ampel(){
+  const st=S.settings,v=S.standing,winV=st.winV||4;
+  const L=v<=SKEPSIS?{c:'rot',t:v===0?'kommissarische Leitung':'Vorstand skeptisch'}:v<winV+2?{c:'gelb',t:'knapp'}:{c:'gruen',t:'gut'};
+  const tgt=st.projectTarget,left=Math.max(0,tgt-S.project);
+  const done=['escalation','call','abrechnung','reflection'].includes(S.phase);
+  const wl=Math.max(0,st.rounds-S.round+(done?0:1));const need=wl?left/wl:(left?Infinity:0);const pace=tgt/st.rounds,cap=st.weekCap||99;
+  const P=!left?{c:'gruen',t:'fertig'}:need<=pace?{c:'gruen',t:'im Plan'}:need<=cap?{c:'gelb',t:`knapp: ${Math.ceil(need)} pro Woche nötig`}:{c:'rot',t:wl?'kaum noch zu schaffen':'nicht geschafft'};
+  return {L,P};
+}
+function scoreBadges(cls){
+  const a=ampel(),st=S.settings;
+  return `<span class="sb sb-${a.L.c} ${cls||''}" title="Linie: ${a.L.t}. Am Ende braucht ihr mindestens ${st.winV||4}.">${glyph('v',18)}<span class="sbk">Linie</span><b class="num">${S.standing}</b><i>${a.L.t}</i></span>
+    <span class="sb sb-${a.P.c} ${cls||''}" title="Projekt: ${a.P.t}. Ziel: ${st.projectTarget}.">${glyph('p',18)}<span class="sbk">Projekt</span><b class="num">${S.project}/${st.projectTarget}</b><i>${a.P.t}</i></span>`;
+}
 // Klappzustand von Punktestand und Protokoll, im Browser gemerkt
 const FOLD=(()=>{let f={score:(window.innerHeight||900)>=800,log:false};try{f={...f,...JSON.parse(localStorage.getItem('pl-fold')||'{}')}}catch(e){}return f})();
 function setFold(k,v){FOLD[k]=v;try{localStorage.setItem('pl-fold',JSON.stringify(FOLD))}catch(e){}}
@@ -23,18 +40,15 @@ function renderBoard(){
     return `<div class="wk ${r===S.round?'cur':r<S.round?'past':''}"><div class="wn">W${r}</div>${zr?`<div class="wz" title="Gruppenziel: Linie ${zr.l} Karten, Projekt +${zr.p}">L${zr.l} · P+${zr.p}</div>`:''}${r===S.round&&S.prio?`<div class="wp" title="Priorität der Woche">☎ ${SIDE[S.prio]}</div>`:''}<div class="wf">${sch.map(x=>`<span class="mini-back" title="Folgekarte kommt in Woche ${r}: ${esc(CARD(x.card).title)}">${cardBackSVG(18,'!')}<i>${esc(CARD(x.card).title)}</i></span>`).join('')}</div></div>`}).join('');
   const pi=PHASES.findIndex(x=>x[0]===S.phase);
   const ph=PHASES.map(([k,l],i)=>`<span class="${i===pi?'on':i<pi?'done':''}">${l}</span>`).join('<i>›</i>');
-  const sued=S.nachbarDebt?Array.from({length:S.nachbarDebt},()=>glyph('sued',20)).join(''):'<span class="muted">keine</span>';
   const bowl=Array.from({length:2},(_,k)=>`<i class="tok puf ${k<S.puffer?'':'off'}"></i>`).join('');
   const clock=timed()&&st.turnTimer?`<div id="timer" class="clock"><i id="hand"></i><b id="tnum"></b></div>`:'';
   const open=FOLD.score;$('board').classList.toggle('folded',!open);
   const zs=S.ziel?(S.zielErgebnis||zielStand()):null;
-  const mini=open?'':`<span class="b-mini">
+  const mini=`<span class="b-mini">${scoreBadges()}${open?'':`
       <span class="bm"><span class="bmk">Phase</span><b>${(PHASES[pi]||[0,''])[1]}</b></span>
-      <span class="bm">${glyph('v',18)}<span class="bmk">Vertrauen</span><b class="num">${S.standing}</b></span>
-      <span class="bm">${glyph('p',18)}<span class="bmk">Projekt</span><b class="num">${S.project}/${st.projectTarget}</b></span>
-      ${zs?`<span class="bm"><span class="bmk">Ziel</span><b class="num">L ${zs.l}/${S.ziel.l} · P ${sgn(zs.p)}/+${S.ziel.p}</b></span>`:''}</span>`;
+      ${zs?`<span class="bm"><span class="bmk">Ziel</span><b class="num">Linie ${zs.l}/${S.ziel.l} · Projekt ${sgn(zs.p)}/+${S.ziel.p}</b></span>`:''}`}</span>`;
   $('board').innerHTML=`<div class="zhead"><button class="fold" id="fold-score" aria-expanded="${open}" title="${open?'Punktestand einklappen':'Punktestand ausklappen'}"><span class="zlabel">Punktestand</span><span class="chev" aria-hidden="true"></span></button><span class="zsub">Woche ${S.round} von ${st.rounds}</span>${mini}
-      <span class="b-side"><span class="mat sued" title="Schuld bei Süd: Frau Brandt merkt sich jeden Gefallen"><span class="ml">Schuld bei Süd</span><span class="tokrow">${sued}</span></span>
+      <span class="b-side">${S.suedWoche?`<span class="mat sued" title="Hilfe von Süd: Der Vorstand hört davon"><span class="ml">Hilfe von Süd</span><span class="bd down">${glyph('v',18)}<b>−${S.suedWoche}</b></span><span class="ml">am Wochenende</span></span>`:''}
       ${st.puffer?`<span class="mat" title="Puffer: übrige Zeit des Teams"><span class="ml">Puffer</span><span class="bowl">${bowl}</span></span>`:''}${clock}</span></div>
     <div class="b-grid">
       <div class="b-weeks"><div class="weeks">${weeks}</div></div>
@@ -84,11 +98,11 @@ function zielHtml(){
   return `<div class="ziel ${okL&&okP?'done':''}"><b>Gruppenziel Woche ${S.round}</b>
     <span class="zg ${okL?'ok':''}">${glyph('v',18)} Linie: <b>${S.ziel.l}</b> ${S.ziel.l===1?'Karte':'Karten'} vom Tisch <i class="num">${z.l}/${S.ziel.l}${okL?' ✓':''}</i></span>
     <span class="zg ${okP?'ok':''}">${glyph('p',18)} Projekt: <b>+${S.ziel.p}</b> <i class="num">${sgn(z.p)}/+${S.ziel.p}${okP?' ✓':''}</i></span>
-    ${S.settings.zielBonus?`<span class="muted">beides erreicht: ${pill('v','+'+S.settings.zielBonus)}</span>`:''}${sz.key!=='standard'?`<span class="zsz" title="${esc(sz.regeln.join(' '))}">Szenario: ${esc(sz.name)}</span>`:''}</div>`;
+    <span class="muted">je erfüllt: +1 im Call</span>${sz.key!=='standard'?`<span class="zsz" title="${esc(sz.regeln.join(' '))}">Szenario: ${esc(sz.name)}</span>`:''}</div>`;
 }
 function zielBox(){
   if(!S.settings.wochenziel||!S.ziel)return '';
-  return `<div class="zielbox"><div class="h">Gruppenziel Woche ${S.round} · ${esc(SCENARIO.vorstand)} gibt vor</div><div class="zz"><span>Linie<b>${S.ziel.l}</b><small>${S.ziel.l===1?'Karte':'Karten'} vom Tisch</small></span><span>Projekt<b>+${S.ziel.p}</b><small>Felder Fortschritt</small></span></div>${S.settings.zielBonus?`<div class="muted">Schafft ihr beides, gibt es am Wochenende ${pill('v','+'+S.settings.zielBonus)} Vertrauen.</div>`:''}</div>`;
+  return `<div class="zielbox"><div class="h">Gruppenziel Woche ${S.round} · der Vorstand gibt vor</div><div class="zz"><span>Linie<b>${S.ziel.l}</b><small>${S.ziel.l===1?'Karte':'Karten'} vom Tisch</small></span><span>Projekt<b>+${S.ziel.p}</b><small>Felder Fortschritt</small></span></div><div class="muted">Der Vorstand bewertet beides. Jedes erfüllte Ziel: +1 auf den Vorstands-Call, übertroffen: +2.${S.settings.zielBonus?` Beides erfüllt: ${pill('v','+'+S.settings.zielBonus)} Linie.`:''}</div></div>`;
 }
 function trackHtml(k){
   const v=k==='v';const max=v?S.settings.standingMax:S.settings.projectTarget;const cur=v?S.standing:S.project;
@@ -99,7 +113,7 @@ function trackHtml(k){
     if(v){if(i===0)cls.push('z-zero');else if(S.settings.kopplung&&i<=SKEPSIS)cls.push('z-low')}
     else{cls.push(i<3?'z-a':i<6?'z-k':'z-s');if(i===max)cls.push('goal')}
     const stone=!v&&S.settings.weekCap&&!projectLocked()&&S.weekStart&&['commit','play','event'].includes(S.phase)&&S.eventDone!==false&&i===weekCapAt()?`<span class="wstone" title="Wochenstein: weiter rückt die Vorstudie diese Woche nicht">▲</span>`:'';
-    const star=!v&&S.settings.kopplung&&MILESTONES.includes(i)?`<span class="ms ${S.milestones.includes(i)?'got':''}" title="Meilenstein: +1 Vertrauen">★</span>`:'';
+    const star=!v&&S.settings.kopplung&&MILESTONES.includes(i)?`<span class="ms ${S.milestones.includes(i)?'got':''}" title="Meilenstein: +1 Linie">★</span>`:'';
     return `<div class="cell ${cls.join(' ')}"><span class="cn">${i}</span>${star}${stone}${f===i&&f!==cur&&ok==null?'<span class="ring fc"></span>':''}${ok===i?'<span class="ring ok"></span>':''}${fl===i&&fl!==ok?'<span class="ring fail"></span>':''}${i===cur?pawnSVG(v?TEAL:OLIVE,22):''}</div>`}).join('');
   const now=Date.now();
   const deltas=UI.deltas.filter(d=>d.k===k&&now-d.t<2800).slice(-2).map(d=>`<span class="delta ${d.d>0?'up':'down'}" style="animation-delay:${-(now-d.t)}ms">${sgn(d.d)} ${esc(d.why)}</span>`).join('');
@@ -107,8 +121,8 @@ function trackHtml(k){
   if(pv&&ok!=null&&(ok!==f||(fl!=null&&fl!==f)))info=`<span class="okl" title="mit „${esc(pv.label)}“">damit: ${ok}${fl!=null?` <span class="fl">· scheitert: ${fl}</span>`:''}</span>`;
   else if(f!=null&&f!==cur)info=`<span class="fcl" title="Was am Wochenende passiert, wenn ab jetzt niemand mehr etwas tut">Wochenende: ${f}</span>`;
   else if(f!=null)info=`<span class="fcl" title="Prognose fürs Wochenende">Wochenende: hält</span>`;
-  const legend=v?`<span class="z-low-l">${S.settings.kopplung?`1–${SKEPSIS} Skepsis: Projekt-Wagnis −1`:''}</span><span>0 Übernahme</span>`:`<span>Anlauf · Kern · Abschluss</span>${S.settings.weekCap?`<span>▲ Wochenstein: höchstens +${S.settings.weekCap} pro Woche</span>`:''}${S.settings.kopplung?'<span>★ Meilenstein +1 Vertrauen</span>':''}`;
-  return `<div class="track ${k}"><div class="tl">${glyph(k,22)}<b>${v?'Vertrauen':'Projekt · '+projectPhaseName()}</b><span class="num tv">${cur}${v?'':'/'+max}</span>${info}<span class="deltas">${deltas}</span></div><div class="cells">${cells}</div><div class="legend">${legend}</div></div>`;
+  const legend=v?`<span class="z-low-l">${S.settings.kopplung?`1–${SKEPSIS} Skepsis: Projekt-Wagnis −1`:''}</span><span>0 Übernahme</span>`:`<span>Anlauf · Kern · Abschluss</span>${S.settings.weekCap?`<span>▲ Wochenstein: höchstens +${S.settings.weekCap} pro Woche</span>`:''}${S.settings.kopplung?'<span>★ Meilenstein +1 Linie</span>':''}`;
+  return `<div class="track ${k}"><div class="tl">${glyph(k,22)}<b>${v?'Linie':'Projekt · '+projectPhaseName()}</b><span class="num tv">${cur}${v?'':'/'+max}</span>${info}<span class="deltas">${deltas}</span></div><div class="cells">${cells}</div><div class="legend">${legend}</div></div>`;
 }
 function renderTimer(){
   const el=$('timer'),nb=$('tnum'),hand=$('hand');if(!el)return;
@@ -121,18 +135,18 @@ function renderTimer(){
 // ---------- Karten ----------
 function fxList(o,isProj,e){
   const t=[];const f=(g,v,txt,title)=>t.push(`<span class="fx">${pill(g,v,title||txt)}${txt?` ${esc(txt)}`:''}</span>`);
-  if(o.resolve&&!isProj){f('ok','','erledigt');if(e&&e.type!=='Chance'&&!e.protected)t.push(`<span class="fx" title="Diesen Vertrauensverlust am Wochenende gibt es dann nicht">${pill('shield','')} verhindert ${pill('v',sgn(-penFor(e)))}</span>`)}
+  if(o.resolve&&!isProj){f('ok','','erledigt');if(e&&e.type!=='Chance'&&!e.protected)t.push(`<span class="fx" title="Diesen Verlust auf der Linie am Wochenende gibt es dann nicht">${pill('shield','')} verhindert ${pill('v',sgn(-penFor(e)))}</span>`)}
   if(o.project)f('p',sgn(o.project),'','Projekt');
-  if(o.standing)f('v',sgn(o.standing),'','Vertrauen');
+  if(o.standing)f('v',sgn(o.standing),'','Linie');
   if(o.chipsAll)f('chip','+'+o.chipsAll,'für alle','Chips');
   if(o.later)f('folge','W'+(S.round+o.later.delay),'„'+CARD(o.later.card).title+'“','Folgekarte');
-  if(o.nachbar)f('sued','+1','Schuld bei Süd');
+  if(o.nachbar)f('v',sgn(-(S.settings.suedPen||1)),'Hilfe von Süd, am Wochenende','Linie');
   if(o.noPair)f('lock','',P(o.noPair).name+' gebunden');
   if(o.endRound)f('moon','','danach fertig für die Woche');
   if(o.nextChips)f('next',sgn(o.nextChips),'Chip nächste Woche');
   if(o.pair)f('pair','','zählt als „zu zweit“');
-  if(o.escalateNow)f('boom','','eskaliert sofort','Hürde +1 und Vertrauen −'+(S.settings.escPen||1));
-  if(o.escalateNow)f('v',sgn(-(S.settings.escPen||1)),'','Vertrauen');
+  if(o.escalateNow)f('boom','','eskaliert sofort','Hürde +1 und Linie −'+(S.settings.escPen||1));
+  if(o.escalateNow)f('v',sgn(-(S.settings.escPen||1)),'','Linie');
   return t.length?`<span class="fxl">${t.join('')}</span>`:'';
 }
 function gameCard(e,o){
@@ -143,7 +157,7 @@ function gameCard(e,o){
     <div class="gc-title">${esc(e.title)}</div>
     ${o.big?'':`<div class="gc-text">${esc(fill(e.text))}</div>`}
     <div class="gc-to">${pf(to,'mini')}<span>an ${esc(to.name)}</span>${e.peeked?'<span class="tag" title="Flurfunk-Antenne hat sie angekündigt">angekündigt</span>':''}</div>
-    <div class="gc-foot">${e.type==='Chance'?'<span>verfällt am Wochenende</span>':e.protected?`<span class="fx">${pill('shield','','darf liegen bleiben')} darf liegen bleiben, wird aber doppelt schwerer</span>`:`<span>liegen lassen</span> ${pill('v',sgn(-pen),'Vertrauen am Wochenende')}`}</div>
+    <div class="gc-foot">${e.type==='Chance'?'<span>verfällt am Wochenende</span>':e.protected?`<span class="fx">${pill('shield','','darf liegen bleiben')} darf liegen bleiben, wird aber doppelt schwerer</span>`:`<span>liegen lassen</span> ${pill('v',sgn(-pen),'Linie am Wochenende')}`}</div>
   </div>`;
 }
 function renderTable(){
@@ -176,7 +190,7 @@ function renderStage(){
     const p=S.players[S.turn];el.style.setProperty('--pc',`var(${p.color})`);
     const n=S.open.filter(e=>e.type!=='Chance').length;const pen=basePen();
     el.innerHTML=`${whoHtml(p,'sagt an')}<div class="body">
-      ${zielBox()}${S.prio?`<div class="prompt narr">${SCENARIO.vorstand} will diese Woche vor allem: ${SIDE[S.prio]}.</div>`:''}
+      ${zielBox()}${S.prio?`<div class="prompt narr">Der Vorstand will diese Woche vor allem: ${SIDE[S.prio]}.</div>`:''}
       <div class="prompt">Worauf setzt du diese Woche? Leg deine Ansagekarte offen.</div>
       <div class="sides">
         <button class="side st" id="c-standing"><span class="kh">Ansagekarte</span><span class="big">Linie</span><span>${S.open.length} Karte${S.open.length===1?'':'n'} auf dem Tisch${n?` · ${n}× ${pill('v',sgn(-pen))} wenn sie liegen bleiben`:''}</span><span class="muted">bisher ${sideCount('standing')}${S.settings.stillstand&&!sideCount('standing')?` · ohne Linie: ${pill('v',sgn(-(S.prio==='standing'?2:1)))}`:''}</span></button>
@@ -197,7 +211,7 @@ function renderStage(){
       h+=`<div class="row"><button class="big primary" id="s-next">Zur Ansage</button>${first?`<span class="muted">${esc(P(first.to).name)} ist adressiert und sagt zuerst an.</span>`:''}</div>`;
     } else {
       h+=S.round===1?`<div class="dmbox"><div class="h">Spielleitung liest vor</div><div class="r">${esc(SCENARIO.intro)}</div>${szen().intro?`<div class="r" style="margin-top:6px"><b>${esc(szen().name)}.</b> ${esc(szen().intro)}</div><ul class="szr">${szen().regeln.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`:'';
-      if(S.settings.wochenziel){const z=zielFor(S.round);h+=`<div class="prompt">Gleich ruft ${esc(SCENARIO.vorstand)} an und gibt das Gruppenziel vor: Linie ${z.l} Karten, Projekt +${z.p}.</div>`}
+      if(S.settings.wochenziel){const z=zielFor(S.round);h+=`<div class="prompt">Gleich ruft der Vorstand an und gibt das Gruppenziel vor: Linie ${z.l} Karten, Projekt +${z.p}.</div>`}
       h+=`<div class="row" style="gap:18px"><div class="stack big">${cardBackSVG(70,'NO')}</div><div><div class="prompt">Woche ${S.round}: ${n} Ereignis${n>1?'se':''}${due?` und ${due} Folge${due>1?'n':''} von früher`:''}.</div><div class="muted">Zieh die Karten vom Stapel, lies sie vor, leg sie auf den Tisch.</div></div></div><div class="row"><button class="big primary" id="s-draw">Ziehen</button></div>`;
     }
   }
@@ -209,27 +223,25 @@ function renderStage(){
     h+=`<div class="prompt">Die Woche ist um. Was noch liegt, kommt jetzt auf die Rechnung.</div>
       ${rows||still.length?`<table class="rev">${rows}${still.join('')}</table>`:'<div class="prompt narr">Nichts liegt mehr auf dem Tisch.</div>'}
       ${S.open.filter(e=>e.type!=='Chance'&&!e.protected).map(e=>`<div class="prompt narr">„${esc(e.title)}“: ${esc(fill(e.esc))}</div>`).join('')}
-      ${fc?`<div class="muted">Danach: Vertrauen ${fc.v}, Projekt ${fc.p}.</div>`:''}
+      ${fc?`<div class="muted">Danach: Linie ${fc.v}, Projekt ${fc.p}.</div>`:''}
       <div class="row"><button class="big primary" id="s-next">Woche abrechnen</button></div>`;
   }
-  if(S.phase==='abrechnung'){
-    const w=S.week;const dv=S.standing-S.weekStart.v,dp=S.project-S.weekStart.p;
-    h+=`<div class="receipt"><div class="rh">Wochenabrechnung · Woche ${S.round}</div>
-      ${w.length?w.map(x=>`<div class="rl2">${pill(x.k,sgn(x.d))}<span>${esc(x.why)}</span></div>`).join(''):'<div class="rl2 muted">Keine Bewegung auf den Leisten.</div>'}
-      ${S.zielErgebnis?`<div class="rl2 zr"><b>Gruppenziel</b> <span class="${S.zielErgebnis.okL?'ok':'fail'}">Linie ${S.zielErgebnis.l}/${S.ziel.l} ${S.zielErgebnis.okL?'✓':'✗'}</span> · <span class="${S.zielErgebnis.okP?'ok':'fail'}">Projekt ${sgn(S.zielErgebnis.p)}/+${S.ziel.p} ${S.zielErgebnis.okP?'✓':'✗'}</span></div>`:''}
-      <div class="rsum"><span>${pill('v',`${S.weekStart.v} → ${S.standing}`)} ${dv?'('+sgn(dv)+')':''}</span><span>${pill('p',`${S.weekStart.p} → ${S.project}`)} ${dp?'('+sgn(dp)+')':''}</span></div></div>
-      <div class="muted">Jede Zeile ist eine Entscheidung oder eine Unterlassung dieser Woche.</div>
-      <div class="row"><button class="big primary" id="s-next">Zum Vorstands-Call</button></div>`;
-  }
   if(S.phase==='call'){
-    h+=`<div class="prompt narr">☎ ${SCENARIO.vorstand} ruft an.</div><textarea id="s-q" ${UI.call.done?'disabled':''}>${esc(UI.call.q)}</textarea>`;
-    if(!UI.call.done)h+=`<div class="row">${callers().map(p=>`<button class="big primary" data-ans="${p.key}" style="color:var(${p.color})">${esc(p.name)} antwortet${has(p,'folien')?' (+2)':''}</button>`).join('')}<span class="muted">Überzeugt ab ${callThreshold()} · oder Widerspruch:</span>${S.players.slice(1).map(p=>`<button data-obj="${p.key}" style="color:var(${p.color});font-weight:800">${esc(p.name)}</button>`).join('')}</div>`;
-    h+=`<div class="row"><button class="${UI.call.done?'big primary':'ghost'}" id="s-next">${UI.call.done?'Zur Reflexion':'Überspringen'}</button></div>`;
+    // Vor dem Wurf sichtbar: Was die Woche bringt, ab wann der Vorstand überzeugt ist, wie groß die Chance ist
+    const parts=callParts(),b=sumParts(parts),thr=callThreshold();
+    h+=`<div class="prompt narr">☎ Der Vorstand ruft an (${esc(SCENARIO.vorstand)}). Er bewertet eure Woche: Linie und Projekt.</div><textarea id="s-q" ${UI.call.done?'disabled':''}>${esc(UI.call.q)}</textarea>
+      <div class="callbox"><div class="cb-h">Überzeugt ab <b>${thr}</b> · Würfel ${two()?'2W6':'W6'} plus Boni aus der Woche</div>
+        <div class="cb-parts">${parts.length?parts.map(x=>`<span class="wt g">+${x.v} ${esc(x.l)}</span>`).join(''):'<span class="wt r">keine Boni: kein Gruppenziel erfüllt, Karten liegen geblieben</span>'}</div>
+        <div class="cb-out"><span class="bd up">${glyph('v',20)}<b>+1</b></span> Linie, wenn überzeugt · <span class="bd down">${glyph('v',20)}<b>−1</b></span> Linie, wenn nicht</div></div>`;
+    if(!UI.call.done)h+=`<div class="row">${callers().map(p=>{const bb=b+(has(p,'folien')?2:0);return `<button class="big primary" data-ans="${p.key}" style="color:var(${p.color})">${esc(p.name)} antwortet <small>${has(p,'folien')?'+2 Folien · ':''}${pct(pSuccess(thr,bb))}</small></button>`}).join('')}<span class="muted">oder offener Widerspruch (Linie −1, nächste Woche +1 Chip):</span>${S.players.slice(1).map(p=>`<button data-obj="${p.key}" style="color:var(${p.color});font-weight:800">${esc(p.name)}</button>`).join('')}</div>`;
+    else if(S.callErgebnis)h+=`<div class="result ${S.callErgebnis.ok?'ok':'fail'}">${S.callErgebnis.obj?'Widerspruch: Linie −1':S.callErgebnis.ok?`Überzeugt (${S.callErgebnis.total} gegen ${thr}): Linie +1`:`Nicht überzeugt (${S.callErgebnis.total} gegen ${thr})${S.settings.callFail?': Linie −1':''}`}</div>`;
+    h+=`<div class="row"><button class="${UI.call.done?'big primary':'ghost'}" id="s-next">${UI.call.done?'Zur Abrechnung':'Überspringen'}</button></div>`;
   }
+  if(S.phase==='abrechnung'){h+=abrechnungHtml()}
   if(S.phase==='reflection'){
     const twoL=lernCount()>1;
-    h+=`<div class="prompt narr">Pause im Fachgebiet. Chips bleiben liegen.</div><ol class="qs"><li>Welche Entscheidung war die schwerste, und wer hat sie getroffen?</li><li>Was wusste jemand, das die anderen nicht wussten? Hat er es gesagt?</li><li>Was machen wir nächste Woche anders?</li>${S.settings.eigenarten?'<li>Wo hat dir deine Eigenart geholfen, wo hat sie dir geschadet?</li>':''}</ol>
-      <div class="lernrow"><textarea class="lernkarte" id="r1" placeholder="Lernkarte: ein Satz">${esc(UI.refl?.[0]||'')}</textarea>${twoL?`<textarea class="lernkarte" id="r2" placeholder="Zweite Lernkarte (Sinnsucher:in)">${esc(UI.refl?.[1]||'')}</textarea>`:''}</div>
+    h+=`<div class="prompt narr">Pause im Fachgebiet. Sprecht über die Woche, aufgeschrieben wird nichts.</div><ol class="qs"><li>Welche Entscheidung war die schwerste, und wer hat sie getroffen?</li><li>Was wusste jemand, das die anderen nicht wussten? Hat er es gesagt?</li><li>Was machen wir nächste Woche anders?</li>${S.settings.eigenarten?'<li>Wo hat dir deine Eigenart geholfen, wo hat sie dir geschadet?</li>':''}</ol>
+      ${lastRound()?'':`<div class="opts"><b>${twoL?'Zwei Lernkarten':'Eine Lernkarte'}</b> fürs Team${twoL?' (Sinnsucher:in)':''}: +1 auf ein Wagnis oder 1 Chip sparen, je einmal.</div>`}
       <div class="row"><button class="big primary" id="s-refl">${lastRound()?'Spiel beenden':'Zurück ins Fachgebiet'}</button></div>`;
   }
   el.innerHTML=h+'</div>';
@@ -238,14 +250,33 @@ function renderStage(){
   el.querySelectorAll('[data-ans]').forEach(b=>b.addEventListener('click',()=>{UI.call.q=$('s-q').value;callAnswer(b.dataset.ans)}));
   el.querySelectorAll('[data-obj]').forEach(b=>b.addEventListener('click',()=>{UI.call.q=$('s-q').value;callObject(b.dataset.obj)}));
   $('s-q')?.addEventListener('input',e=>UI.call.q=e.target.value);
-  $('s-refl')?.addEventListener('click',()=>finishReflection([$('r1').value,$('r2')?.value||'']));
-  $('r1')?.addEventListener('input',e=>{UI.refl=UI.refl||['',''];UI.refl[0]=e.target.value});
-  $('r2')?.addEventListener('input',e=>{UI.refl=UI.refl||['',''];UI.refl[1]=e.target.value});
+  $('s-refl')?.addEventListener('click',()=>finishReflection());
 }
 // Kopf der Bühne: Portrait, Name, Ansage und die Chips dieser Woche, groß und in der Farbe der Person
 function whoHtml(p,was){
   return `<div class="who">${pf(p)}<div class="whon"><div class="kick"><span class="zlabel">Am Zug</span> ${was}</div><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)}${p.side?` · Ansage <span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]}</span>`:''}</div></div>
     <div class="whochips"><div class="kh">Chips diese Woche</div>${chipRow(p.chips,S.settings.chips,'big')}${p.erschoepfung?`<div class="kh">Erschöpfung ${exhaust(p)}</div>`:''}</div></div>`;
+}
+// Abrechnung: Der Vorstand bewertet die Woche. Je Leiste Start → Ende mit allen Bewegungen,
+// dazu das Gruppenziel als Soll/Ist mit verfehlt / erfüllt / übertroffen und was daraus folgte.
+function abrechnungHtml(){
+  const w=S.week,a=ampel();const dv=S.standing-S.weekStart.v,dp=S.project-S.weekStart.p;
+  const col=(k,name,from,to,d,am)=>{const rows=w.filter(x=>x.k===k);
+    return `<div class="ab-col sb-${am.c}"><div class="ab-h">${glyph(k,22)}<b>${name}</b><span class="ab-v num">${from} → ${to}</span><span class="bd ${d>0?'up':d<0?'down':''}"><b>${d?sgn(d):'±0'}</b></span></div>
+      <div class="ab-st">${am.t}</div>
+      ${rows.length?rows.map(x=>`<div class="ab-r"><span class="bd ${x.d>0?'up':'down'}"><b>${sgn(x.d)}</b></span><span>${esc(x.why)}</span></div>`).join(''):'<div class="ab-r muted">keine Bewegung</div>'}</div>`};
+  const z=S.zielErgebnis;
+  const zrow=(name,soll,ist,ok,plus,einheit)=>{const st=plus?['plus','übertroffen']:ok?['ok','erfüllt']:['fail','verfehlt'];
+    return `<tr><td><b>${name}</b></td><td class="num">${soll}</td><td class="num">${ist}</td><td><span class="zs zs-${st[0]}">${st[1]}</span></td><td>${plus?'+2 auf den Vorstands-Call':ok?'+1 auf den Vorstands-Call':'kein Bonus im Call'}</td></tr>`};
+  const ce=S.callErgebnis;const callTxt=!ce?'übersprungen':ce.obj?`${P(ce.who).name} hat widersprochen: Linie −1`:ce.ok?'überzeugt: Linie +1':`nicht überzeugt${S.settings.callFail?': Linie −1':''}`;
+  return `<div class="abr"><div class="rh">Der Vorstand bewertet Woche ${S.round}</div>
+    ${z?`<table class="ztab"><thead><tr><th>Gruppenziel</th><th>Soll</th><th>Ist</th><th>Ergebnis</th><th>Folge</th></tr></thead><tbody>
+      ${zrow('Linie',`${S.ziel.l} ${S.ziel.l===1?'Karte':'Karten'} vom Tisch`,z.l,z.okL,z.plusL)}
+      ${zrow('Projekt',`+${S.ziel.p} Felder`,sgn(z.p),z.okP,z.plusP)}
+      <tr><td><b>Vorstands-Call</b></td><td colspan="3">${callParts().map(x=>`+${x.v} ${esc(x.l)}`).join(' · ')||'keine Boni aus der Woche'}</td><td><span class="zs zs-${!ce||ce.obj||!ce.ok?'fail':'ok'}">${callTxt}</span></td></tr></tbody></table>`:''}
+    <div class="ab-cols">${col('v','Linie',S.weekStart.v,S.standing,dv,a.L)}${col('p','Projekt',S.weekStart.p,S.project,dp,a.P)}</div>
+    <div class="muted">Jede Zeile ist eine Entscheidung oder eine Unterlassung dieser Woche.</div></div>
+    <div class="row"><button class="big primary" id="s-next">Zur Reflexion</button></div>`;
 }
 function renderPlayerStage(p){
   let h=`${whoHtml(p,'Spielphase')}<div class="body">`;
@@ -274,7 +305,7 @@ function renderPlayerStage(p){
 function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&S.settings.begruendung&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});const t=sumParts(r),c=capExtra(r);if(c<t)r.push({v:c-t,l:`Deckel +${S.settings.bonusCap}`});return r}
 function extraBonus(p){return sumParts(extraParts(p))}
 // ---------- Wirkung auf einen Blick ----------
-// Netto gegenüber „nichts tun mit dieser Karte“: Eine erledigte Karte rettet ihren Vertrauensverlust am Wochenende.
+// Netto gegenüber „nichts tun mit dieser Karte“: Eine erledigte Karte rettet ihren Verlust auf der Linie am Wochenende.
 function wirkung(o,e){
   // gv/gp: was du gewinnst, lv/lp: was du dafür verlierst; v/p: netto
   const r={v:0,p:0,gv:0,gp:0,lv:0,lp:0,good:[],bad:[]};if(!o)return r;
@@ -283,7 +314,7 @@ function wirkung(o,e){
   add('v',o.standing||0);add('p',o.project||0);
   if(o.escalateNow){add('v',-(S.settings.escPen||1));r.bad.push('eskaliert sofort, Hürde +1')}
   if(o.later)r.bad.push(`Folgekarte kommt in W${S.round+o.later.delay}`);
-  if(o.nachbar)r.bad.push('Schuld bei Süd +1');
+  if(o.nachbar){add('v',-(S.settings.suedPen||1));r.bad.push('Hilfe von Süd: Der Vorstand hört davon')}
   if(o.noPair)r.bad.push(`${P(o.noPair).name} ist diese Woche gebunden`);
   if(o.nextChips<0)r.bad.push(`${o.nextChips} Chip nächste Woche`);if(o.nextChips>0)r.good.push(`+${o.nextChips} Chip nächste Woche`);
   if(o.endRound)r.bad.push('danach fertig für die Woche');
@@ -353,8 +384,8 @@ function options(p){
   // 5 · Eigenart-Aktion
   {const k=eigOf(p);const g=k&&EIG(k);
    if(k==='flurfunk')o.push({nr:5,id:'flurfunk',kind:'flurfunk',title:'Flurfunk',sub:'Eigenart · oberste Ereigniskarte ansehen',why:p.eigUsed?'Diese Woche schon gehört':'',cost:'kein Zug',gainH:'<span class="wt g">du weißt, was kommt</span>',lossH:`<span class="wpre">bleibt sie liegen</span>${bigD({v:-1,p:0})}<span class="wt r">extra</span>`,disabled:p.eigUsed});
-   else if(k==='ruhe'){const why=p.eigUsed?'Diese Woche schon eingesetzt':!S.open.some(e=>e.type!=='Chance')?'Keine Karte, die Vertrauen kosten würde':'';
-     o.push({nr:5,id:'ruhe',kind:'ruhe',title:'Die Ruhe selbst',sub:'Eigenart · eine Karte darf diese Woche liegen bleiben',why,cost:'kein Zug',gainH:'<span class="wt g">eine Karte kostet am Wochenende kein Vertrauen</span>',lossH:'<span class="wt r">sie wird doppelt schwerer</span>',disabled:!!why})}
+   else if(k==='ruhe'){const why=p.eigUsed?'Diese Woche schon eingesetzt':!S.open.some(e=>e.type!=='Chance')?'Keine Karte, die die Linie belasten würde':'';
+     o.push({nr:5,id:'ruhe',kind:'ruhe',title:'Die Ruhe selbst',sub:'Eigenart · eine Karte darf diese Woche liegen bleiben',why,cost:'kein Zug',gainH:'<span class="wt g">eine Karte kostet am Wochenende nichts auf der Linie</span>',lossH:'<span class="wt r">sie wird doppelt schwerer</span>',disabled:!!why})}
    else if(k==='delegier'){const why=p.eigUsed?'Diese Woche schon eingesetzt':c<1?'Keine Chips mehr':bauch?BAUCH:'';
      o.push({nr:5,id:'delegier',kind:'delegier',title:'Delegieren',sub:'Eigenart · einen Chip an jemand anderen geben',why,cost:`${chip(1)}, ist ein Zug`,gainH:'<span class="wt g">jemand anderes hat einen Zug mehr</span>',lossH:'<span class="wt r">dein Zug ist weg</span>',disabled:!!why})}
    else if(k==='bauch')o.push({nr:5,id:'eig',kind:'none',title:'Nachlegen',why:p.eigUsed?'Diese Woche schon nachgelegt':'Geht direkt nach einem misslungenen Wagnis: 1 Chip, Nachwurf mit denselben Boni',disabled:true,info:true});
@@ -391,7 +422,7 @@ function optRow(p,x,e,isProj){
     <div class="h-go"><button class="small ${wag?'':'primary'}" data-opt="${x.id}" ${avail?'':'disabled'}>Wählen</button></div></div>`;
 }
 function previewFor(p,x,e,isProj){
-  const hOk={resolve:!isProj&&x.resolve&&e?e.id:null,v:x.standing||0,p:isProj?(x.project||0):(x.project||0),side:p.side};
+  const hOk={resolve:!isProj&&x.resolve&&e?e.id:null,v:x.standing||0,p:isProj?(x.project||0):(x.project||0),side:p.side,sued:x.nachbar?(S.settings.suedPen||1)+(has(p,'netzwerk')?1:0):0};
   let hFail=null;
   if(x.roll){const f=x.roll.fail||{};hFail={resolve:null,v:(f.standing||0)-(f.escalateNow?(S.settings.escPen||1):0),p:f.project||0,side:p.side}}
   return {label:fill(x.label),ok:forecast(hOk),fail:hFail?forecast(hFail):null};
@@ -476,22 +507,22 @@ function renderLog(){
 function goalHint(p){
   if(p.key==='MA')return `${p.paired}× zu zweit${p.left?', gewechselt':''}`;
   if(p.key==='TP'){let s=0;for(let i=1;i<S.projectHist.length;i++)if(S.projectHist[i]===S.projectHist[i-1])s++;return s?`Projekt stand ${s}× still`:'nie stehen geblieben'}
-  if(p.key==='BL')return 'Vertrauensverlauf im Protokoll';return 'siehe Protokoll';
+  if(p.key==='BL')return 'Verlauf der Linie im Protokoll';return 'siehe Protokoll';
 }
 // Warum gewonnen oder verloren, in einem Satz, dazu die Schlussrechnung
 function endReason(){
-  const sr=S.log.filter(l=>/Schlussrechnung/.test(l.t)).map(l=>l.t.replace(/^Vertrauen sinkt auf \d+ \(Schlussrechnung: /,'').replace(/\)\.?$/,'')).join(', ');
-  const why=S.won?`Die Vorstudie ist fertig, und das Vertrauen steht bei ${S.standing} (Ziel: mindestens ${S.settings.winV}).`:
-    S.restructuring?'Das Vertrauen ist auf 0 gefallen: Der Vorstand hat übernommen.':
+  const sr=S.log.filter(l=>/Schlussrechnung/.test(l.t)).map(l=>l.t.replace(/^Linie sinkt auf \d+ \(Schlussrechnung: /,'').replace(/\)\.?$/,'')).join(', ');
+  const why=S.won?`Die Vorstudie ist fertig, und die Linie steht bei ${S.standing} (Ziel: mindestens ${S.settings.winV}).`:
+    S.restructuring?'Die Linie ist auf 0 gefallen: Der Vorstand hat eine kommissarische Leitung eingesetzt.':
     S.project<S.settings.projectTarget?`Die Vorstudie ist nicht fertig: Projekt ${S.project} von ${S.settings.projectTarget}.`:
-    `Die Vorstudie ist fertig, aber das Vertrauen steht nur bei ${S.standing} (Ziel: mindestens ${S.settings.winV}).`;
+    `Die Vorstudie ist fertig, aber die Linie steht nur bei ${S.standing} (Ziel: mindestens ${S.settings.winV}).`;
   return why+(sr?` Schlussrechnung: ${esc(sr)}.`:'');
 }
 function renderEnd(){
   const st=S.stats;
   return `<div class="who"><div><div class="nm" style="color:var(${S.won?'--good':'--crit'})">${S.won?'Teamziel erreicht':'Teamziel verfehlt'}</div><div class="rl">Nach Woche ${S.round}</div></div></div><div class="body">
     <div class="prompt">${endReason()}</div>
-    <div class="tiles"><div class="tile"><div class="v num">${S.project}/${S.settings.projectTarget}</div><div class="k">Projekt</div></div><div class="tile"><div class="v num">${S.standing}</div><div class="k">Vertrauen</div></div><div class="tile"><div class="v num">${st.sicher}</div><div class="k">sichere Wege</div></div><div class="tile"><div class="v num">${st.wagnis}</div><div class="k">Wagnisse</div></div><div class="tile"><div class="v num">${st.succ+st.fails?Math.round(100*st.succ/(st.succ+st.fails)):0}%</div><div class="k">Würfe ok</div></div><div class="tile"><div class="v num">${S.nachbarDebt}</div><div class="k">Schuld bei Süd</div></div><div class="tile"><div class="v num">${st.timeouts}</div><div class="k">Zeit abgelaufen</div></div></div>
+    <div class="tiles"><div class="tile"><div class="v num">${S.project}/${S.settings.projectTarget}</div><div class="k">Projekt</div></div><div class="tile"><div class="v num">${S.standing}</div><div class="k">Linie</div></div><div class="tile"><div class="v num">${st.sicher}</div><div class="k">sichere Wege</div></div><div class="tile"><div class="v num">${st.wagnis}</div><div class="k">Wagnisse</div></div><div class="tile"><div class="v num">${st.succ+st.fails?Math.round(100*st.succ/(st.succ+st.fails)):0}%</div><div class="k">Würfe ok</div></div><div class="tile"><div class="v num">${S.suedGesamt||0}</div><div class="k">Hilfe von Süd</div></div><div class="tile"><div class="v num">${st.timeouts}</div><div class="k">Zeit abgelaufen</div></div></div>
     <div class="prompt">Verdeckte Seiten auf den Tisch. Wer hat sein Ziel geschafft, wer hat es geopfert, wer hat geschwiegen?</div>
     <table class="rev">${S.players.map(p=>`<tr><td style="color:var(${p.color});font-weight:800;white-space:nowrap">${esc(p.name)}${S.settings.eigenarten&&EIG(p.eig)?`<div class="muted" style="font-weight:600">${esc(EIG(p.eig).name)}</div>`:''}</td><td>${esc(fill(p.goal))}<div class="muted">${esc(fill(p.info))}</div></td><td class="muted" style="white-space:nowrap">${goalHint(p)}</td></tr>`).join('')}</table>
     <div class="muted">Wo hast du etwas getan, weil es Punkte brachte, das du im echten Fachgebiet nie tun würdest?</div>
@@ -506,14 +537,14 @@ function settingsHtml(s){
     <label>Making-of-Kommentare<select id="s-mo"><option value="jeder" ${s.makingOf==='jeder'?'selected':''}>bei jedem Zug</option><option value="erst" ${s.makingOf==='erst'?'selected':''}>nur beim ersten Mal</option><option value="aus" ${s.makingOf==='aus'?'selected':''}>aus</option></select></label>
     <label>Chips pro Woche<input id="s-chips" type="number" min="1" max="6" value="${s.chips}"></label>
     <label>Wochen<input id="s-rounds" type="number" min="2" max="8" value="${s.rounds}"></label>
-    <label>Vertrauen Start<input id="s-standing" type="number" min="1" max="10" value="${s.standingStart}"></label>
-    <label>Vertrauen Max<input id="s-standingmax" type="number" min="5" max="15" value="${s.standingMax}"></label>
+    <label>Linie Start<input id="s-standing" type="number" min="1" max="10" value="${s.standingStart}"></label>
+    <label>Linie Max<input id="s-standingmax" type="number" min="5" max="15" value="${s.standingMax}"></label>
     <label>Projektziel<input id="s-project" type="number" min="3" max="15" value="${s.projectTarget}"></label>
     <label>Hürde min<input id="s-diffmin" type="number" min="2" max="12" value="${s.diffMin}"></label>
     <label>Hürde max<input id="s-diffmax" type="number" min="2" max="12" value="${s.diffMax}"></label>
     <label>Ereignisse pro Woche<input id="s-events" value="${esc(s.events)}" placeholder="3,4,4,5"></label>
     <label>Projekt-Hürden (Wagnis)<input id="s-pd" value="${esc(s.pd)}" placeholder="5,6,7"></label>
-    <label>Vertrauensverlust je liegengebliebener Karte<input id="s-escpen" type="number" min="1" max="3" value="${s.escPen}"></label>
+    <label>Linie-Verlust je liegengebliebener Karte<input id="s-escpen" type="number" min="1" max="3" value="${s.escPen}"></label>
     <label>Wagnis-Aufschlag<input id="s-wagplus" type="number" min="0" max="3" value="${s.wagnisPlus}"></label>
     <label>Bereitschaft-Hürde<input id="s-bereit" type="number" min="2" max="6" value="${s.bereit}"></label>
     <label>Helfer-Bonus (Wagnis)<input id="s-helpb" type="number" min="1" max="3" value="${s.helpB}"></label>
@@ -527,19 +558,20 @@ function settingsHtml(s){
     <label class="ck"><input id="s-begr" type="checkbox" ${s.begruendung?'checked':''}> Begründung als Häkchen (+1 aufs Wagnis, v3.3)</label>
     <label class="ck"><input id="s-stillstand" type="checkbox" ${s.stillstand?'checked':''}> Stillstand kostet</label>
     <label class="ck"><input id="s-prio" type="checkbox" ${s.prio?'checked':''}> Priorität der Woche</label>
-    <label class="ck"><input id="s-callfail" type="checkbox" ${s.callFail?'checked':''}> Call-Fehlschlag kostet Vertrauen</label>
+    <label class="ck"><input id="s-callfail" type="checkbox" ${s.callFail?'checked':''}> Call-Fehlschlag kostet die Linie 1</label>
     <label class="ck"><input id="s-critonce" type="checkbox" ${s.critOnce?'checked':''}> Glanzwurf nur 1× pro Woche</label>
     <label class="ck"><input id="s-turntimer" type="checkbox" ${s.turnTimer?'checked':''}> Zugtimer (Stoppuhr)</label>
     <label class="ck"><input id="s-wz" type="checkbox" ${s.wochenziel?'checked':''}> Gruppenziel je Woche</label>
     <label>Wochenziele Linie/Projekt<input id="s-ziele" value="${esc(s.ziele)}" placeholder="2/2,2/2,3/2,3/2"></label>
     <label>Bonus bei erreichtem Ziel<input id="s-zbonus" type="number" min="0" max="3" value="${s.zielBonus}"></label>
-    <label>Sieg ab Vertrauen<input id="s-winv" type="number" min="1" max="10" value="${s.winV}"></label>
+    <label>Sieg ab Linie<input id="s-winv" type="number" min="1" max="10" value="${s.winV}"></label>
     <label>Projektschub: Projekt +<input id="s-pushgain" type="number" min="1" max="4" value="${s.pushGain}"></label>
     <label>Projektschub ab Projekt<input id="s-pushfrom" type="number" min="0" max="8" value="${s.pushFrom}"></label>
     <label>Bonus-Deckel (Begründung, Hilfe, Lernkarte; 0 = aus)<input id="s-bonuscap" type="number" min="0" max="6" value="${s.bonusCap}"></label>
     <label>Wochenstein: Projekt höchstens + je Woche (0 = aus)<input id="s-weekcap" type="number" min="0" max="8" value="${s.weekCap}"></label>
     <label>Patzer<select id="s-patzer"><option value="fehl" ${s.patzer==='fehl'?'selected':''}>nur bei misslungenem Wurf, 1× pro Woche</option><option value="immer" ${s.patzer==='immer'?'selected':''}>jede 1</option></select></label>
-    <label>Schlussrechnung: Süd-Marker je −1 Vertrauen (0 = aus)<input id="s-suedende" type="number" min="0" max="5" value="${s.suedEnde}"></label>
+    <label>Hilfe von Süd kostet die Linie<input id="s-suedpen" type="number" min="0" max="3" value="${s.suedPen}"></label>
+    <label>Vorstands-Call gelingt ab<input id="s-calldiff" type="number" min="2" max="9" value="${s.callDiff}"></label>
     <label>Schlussrechnung: je Folgekarte nach Spielende<input id="s-folgeende" type="number" min="0" max="3" value="${s.folgeEnde}"></label>
     <label class="ck"><input id="s-bereitonce" type="checkbox" ${s.bereitOnce?'checked':''}> Bereitschaft 1× pro Woche fürs Team</label>
     <label class="ck"><input id="s-folgeeinmal" type="checkbox" ${s.folgeEinmal?'checked':''}> Jede Folgekarte nur einmal im Spiel</label></div>`;
@@ -549,13 +581,13 @@ function readSettings(){
   s.dice=g('s-dice').value;s.makingOf=g('s-mo').value;s.chips=+g('s-chips').value;s.rounds=+g('s-rounds').value;s.standingStart=+g('s-standing').value;s.standingMax=+g('s-standingmax').value;s.projectTarget=+g('s-project').value;
   s.diffMin=+g('s-diffmin').value;s.diffMax=+g('s-diffmax').value;s.turnSec=+g('s-turnsec').value;s.timeoutMode=g('s-timeout').value;s.turnTimer=g('s-turntimer').checked;s.eigenarten=g('s-eig').checked;s.kopplung=g('s-kopplung').checked;
   s.events=g('s-events').value||DEFAULT_SETTINGS.events;s.pd=g('s-pd').value||DEFAULT_SETTINGS.pd;s.escPen=+g('s-escpen').value||1;s.bereit=+g('s-bereit').value||5;s.helpB=+g('s-helpb').value||1;s.callFail=g('s-callfail').checked;s.critOnce=g('s-critonce').checked;s.wagnisPlus=+g('s-wagplus').value||0;s.puffer=g('s-puffer').checked;s.overtime=g('s-overtime').checked;s.zug=g('s-zug').value;s.begruendung=g('s-begr').checked;s.stillstand=g('s-stillstand').checked;s.prio=g('s-prio').checked;s.wochenziel=g('s-wz').checked;s.ziele=g('s-ziele').value||'2/2,2/2,3/2,3/2';s.zielBonus=+g('s-zbonus').value||0;if(g('s-szen'))s.szenario=g('s-szen').value;
-  s.winV=+g('s-winv').value||1;s.pushGain=+g('s-pushgain').value||1;s.pushFrom=+g('s-pushfrom').value||0;s.bonusCap=+g('s-bonuscap').value||0;s.weekCap=+g('s-weekcap').value||0;s.patzer=g('s-patzer').value;s.suedEnde=+g('s-suedende').value||0;s.folgeEnde=+g('s-folgeende').value||0;s.bereitOnce=g('s-bereitonce').checked;s.folgeEinmal=g('s-folgeeinmal').checked;return s;
+  s.winV=+g('s-winv').value||1;s.pushGain=+g('s-pushgain').value||1;s.pushFrom=+g('s-pushfrom').value||0;s.bonusCap=+g('s-bonuscap').value||0;s.weekCap=+g('s-weekcap').value||0;s.patzer=g('s-patzer').value;s.suedPen=+g('s-suedpen').value||0;s.callDiff=+g('s-calldiff').value||5;s.folgeEnde=+g('s-folgeende').value||0;s.bereitOnce=g('s-bereitonce').checked;s.folgeEinmal=g('s-folgeeinmal').checked;return s;
 }
 function bindDice(){$('s-dice')?.addEventListener('change',e=>{if(e.target.value==='2d6'){$('s-diffmin').value=7;$('s-diffmax').value=9}else{$('s-diffmin').value=4;$('s-diffmax').value=6}})}
 function simHtml(){return `<details><summary>Balancing: Auto-Sim</summary><div class="row" style="margin-top:8px"><label class="muted">Partien <input id="sim-n" type="number" value="500" min="10" max="5000" style="width:80px"></label>
   <select id="sim-strat">${Object.entries(SIM_STRATS).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="primary" id="btn-sim">Simulieren</button></div><div class="muted">Spielt ganze Partien mit denselben Regeln wie oben, vier Bots, eine Spielweise. Bots rechnen genauer als Menschen: Echte Runden gewinnen seltener.</div><div id="simres" class="tiles sim"></div></details>`}
 function bindSim(){$('btn-sim')?.addEventListener('click',()=>{const s=readSettings();const r=simulate(Math.max(10,Math.min(5000,+$('sim-n').value||500)),$('sim-strat').value,s);const pc=x=>Math.round(100*x/r.games)+'%';
-  $('simres').innerHTML=`<div class="tile"><div class="v">${pc(r.won)}</div><div class="k">Teamziel</div></div><div class="tile"><div class="v">${pc(r.projectReached)}</div><div class="k">Projekt voll</div></div><div class="tile"><div class="v">${pc(r.lostStanding)}</div><div class="k">Vertrauen 0</div></div><div class="tile"><div class="v num">${r.avgProject.toFixed(1)}</div><div class="k">Ø Projekt</div></div><div class="tile"><div class="v num">${r.avgStanding.toFixed(1)}</div><div class="k">Ø Vertrauen</div></div><div class="tile"><div class="v num">${r.avgDoneWeek?'W'+r.avgDoneWeek.toFixed(1):'–'}</div><div class="k">Vorstudie fertig in</div></div><div class="tile"><div class="v num">${(r.follow/r.games).toFixed(1)}</div><div class="k">Folgekarten/Partie</div></div><div class="tile"><div class="v num">${(r.rolls/r.games).toFixed(0)}</div><div class="k">Würfe/Partie</div></div><div class="tile"><div class="v">${Math.round(100*r.zielRate)}%</div><div class="k">Wochenziel erreicht</div></div>`})}
+  $('simres').innerHTML=`<div class="tile"><div class="v">${pc(r.won)}</div><div class="k">Teamziel</div></div><div class="tile"><div class="v">${pc(r.projectReached)}</div><div class="k">Projekt voll</div></div><div class="tile"><div class="v">${pc(r.lostStanding)}</div><div class="k">Linie 0</div></div><div class="tile"><div class="v num">${r.avgProject.toFixed(1)}</div><div class="k">Ø Projekt</div></div><div class="tile"><div class="v num">${r.avgStanding.toFixed(1)}</div><div class="k">Ø Linie</div></div><div class="tile"><div class="v num">${r.avgDoneWeek?'W'+r.avgDoneWeek.toFixed(1):'–'}</div><div class="k">Vorstudie fertig in</div></div><div class="tile"><div class="v num">${(r.follow/r.games).toFixed(1)}</div><div class="k">Folgekarten/Partie</div></div><div class="tile"><div class="v num">${(r.rolls/r.games).toFixed(0)}</div><div class="k">Würfe/Partie</div></div><div class="tile"><div class="v">${Math.round(100*r.zielRate)}%</div><div class="k">Wochenziel erreicht</div></div>`})}
 function eigOptions(sel){return EIGENARTEN.map(g=>`<option value="${g.key}" ${sel===g.key?'selected':''}>${g.nr} · ${g.name}</option>`).join('')}
 function eigPreview(k){const g=EIG(k);return `<div class="kcard eig small"><div class="kh">Eigenart · ${g.nr} · steckt dahinter: ${esc(g.staerke)}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>${g.preis?`<div class="kp">${pill('chip','')} Preise: ${esc(preisText(g))}</div>`:''}</div>`}
 // Zufällig aus dem Eigenart-Stapel. Ist die Eigenart schon vergeben: nochmal.

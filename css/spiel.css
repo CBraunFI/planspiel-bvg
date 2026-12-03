@@ -701,3 +701,40 @@ button.fold:hover .zlabel{transform:rotate(-1deg) translateY(-1px);box-shadow:3p
   .zc-loss::before,.h-loss::before{content:"Risiko";font-size:12px;font-weight:800;text-transform:uppercase;color:var(--crit);margin-right:4px}
 }
 .ritual{font-weight:800;font-size:14px;color:var(--narr);font-style:italic}
+
+/* ---------- Ampel: Linie und Projekt immer sichtbar ---------- */
+.sb{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 7px;border:2.5px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap;background:var(--paper-2)}
+.sb .sbk{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sb b{font-size:20px;font-weight:800;line-height:1}
+.sb i{font-style:normal;font-size:12.5px;font-weight:700}
+.sb-gruen{background:#dbe8cf;border-color:#2f6a2b}.sb-gruen i{color:#2f6a2b}
+.sb-gelb{background:#f6e3a4;border-color:#8a6a10}.sb-gelb i{color:#6e540c}
+.sb-rot{background:#f4c7ba;border-color:#9b2f18}.sb-rot i,.sb-rot b{color:#8f2410}
+.b-mini{gap:8px 14px}
+@media (max-width:1100px){.sb i{display:none}}
+
+/* ---------- Abrechnung und Vorstands-Call ---------- */
+.abr{display:grid;gap:14px;max-width:980px}
+.abr .rh{font-weight:800;font-size:22px}
+.ztab{border-collapse:separate;border-spacing:0;width:100%;background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;font-size:15px}
+.ztab th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:8px 12px;border-bottom:2px solid var(--ink)}
+.ztab td{padding:9px 12px;border-top:2px dashed var(--line)}
+.ztab tbody tr:first-child td{border-top:none}
+.zs{display:inline-block;font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px;border:2.5px solid}
+.zs-fail{background:#f4c7ba;border-color:#9b2f18;color:#8f2410}
+.zs-ok{background:#dbe8cf;border-color:#2f6a2b;color:#2f6a2b}
+.zs-plus{background:var(--mustard);border-color:var(--ink);color:var(--ink)}
+.ab-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.ab-cols{grid-template-columns:1fr}}
+.ab-col{border:2.5px solid;border-radius:10px;padding:10px 14px;display:grid;gap:4px;align-content:start;box-shadow:3px 3px 0 var(--ink)}
+.ab-h{display:flex;align-items:center;gap:8px}
+.ab-h b{font-size:18px}
+.ab-v{margin-left:auto;font-weight:800;font-size:20px}
+.ab-st{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.ab-r{display:flex;gap:10px;align-items:baseline;font-size:14.5px;border-top:1.5px dashed rgba(0,0,0,.18);padding-top:3px}
+.ab-r .bd{font-size:16px;min-width:34px}
+.callbox{border:2.5px solid var(--ink);border-radius:10px;background:var(--paper);padding:10px 14px;display:grid;gap:8px;max-width:760px}
+.cb-h{font-size:15px}.cb-h b{font-size:20px}
+.cb-parts{display:flex;flex-wrap:wrap;gap:6px}
+.cb-out{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+button.big small{font-size:13px;font-weight:700;opacity:.8}

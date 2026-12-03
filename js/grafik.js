@@ -97,7 +97,7 @@ const GLYPH={
   shield:`<path d="M10 2l6 2.5v5c0 4-3 7-6 8.5-3-1.5-6-4.5-6-8.5v-5z" fill="${BONE}" stroke="${INK}" stroke-width="1.4"/><path d="M7 10l2 2 4-4" fill="none" stroke="#3f7a3a" stroke-width="2" stroke-linecap="round"/>`,
 };
 const glyph=(k,s)=>`<svg viewBox="0 0 20 20" width="${s||16}" height="${s||16}" aria-hidden="true" class="gl">${GLYPH[k]||''}</svg>`;
-// Wirkungs-Plakette: Symbol plus Wert, z. B. Vertrauen −1
+// Wirkungs-Plakette: Symbol plus Wert, z. B. Linie −1
 const pill=(k,val,title,cls)=>`<span class="pill k-${k} ${cls||''}" title="${title||''}">${glyph(k)}${val!==''&&val!=null?`<b>${val}</b>`:''}</span>`;
 const sgn=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'±0';
 
