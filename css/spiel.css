@@ -642,3 +642,61 @@ button.fold:hover .zlabel{transform:rotate(-1deg) translateY(-1px);box-shadow:3p
 .bench .seat-t.active .tok{border-color:var(--paper-2)}
 @media (max-height:820px){.bench .seat-t{padding:4px 4px 3px}.bench .seat-t .pf{width:30px;height:34px}}
 @media (max-width:900px){.bench{display:flex;flex-wrap:wrap;padding:0 6px;margin-bottom:0}.bench .seat-t{border-radius:10px 10px 0 0;border:none}.bench .seat-t.active{border:none;margin-bottom:0}}
+
+/* ================= Zug-Menü: Gewinn und Risiko auf einen Blick =================
+   Jede Zeile: Was – Kostet – Gewinn (grün) – Risiko (rot). Große Zahlen auf den Leisten,
+   kleine Marken für Nebenwirkungen. Gesperrte Züge als schmale graue Zeile mit Grund. */
+.stage{container-type:inline-size}
+.zm{display:grid;gap:10px}
+.zm-h,.hl-h{display:grid;grid-template-columns:minmax(0,1.5fr) 84px minmax(0,1.25fr) minmax(0,1.25fr);gap:12px;padding:0 14px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
+.zm-h .g,.hl-h .g{color:var(--good)}.zm-h .r,.hl-h .r{color:var(--crit)}
+.optc.zm-row{display:grid;grid-template-columns:minmax(0,1.5fr) 84px minmax(0,1.25fr) minmax(0,1.25fr);gap:12px;align-items:stretch;padding:10px 14px}
+.optc.zm-row.sel{grid-column:auto}
+.zc-name{display:flex;gap:10px;align-items:center;min-width:0}
+.zc-name .noi{width:34px;flex:none}
+.zm-row .ot{font-size:18px}
+.zm-row .os{font-size:13px}
+.zc-cost{display:flex;align-items:center;font-weight:800;font-size:14px;white-space:nowrap}
+.zc-gain,.zc-loss,.h-gain,.h-loss{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:4px 8px;border-radius:8px;padding:6px 10px;min-height:44px}
+.zc-gain,.h-gain{background:#e4edd5;border:2px solid #b9cc9c}
+.zc-loss,.h-loss{background:#f6e0d6;border:2px solid #e3b6a6}
+.zc-sel{grid-column:1/-1;display:grid;gap:12px;margin-top:6px;padding-top:12px;border-top:2.5px dashed var(--line);cursor:default}
+.bd{display:inline-flex;align-items:center;gap:3px;font-size:22px;font-weight:800;line-height:1}
+.bd.up{color:var(--good)}.bd.down{color:var(--crit)}
+.bd0{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.bd0.ok{color:var(--good)}
+.wt{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.25;padding:1px 7px;border-radius:9px;border:2px solid;background:var(--paper-2)}
+.wt.g{border-color:#8fae6b;color:#2f5e2b}.wt.r{border-color:#d08f7a;color:#8f2f1b}
+.wh{width:100%;font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.wh b{font-size:15px;color:var(--ink);letter-spacing:0}
+.wpre{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+/* gesperrt: schmal, grau, mit Grund */
+.optc.zm-off{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:5px 14px;border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;background:transparent;box-shadow:none;cursor:default}
+.optc.zm-off .ot{font-size:15px;color:color-mix(in srgb,var(--ink) 50%,transparent)}
+.optc.zm-off .onr{width:18px;height:18px;font-size:11px}
+.optc.zm-off .why{font-size:13px;font-weight:700;color:var(--rust)}
+/* Ebene 2: Wege einer Karte */
+.readtxt summary{font-size:13px;font-weight:800;color:var(--ink-soft);padding:2px 0}
+.readtxt[open] summary{margin-bottom:6px}
+.orows.hl{display:grid;gap:10px}
+.hl-h{grid-template-columns:minmax(0,1.5fr) 74px minmax(0,1.2fr) minmax(0,1.2fr) 74px;padding:0 12px}
+.orow.hrow{display:grid;grid-template-columns:minmax(0,1.5fr) 74px minmax(0,1.2fr) minmax(0,1.2fr) 74px;gap:12px;align-items:stretch;padding:10px 12px;border-radius:10px;border-style:solid;border-top-width:2.5px;box-shadow:2px 3px 0 var(--ink)}
+.orow.hrow.wag{border-style:dashed}
+.orow.hrow:hover{transform:none;background:#fff8ea}
+.hrow .h-name{min-width:0;display:grid;gap:3px;align-content:center}
+.hrow .ol{font-size:17px}
+.hrow .ox{font-size:13px}
+.hrow .wl{font-size:12.5px}
+.hrow .h-cost{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:12px;color:var(--ink-soft);font-weight:600}
+.hrow .h-go{display:flex;align-items:center;justify-content:flex-end}
+.hrow .h-go button{grid-column:auto}
+.orow.hrow.dis .h-gain,.orow.hrow.dis .h-loss{filter:grayscale(1);opacity:.6}
+@container (max-width:760px){
+  .zm-h,.hl-h{display:none}
+  .optc.zm-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "g g" "l l"}
+  .zc-name{grid-area:n}.zc-cost{grid-area:c}.zc-gain{grid-area:g}.zc-loss{grid-area:l}
+  .orow.hrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "g g" "l l" "b b"}
+  .hrow .h-name{grid-area:n}.hrow .h-cost{grid-area:c}.hrow .h-gain{grid-area:g}.hrow .h-loss{grid-area:l}.hrow .h-go{grid-area:b}
+  .zc-gain::before,.h-gain::before{content:"Gewinn";font-size:12px;font-weight:800;text-transform:uppercase;color:var(--good);margin-right:4px}
+  .zc-loss::before,.h-loss::before{content:"Risiko";font-size:12px;font-weight:800;text-transform:uppercase;color:var(--crit);margin-right:4px}
+}

@@ -256,18 +256,65 @@ function renderPlayerStage(p){
     h+=`<div class="result fail">${lr.total} gegen ${lr.diff}: daneben</div><div class="prompt">Bauchmensch: nachlegen? Ein Chip, Nachwurf mit denselben Boni · Chance ${pct(pSuccess(lr.diff,lr.bonus))}</div><div class="acts"><button class="primary" id="s-reroll">Nachlegen</button><button id="s-keep">Dabei belassen</button></div>`;
     return h+'</div>';
   }
-  h+=`<div class="optlabel">Dein Zug: eine Handlung oder passen${has(p,'bauch')&&!p.rolled?' · Bauchmensch: Wenn du handelst, zuerst ein Wagnis':''}</div><div class="optgrid">`;
+  h+=`<div class="optlabel">Dein Zug: eine Handlung oder passen${has(p,'bauch')&&!p.rolled?' · Bauchmensch: Wenn du handelst, zuerst ein Wagnis':''}</div>
+    <div class="zm">
+    <div class="zm-h" aria-hidden="true"><span>Zug</span><span>Kostet</span><span class="g">Gewinn</span><span class="r">Risiko</span></div>`;
   for(const o of options(p)){
     const sel=UI.act&&UI.act.id===o.id;
-    h+=`<div class="optc ${o.cls||''} ${sel?'sel':''} ${o.disabled?'dis':''}" data-o="${o.id}" ${o.disabled?'':'tabindex="0" role="button"'}>
-      <div class="oh"><div style="display:flex;gap:10px;align-items:center;min-width:0">${o.icon?iconSVG(o.icon,44):''}<div><div class="ot"><span class="onr">${o.nr}</span>${esc(o.title)}</div><div class="os ${o.disabled&&o.why?'why':''}">${esc(fill(o.disabled&&o.why?o.why:o.sub||''))}</div></div></div><div class="oc nc">${o.disabled&&o.info?'':o.cost||''}</div></div>
-      ${(o.ok||o.fail)&&!o.disabled?`<div class="oe">${o.ok?`<span class="${o.neutral?'':'g'}">${o.ok}</span>`:''}${o.ok&&o.fail?' · ':''}${o.fail?`<span class="r">${esc(o.fail)}</span>`:''}</div>`:''}
-      ${sel?renderSel(p,o):''}</div>`;
+    if(o.disabled){h+=`<div class="optc zm-off dis" data-o="${o.id}"><span class="ot"><span class="onr">${o.nr}</span>${esc(o.title)}</span><span class="why">${esc(fill(o.why||''))}</span></div>`;continue}
+    h+=`<div class="optc zm-row ${o.cls||''} ${sel?'sel':''}" data-o="${o.id}" tabindex="0" role="button" aria-expanded="${sel}">
+      <div class="zc-name">${o.icon?iconSVG(o.icon,34):'<span class="noi"></span>'}<div><div class="ot"><span class="onr">${o.nr}</span>${esc(o.title)}</div>${o.sub?`<div class="os">${esc(fill(o.sub))}</div>`:''}</div></div>
+      <div class="zc-cost">${o.cost||''}</div>
+      <div class="zc-gain">${o.gainH||''}</div>
+      <div class="zc-loss">${o.lossH||''}</div>
+      ${sel?`<div class="zc-sel">${renderSel(p,o)}</div>`:''}</div>`;
   }
   return h+`</div></div>`;
 }
 function extraParts(p){const a=UI.act;if(!a)return [];const r=[];if(a.reason&&!has(p,'bauch'))r.push({v:1,l:'Begründung'});a.helpers.forEach(k=>r.push({v:helpVal(P(k),p),l:P(k).name}));if(a.lern&&canLern(p))r.push({v:1,l:'Lernkarte'});const t=sumParts(r),c=capExtra(r);if(c<t)r.push({v:c-t,l:`Deckel +${S.settings.bonusCap}`});return r}
 function extraBonus(p){return sumParts(extraParts(p))}
+// ---------- Wirkung auf einen Blick ----------
+// Netto gegenüber „nichts tun mit dieser Karte“: Eine erledigte Karte rettet ihren Vertrauensverlust am Wochenende.
+function wirkung(o,e){
+  // gv/gp: was du gewinnst, lv/lp: was du dafür verlierst; v/p: netto
+  const r={v:0,p:0,gv:0,gp:0,lv:0,lp:0,good:[],bad:[]};if(!o)return r;
+  const add=(k,n)=>{if(!n)return;r[k]+=n;r[(n>0?'g':'l')+k]+=n};
+  if(o.resolve&&e){if(e.type!=='Chance'&&!e.protected)add('v',penFor(e));r.good.push('Karte erledigt')}
+  add('v',o.standing||0);add('p',o.project||0);
+  if(o.escalateNow){add('v',-(S.settings.escPen||1));r.bad.push('eskaliert sofort, Hürde +1')}
+  if(o.later)r.bad.push(`Folgekarte kommt in W${S.round+o.later.delay}`);
+  if(o.nachbar)r.bad.push('Schuld bei Süd +1');
+  if(o.noPair)r.bad.push(`${P(o.noPair).name} ist diese Woche gebunden`);
+  if(o.nextChips<0)r.bad.push(`${o.nextChips} Chip nächste Woche`);if(o.nextChips>0)r.good.push(`+${o.nextChips} Chip nächste Woche`);
+  if(o.endRound)r.bad.push('danach fertig für die Woche');
+  if(o.chipsAll)r.good.push(`+${o.chipsAll} Chip für alle`);
+  if(o.pair)r.good.push('zählt als „zu zweit“');
+  return r;
+}
+// Große Zahlen auf den Leisten, nur was sich bewegt
+function bigD(r,leer){
+  const d=(k,n)=>`<span class="bd ${n>0?'up':'down'} k-${k}">${glyph(k,20)}<b>${n>0?'+':'−'}${Math.abs(n)}</b></span>`;
+  const t=(r.v?d('v',r.v):'')+(r.p?d('p',r.p):'');
+  return t||(leer?`<span class="bd0">${leer}</span>`:'');
+}
+const tags=(a,cls)=>a.map(x=>`<span class="wt ${cls}">${esc(x)}</span>`).join('');
+// Gewinn- und Risikospalte einer Handlung (auch für Wagnisse: Erfolg links, Fehlschlag rechts)
+function gainLoss(p,x,e,isProj,chance){
+  const ok=wirkung(isProj?{...x,resolve:false}:x,e);
+  let gain,loss;
+  if(x.roll){
+    const f=isProj?{}:(x.roll.fail||{});const w=wirkung(f,e);
+    if(!isProj&&!f.escalateNow)w.bad.unshift('Karte bleibt liegen');
+    w.bad.unshift('Chip weg');
+    gain=`<div class="wh">bei Erfolg <b>${pct(chance)}</b></div>${bigD({v:ok.gv,p:ok.gp})}${bigD({v:ok.lv,p:ok.lp})}${tags(ok.good,'g')}${tags(ok.bad,'r')}`;
+    loss=`<div class="wh">bei Fehlschlag <b>${pct(1-chance)}</b></div>${bigD(w)}${tags(w.bad,'r')}`;
+  } else {
+    const neg={v:ok.lv,p:ok.lp},pos={v:ok.gv,p:ok.gp};
+    gain=`${bigD(pos,'keine Punkte')}${tags(ok.good,'g')}`;
+    loss=(neg.v||neg.p||ok.bad.length)?`${bigD(neg)}${tags(ok.bad,'r')}`:'<span class="bd0 ok">kein Risiko</span>';
+  }
+  return {gain,loss};
+}
 // Das Zug-Menü: immer dieselben sieben Züge in derselben Reihenfolge wie auf der Spielhilfe.
 // Was gerade nicht geht, bleibt sichtbar, ausgegraut, mit dem Grund in einer Zeile (why).
 const ZUG=['','Karte bearbeiten','Projekt voranbringen','Bereitschaft','Fähigkeit','Eigenart','Zeit holen','Passen'];
@@ -280,41 +327,46 @@ function options(p){
     S.open.forEach(e=>{
       const cheapest=Math.min(...e.opts.map(x=>optCost(p,x,null,e).cost));
       const payable=c>0||e.opts.some(x=>x.payer&&x.payer!==p.key&&P(x.payer).chips>0);
-      o.push({nr:1,id:'ev:'+e.id,kind:'event',eventId:e.id,icon:e.icon,title:e.title,sub:`${e.type} · ${e.opts.length} Handlungen`,why:payable?'':'Keine Chips mehr',cost:`ab ${chip(cheapest)}`,ok:e.type!=='Chance'?`liegen lassen ${pill('v',sgn(-penFor(e)))}`:'verfällt sonst',neutral:true,cls:'t-'+e.type,disabled:!payable});
+      const ws=e.opts.map(x=>wirkung(x,e));const best={v:Math.max(...ws.map(w=>w.v)),p:Math.max(...ws.map(w=>w.p))};
+      const pen=e.type!=='Chance'&&!e.protected?penFor(e):0;
+      o.push({nr:1,id:'ev:'+e.id,kind:'event',eventId:e.id,icon:e.icon,title:e.title,sub:`${e.type} · ${e.opts.length} Wege`,why:payable?'':'Keine Chips mehr',cost:`ab ${chip(cheapest)}`,
+        gainH:`<span class="wpre">bis</span>${bigD({v:Math.max(0,best.v),p:Math.max(0,best.p)},'keine Punkte')}`,
+        lossH:pen?`<span class="wpre">liegt sie am Wochenende</span>${bigD({v:-pen,p:0})}`:`<span class="wt r">verfällt am Wochenende</span>`,cls:'t-'+e.type,disabled:!payable});
     });
   } else o.push({nr:1,id:'ev',kind:'none',title:ZUG[1],why:!L?'Nur mit Ansage Linie':'Keine Karte auf dem Tisch',disabled:true});
   // 2 · Projekt voranbringen
   {const stn=openStoerungen();
    const why=!Pj?'Nur mit Ansage Projekt':projectLocked()?'Die Vorstudie ist abgegeben':weekCapReached()?`Wochenstein erreicht: diese Woche nicht weiter als Feld ${weekCapAt()}`:c<1?'Keine Chips mehr':'';
-   o.push({nr:2,id:'proj',kind:'projectD',title:ZUG[2],sub:`${projectPhaseName()} · 4 Aktionskarten${S.project>=6?' · gründlich kostet jetzt 3 Chips':''}${stn?` · ${stn} offene Störung${stn>1?'en':''} bremsen das Wagnis`:''}`,why,cost:`ab ${chip(1)}`,ok:pill('p','+1'),cls:'t-Chance',icon:'paper',disabled:!!why})}
+   o.push({nr:2,id:'proj',kind:'projectD',title:ZUG[2],sub:`${projectPhaseName()} · 4 Wege${S.project>=6?' · gründlich kostet jetzt 3 Chips':''}${stn?` · ${stn} offene Störung${stn>1?'en':''} bremsen das Wagnis`:''}`,why,cost:`ab ${chip(1)}`,
+     gainH:bigD({v:0,p:has(p,'perfekt')?2:1}),lossH:'<span class="wt r">je nach Weg: Folgekarte, Süd-Schuld oder Wurf</span>',cls:'t-Chance',icon:'paper',disabled:!!why})}
   // 3 · Bereitschaft
   {const why=!L?'Nur mit Ansage Linie':S.open.length?'Erst, wenn keine Karte mehr auf dem Tisch liegt':!bereitOk()?'Diese Woche hat schon jemand Bereitschaft gehalten':c<1?'Keine Chips mehr':'';
-   o.push({nr:3,id:'bereit',kind:'bereit',title:ZUG[3],sub:'Tisch frei: die Linie am Laufen halten (Wagnis, einmal pro Woche fürs Team)',why,cost:chip(1),ok:`Wurf ≥ ${bereitDiff()}: ${pill('v','+1')}`,fail:'sonst nichts',disabled:!!why})}
+   o.push({nr:3,id:'bereit',kind:'bereit',title:ZUG[3],sub:'Tisch frei: die Linie am Laufen halten (Wagnis, einmal pro Woche fürs Team)',why,cost:chip(1),gainH:`<div class="wh">bei Erfolg <b>${pct(pSuccess(bereitDiff(),sumParts(wagBase(p,{type:'Bereit'}))))}</b></div>${bigD({v:1,p:0})}`,lossH:'<span class="wt r">Chip weg, sonst nichts</span>',disabled:!!why})}
   // 4 · Fähigkeit der Rolle
   if(p.abilityKey==='help'){const why=!L?'Nur mit Ansage Linie':p.helpUsed?'Diese Woche schon eingesetzt':!S.open.length?'Keine Karte auf dem Tisch':c<1?'Keine Chips mehr':bauch?BAUCH:'';
-    o.push({nr:4,id:'help',kind:'help',title:'Hilfe von außen',sub:'Fähigkeit · einmal pro Woche · ein Wagnis wird um 1 leichter',why,cost:chip(1),ok:'Wagnis-Hürde −1',disabled:!!why})}
+    o.push({nr:4,id:'help',kind:'help',title:'Hilfe von außen',sub:'Fähigkeit · einmal pro Woche · ein Wagnis wird um 1 leichter',why,cost:chip(1),gainH:'<span class="wt g">ein Wagnis auf dem Tisch wird um 1 leichter</span>',lossH:'<span class="bd0 ok">kein Risiko</span>',disabled:!!why})}
   if(p.abilityKey==='solve'){const why=p.abilityUsed?'Schon eingesetzt (einmal pro Spiel)':!L?'Nur mit Ansage Linie':!S.open.some(e=>e.type==='Störung')?'Keine Störung auf dem Tisch':c<2?'Braucht 2 Chips':bauch?BAUCH:'';
-    o.push({nr:4,id:'solve',kind:'solve',title:'Störung durchziehen',sub:'Fähigkeit · einmal pro Spiel · eine Störung weg, ohne Wurf und ohne Nebenwirkung',why,cost:chip(2),ok:`Störung weg ${pill('shield','+'+basePen())}`,disabled:!!why})}
+    o.push({nr:4,id:'solve',kind:'solve',title:'Störung durchziehen',sub:'Fähigkeit · einmal pro Spiel · eine Störung weg, ohne Wurf und ohne Nebenwirkung',why,cost:chip(2),gainH:`${bigD({v:basePen(),p:0})}<span class="wt g">Störung weg, ohne Wurf</span>`,lossH:'<span class="bd0 ok">kein Risiko</span>',disabled:!!why})}
   if(p.abilityKey==='push'){const why=p.abilityUsed?'Schon eingesetzt (einmal pro Spiel)':!Pj?'Nur mit Ansage Projekt':projectLocked()?'Die Vorstudie ist abgegeben':S.project<(S.settings.pushFrom||0)?`Erst ab Projekt ${S.settings.pushFrom}`:weekCapReached()?'Wochenstein erreicht':c<2?'Braucht 2 Chips':bauch?BAUCH:'';
-    o.push({nr:4,id:'push',kind:'push',title:'Projektschub',sub:`Fähigkeit · einmal pro Spiel · Projekt +${S.settings.pushGain||3} ohne Wurf`,why,cost:chip(2),ok:pill('p','+'+(S.settings.pushGain||3)),disabled:!!why})}
+    o.push({nr:4,id:'push',kind:'push',title:'Projektschub',sub:`Fähigkeit · einmal pro Spiel · Projekt +${S.settings.pushGain||3} ohne Wurf`,why,cost:chip(2),gainH:bigD({v:0,p:S.settings.pushGain||3}),lossH:'<span class="bd0 ok">kein Risiko</span>',disabled:!!why})}
   if(p.abilityKey==='standby')o.push({nr:4,id:'standby',kind:'none',title:'Störungsbereitschaft',why:'Wirkt von selbst: +2 auf deine Wagnisse bei Störungen',disabled:true,info:true});
   // 5 · Eigenart-Aktion
   {const k=eigOf(p);const g=k&&EIG(k);
-   if(k==='flurfunk')o.push({nr:5,id:'flurfunk',kind:'flurfunk',title:'Flurfunk',sub:'Eigenart · oberste Ereigniskarte ansehen',why:p.eigUsed?'Diese Woche schon gehört':'',cost:'kein Zug',ok:'Du weißt, was kommt',fail:'bleibt sie liegen: 1 Vertrauen extra',disabled:p.eigUsed});
+   if(k==='flurfunk')o.push({nr:5,id:'flurfunk',kind:'flurfunk',title:'Flurfunk',sub:'Eigenart · oberste Ereigniskarte ansehen',why:p.eigUsed?'Diese Woche schon gehört':'',cost:'kein Zug',gainH:'<span class="wt g">du weißt, was kommt</span>',lossH:`<span class="wpre">bleibt sie liegen</span>${bigD({v:-1,p:0})}<span class="wt r">extra</span>`,disabled:p.eigUsed});
    else if(k==='ruhe'){const why=p.eigUsed?'Diese Woche schon eingesetzt':!S.open.some(e=>e.type!=='Chance')?'Keine Karte, die Vertrauen kosten würde':'';
-     o.push({nr:5,id:'ruhe',kind:'ruhe',title:'Die Ruhe selbst',sub:'Eigenart · eine Karte darf diese Woche liegen bleiben',why,cost:'kein Zug',ok:'Kein Vertrauensverlust für diese Karte',fail:'sie wird doppelt schwerer',disabled:!!why})}
+     o.push({nr:5,id:'ruhe',kind:'ruhe',title:'Die Ruhe selbst',sub:'Eigenart · eine Karte darf diese Woche liegen bleiben',why,cost:'kein Zug',gainH:'<span class="wt g">eine Karte kostet am Wochenende kein Vertrauen</span>',lossH:'<span class="wt r">sie wird doppelt schwerer</span>',disabled:!!why})}
    else if(k==='delegier'){const why=p.eigUsed?'Diese Woche schon eingesetzt':c<1?'Keine Chips mehr':bauch?BAUCH:'';
-     o.push({nr:5,id:'delegier',kind:'delegier',title:'Delegieren',sub:'Eigenart · einen Chip an jemand anderen geben',why,cost:`${chip(1)}, ist ein Zug`,ok:'Jemand anderes hat einen Zug mehr',disabled:!!why})}
+     o.push({nr:5,id:'delegier',kind:'delegier',title:'Delegieren',sub:'Eigenart · einen Chip an jemand anderen geben',why,cost:`${chip(1)}, ist ein Zug`,gainH:'<span class="wt g">jemand anderes hat einen Zug mehr</span>',lossH:'<span class="wt r">dein Zug ist weg</span>',disabled:!!why})}
    else if(k==='bauch')o.push({nr:5,id:'eig',kind:'none',title:'Nachlegen',why:p.eigUsed?'Diese Woche schon nachgelegt':'Geht direkt nach einem misslungenen Wagnis: 1 Chip, Nachwurf mit denselben Boni',disabled:true,info:true});
    else o.push({nr:5,id:'eig',kind:'none',title:ZUG[5],why:g?`${g.name} wirkt über Boni, Mali und Preise, eine eigene Aktion gibt es nicht`:'Ohne Eigenarten gespielt',disabled:true,info:true});}
   // 6 · Zeit holen (kein Zug)
   {const ff=has(p,'feierabend');
    if(S.settings.puffer){const why=ff?'Feierabend ist heilig: Du nimmst nichts aus der Schale':S.puffer<1?'Die Puffer-Schale ist leer':'';
-     o.push({nr:6,id:'puffer',kind:'puffer',title:'Puffer nehmen',sub:`Gemeinsame Schale · ${S.puffer} Chip${S.puffer===1?'':'s'} drin`,why,cost:'kein Zug',ok:'+1 Chip für dich',disabled:!!why})}
+     o.push({nr:6,id:'puffer',kind:'puffer',title:'Puffer nehmen',sub:`Gemeinsame Schale · ${S.puffer} Chip${S.puffer===1?'':'s'} drin`,why,cost:'kein Zug',gainH:'<span class="wt g">+1 Chip für dich</span>',lossH:'<span class="wt r">fehlt dann den anderen</span>',disabled:!!why})}
    if(S.settings.overtime){const why=ff?'Feierabend ist heilig: keine Überstunden':p.overtimeUsed?'Diese Woche schon gemacht':c>0?'Erst, wenn du keine Chips mehr hast':'';
-     o.push({nr:6,id:'overtime',kind:'overtime',title:'Überstunden',sub:`Einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,why,cost:'kein Zug',ok:'+1 Chip jetzt',fail:'nächste Woche ein Chip weniger'+(p.erschoepfung>=2?', danach fällst du aus':''),disabled:!!why})}}
+     o.push({nr:6,id:'overtime',kind:'overtime',title:'Überstunden',sub:`Einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,why,cost:'kein Zug',gainH:'<span class="wt g">+1 Chip jetzt</span>',lossH:`<span class="wt r">−1 Chip nächste Woche</span><span class="wt r">Erschöpfung ${p.erschoepfung+1}/3${p.erschoepfung>=2?', dann fällst du aus':''}</span>`,disabled:!!why})}}
   // 7 · Passen: geht immer
-  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:c>0?`${chip(c)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',fail:c>0&&!S.settings.puffer?`${c} übrige${c===1?'r':''} Chip${c===1?'':'s'} ${c===1?'verfällt':'verfallen'} am Wochenende`:'',cls:'pass'});
+  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:'',gainH:c>0&&S.settings.puffer?'<span class="wt g">übrige Zeit wird Puffer fürs Team</span>':'<span class="bd0">nichts</span>',lossH:c>0&&!S.settings.puffer?`<span class="wt r">${c} Chip${c===1?'':'s'} ${c===1?'verfällt':'verfallen'}</span>`:'<span class="bd0 ok">kein Risiko</span>',cls:'pass'});
   return o;
 }
 function modRow(p,a,hasLern,extra){
@@ -327,15 +379,16 @@ function optRow(p,x,e,isProj){
   const a=UI.act;const c=optCost(p,x,a,e);const block=optBlock(p,x,isProj);const avail=!block&&c.payer.chips>=c.payerCost&&!(c.payer!==p&&c.payer.out);
   const wag=!!x.roll;const parts=wag?[...wagBase(p,e),...extraParts(p)]:[];const diff=e?wagDiff(e):projectDiff();const bonus=sumParts(parts);const ch=wag?pSuccess(diff,bonus):null;
   const toks=`<span class="ctoks">${Array.from({length:c.payerCost},()=>glyph('chip',18)).join('')}</span>`;
-  const costTxt=c.payer!==p?`${toks}<small>von ${esc(c.payer.name)}</small>`:`${toks}${c.helperPays?`<small>+1 von ${esc(c.helper.name)}</small>`:''}${c.notes.length?`<small class="pn">${esc(c.notes.join(', '))}</small>`:''}`;
-  const okFx=fxList(wag?{...x,roll:null}:x,isProj,e)||(isProj?'':fxList({resolve:true},false,e));
-  const failFx=wag?(Object.keys(x.roll.fail||{}).length?fxList(x.roll.fail,isProj,e):'<span class="fx">Chip weg, Karte bleibt</span>'):'';
-  const bonusTxt=parts.length?` <span class="calc" title="${esc(partsTxt(parts))}">${sgn(bonus)}</span>`:'';
-  return `<div class="orow ${isProj?'acard':''} ${wag?'wag':''} ${avail?'':'dis'}" data-prev="${x.id}" tabindex="-1">
-    <div class="om">${isProj?'<div class="kh">Aktionskarte · Projekt</div>':''}<div class="ol">${esc(fill(x.label))}${wag?` <span class="wtag">${dieSVG(5,16)} Wagnis</span>`:x.art&&ARTEN[x.art]?` <span class="atag a-${x.art}" title="Art der Handlung: Eigenarten und Szenario verschieben ihren Preis">${esc(ARTEN[x.art].l)}</span>`:''}</div><div class="ox">${esc(fill(x.text))}</div>
-      <div class="oce">${wag?`<div class="wl">${hurdleSVG(diff,24)} Wurf${bonusTxt} → <b>${pct(ch)}</b>${parts.length?` <span class="muted">(${esc(partsTxt(parts))})</span>`:''}</div><div>Erfolg: ${okFx}</div><div>Fehlschlag: ${failFx}</div>`:okFx}</div>
+  const costTxt=c.payer!==p?`${toks}<small>zahlt ${esc(c.payer.name)}</small>`:`${toks}${c.helperPays?`<small>+1 von ${esc(c.helper.name)}</small>`:''}${c.notes.length?`<small class="pn">${esc(c.notes.join(', '))}</small>`:''}`;
+  const gl=gainLoss(p,x,e,isProj,ch);
+  return `<div class="orow hrow ${wag?'wag':''} ${avail?'':'dis'}" data-prev="${x.id}" tabindex="-1">
+    <div class="h-name"><div class="ol">${esc(fill(x.label))}${wag?` <span class="wtag">${dieSVG(5,16)} Wagnis</span>`:x.art&&ARTEN[x.art]?` <span class="atag a-${x.art}" title="Art der Handlung: Eigenarten und Szenario verschieben ihren Preis">${esc(ARTEN[x.art].l)}</span>`:''}</div><div class="ox">${esc(fill(x.text))}</div>
+      ${wag?`<div class="wl">${hurdleSVG(diff,20)} Wurf ${sgn(bonus)}${parts.length?` <span class="muted">(${esc(partsTxt(parts))})</span>`:''}</div>`:''}
       ${block?`<div class="blk">${esc(block)}</div>`:''}</div>
-    <div class="ocost">${costTxt}</div><button class="small ${wag?'':'primary'}" data-opt="${x.id}" ${avail?'':'disabled'}>Wählen</button></div>`;
+    <div class="h-cost">${costTxt}</div>
+    <div class="h-gain">${gl.gain}</div>
+    <div class="h-loss">${gl.loss}</div>
+    <div class="h-go"><button class="small ${wag?'':'primary'}" data-opt="${x.id}" ${avail?'':'disabled'}>Wählen</button></div></div>`;
 }
 function previewFor(p,x,e,isProj){
   const hOk={resolve:!isProj&&x.resolve&&e?e.id:null,v:x.standing||0,p:isProj?(x.project||0):(x.project||0),side:p.side};
@@ -348,7 +401,7 @@ function renderSel(p,o){
   if(o.kind==='event'||o.kind==='projectD'){
     const e=o.kind==='event'?S.open.find(x=>x.id===o.eventId):null;
     const list=o.kind==='event'?e.opts:PROJECT_OPTS.map(x=>projOpt(p,x));
-    return `${e?dmBox(e):''}<div class="orows ${e?'':'proj'}">${list.map(x=>optRow(p,x,e,!e)).join('')}</div>${modRow(p,a,hasLern)}<div class="acts"><button class="ghost" id="o-cancel">Zurück</button></div>`;
+    return `${e?`<details class="readtxt"><summary>Vorlesetext der Karte</summary>${dmBox(e)}</details>`:''}<div class="orows hl"><div class="hl-h" aria-hidden="true"><span>${e?'Wege für diese Karte':'Wege fürs Projekt'}</span><span>Kostet</span><span class="g">Gewinn</span><span class="r">Risiko</span><span></span></div>${list.map(x=>optRow(p,x,e,!e)).join('')}</div>${modRow(p,a,hasLern)}<div class="acts"><button class="ghost" id="o-cancel">Zurück</button></div>`;
   }
   if(o.kind==='bereit'){
     const parts=wagBase(p,{type:'Bereit'});const bonus=sumParts(parts)+extraBonus(p);
@@ -374,7 +427,7 @@ function bindStage(p){
   $('s-reroll')?.addEventListener('click',()=>doAction(p,'reroll'));
   $('s-keep')?.addEventListener('click',()=>doAction(p,'keep'));
   el.querySelectorAll('.optc:not(.dis)').forEach(c=>{const go=e=>{
-    if(e.target.closest('.opts,.acts,.orows,.dmbox,.selcard,button,label,input'))return;
+    if(e.target.closest('.opts,.acts,.orows,.dmbox,.selcard,.zc-sel,details,button,label,input'))return;
     const o=options(p).find(x=>x.id===c.dataset.o);if(!o)return;
     if(o.kind==='flurfunk'){doAction(p,'eig');return}
     UI.act={id:o.id,kind:o.kind,eventId:o.eventId||null,reason:false,lern:false,helpers:[]};render();
