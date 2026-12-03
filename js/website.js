@@ -43,7 +43,7 @@ const KREIS=[
   {k:'Ansage',t:'Jede Person legt sich fest: Linie oder Projekt. Die Ansage gilt die ganze Runde. Nur wer auf derselben Seite steht, kann helfen.'},
   {k:'Spielphase',t:'Drei Chips Führungszeit pro Person. Karten bearbeiten, am Projekt arbeiten, helfen, Fähigkeiten einsetzen, Wagnisse würfeln.'},
   {k:'Eskalation',t:'Was liegen bleibt, wird schwerer und kostet Vertrauen. Chancen verfallen. Stillstand auf einer Seite kostet ebenfalls.'},
-  {k:'Abrechnung',t:'Die Spielleitung liest vor, was sich auf den Leisten bewegt hat und warum. Übrige Chips werden zum Puffer.'},
+  {k:'Abrechnung',t:'Die Spielleitung liest vor, was sich auf den Leisten bewegt hat und warum. Übrige Chips verfallen.'},
   {k:'Reflexion',t:'Kurz innehalten: Wer hat entschieden, was blieb liegen? Das Team schreibt eine Lernkarte, die in der nächsten Runde wirkt.'},
 ];
 

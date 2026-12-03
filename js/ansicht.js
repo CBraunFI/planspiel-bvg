@@ -215,7 +215,7 @@ function renderPlayerStage(p){
     const sel=UI.act&&UI.act.id===o.id;
     h+=`<div class="optc ${o.cls||''} ${sel?'sel':''} ${o.disabled?'dis':''}" data-o="${o.id}" ${o.disabled?'':'tabindex="0" role="button"'}>
       <div class="oh"><div style="display:flex;gap:10px;align-items:center;min-width:0">${o.icon?iconSVG(o.icon,44):''}<div><div class="ot"><span class="onr">${o.nr}</span>${esc(o.title)}</div><div class="os ${o.disabled&&o.why?'why':''}">${esc(fill(o.disabled&&o.why?o.why:o.sub||''))}</div></div></div><div class="oc nc">${o.disabled&&o.info?'':o.cost||''}</div></div>
-      ${o.ok&&!o.disabled?`<div class="oe"><span class="${o.neutral?'':'g'}">${o.ok}</span>${o.fail?` · <span class="r">${esc(o.fail)}</span>`:''}</div>`:''}
+      ${(o.ok||o.fail)&&!o.disabled?`<div class="oe">${o.ok?`<span class="${o.neutral?'':'g'}">${o.ok}</span>`:''}${o.ok&&o.fail?' · ':''}${o.fail?`<span class="r">${esc(o.fail)}</span>`:''}</div>`:''}
       ${sel?renderSel(p,o):''}</div>`;
   }
   return h+`</div></div>`;
@@ -268,7 +268,7 @@ function options(p){
    if(S.settings.overtime){const why=ff?'Feierabend ist heilig: keine Überstunden':p.overtimeUsed?'Diese Woche schon gemacht':c>0?'Erst, wenn du keine Chips mehr hast':'';
      o.push({nr:6,id:'overtime',kind:'overtime',title:'Überstunden',sub:`Einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,why,cost:'kein Zug',ok:'+1 Chip jetzt',fail:'nächste Woche ein Chip weniger'+(p.erschoepfung>=2?', danach fällst du aus':''),disabled:!!why})}}
   // 7 · Passen: geht immer
-  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:c>0?`${chip(c)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',cls:'pass'});
+  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:c>0?`${chip(c)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',fail:c>0&&!S.settings.puffer?`${c} übrige${c===1?'r':''} Chip${c===1?'':'s'} verfällt${c===1?'':'en'} am Wochenende`:'',cls:'pass'});
   return o;
 }
 function modRow(p,a,hasLern,extra){

@@ -301,8 +301,8 @@ const EIGENARTEN = [
    bonus:'Im Vorstands-Call darfst du statt der Bereichsleitung antworten, mit +2.',malus:'Bei Störungen sind deine Wagnisse −1. Im Leitstand helfen keine Folien.'},
   {key:'delegier',nr:7,name:'Delegier-Weltmeister:in',quote:'„Kannst du das mal eben übernehmen?“',staerke:'Führungsvermögen',aktiv:true,preis:{team:-1,selbst:1},
    bonus:'Du darfst einen Chip an jemanden weitergeben (1× pro Woche, ist ein Zug).',malus:'Selbst anpacken liegt dir nicht: Das kostet dich 1 Chip mehr.'},
-  {key:'feierabend',nr:8,name:'Feierabend ist heilig',quote:'„Um vier ist Schluss.“',staerke:'Besonnenheit',preis:{team:-1,gruendlich:1},
-   bonus:'Bleibt dir am Wochenende ein Chip übrig, nimmst du ihn mit in die nächste Woche.',malus:'Keine Überstunden, und aus dem Puffer nimmst du nichts.'},
+  {key:'feierabend',nr:8,name:'Feierabend ist heilig',quote:'„Um vier ist Schluss.“',staerke:'Besonnenheit',preis:{team:-1,gruendlich:1},wurf:{Team:1},
+   bonus:'Du schützt auch die Pausen deiner Leute: Bei Team-Karten sind deine Wagnisse +1.',malus:'Keine Überstunden: Um vier ist Schluss, auch wenn noch etwas liegt.'},
   {key:'sinn',nr:9,name:'Sinnsucher:in',quote:'„Aber wozu machen wir das eigentlich?“',staerke:'Sinnstiftung',preis:{gespraech:-1,dienstweg:1},wurf:{Störung:-1},
    bonus:'In der Reflexion schreibt ihr zwei Lernkarten statt einer.',malus:'Bei Störungen sind deine Wagnisse −1. Im Notfall ist keine Zeit für das Warum.'},
   {key:'hase',nr:10,name:'Alter Hase',quote:'„Hab ich alles schon gesehen.“',staerke:'Erfahrung',preis:{selbst:-1,extern:1},wurf:{Folge:2,Chance:-1},
@@ -357,7 +357,7 @@ const RULES_VERSION='v3.3';
 // Linie = so viele Karten vom Tisch (erledigt), Projekt = so viele Felder Fortschritt in dieser Woche.
 const DEFAULT_SETTINGS={dice:'d6',chips:3,standingStart:6,standingMax:10,projectTarget:8,rounds:4,diffMin:4,diffMax:6,eigenarten:true,turnTimer:false,turnSec:60,timeoutMode:'hard',
   events:'3,4,4,5',escPen:2,callFail:true,critOnce:true,helpB:2,bereit:5,pd:'5,6,7',wagnisPlus:1,
-  puffer:true,overtime:true,stillstand:true,prio:true,kopplung:true,makingOf:'jeder',
+  puffer:false,overtime:true,stillstand:true,prio:true,kopplung:true,makingOf:'jeder',
   wochenziel:true,ziele:'2/2,2/2,3/2,3/2',zielBonus:1,szenario:'standard',
   // v3.2 Balancing:
   // pushGain/pushFrom: Projektschub bringt +pushGain, erst ab Projektstand pushFrom

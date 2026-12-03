@@ -22,7 +22,7 @@ Dieselbe Regel liegt als A4-Blatt im Druckbogen (Bereich „Spielregel“) und a
 1. **Anruf und Ereignisse:** Prioritätswürfel (1–3 Linie, 4–6 Projekt). Gruppenziel auf die Zieltafel (Linie/Projekt: W1 2/2 · W2 2/2 · W3 3/2 · W4 3/2). Wochenstein 3 Felder vor die Projektfigur. 3 / 4 / 4 / 5 Ereignisse ziehen, dazu die Folgekarten der Woche.
 2. **Ansage:** reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt, offen. Gilt die ganze Woche. Nach Abgabe der Vorstudie sagen alle Linie an.
 3. **Spielphase:** reihum je ein Zug: eine Handlung oder passen. Wer passt, ist für die Woche fertig. Passen geht jederzeit. Die Spielphase endet, wenn alle gepasst haben.
-4. **Wochenende:** Jede offene Karte Vertrauen −2 (Priorität Linie −3, Szenario ggf. −1 extra) und Hürde +1. Chancen verfallen. Niemand am Projekt: Projekt −1 (Priorität Projekt −2). Niemand in der Linie: Vertrauen −1 (Priorität Linie −2). Priorität Projekt ohne Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +1. Je 2 übrige Chips: 1 Puffer-Chip (höchstens 2). Bereitschaftsfeld leeren.
+4. **Wochenende:** Jede offene Karte Vertrauen −2 (Priorität Linie −3, Szenario ggf. −1 extra) und Hürde +1. Chancen verfallen. Niemand am Projekt: Projekt −1 (Priorität Projekt −2). Niemand in der Linie: Vertrauen −1 (Priorität Linie −2). Priorität Projekt ohne Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +1. Übrige Chips verfallen. Bereitschaftsfeld leeren.
 5. **Abrechnung** vorlesen. 6. **Vorstands-Call:** W6 ab 4 Vertrauen +1, sonst −1; Widerspruch −1, nächste Woche +1 Chip. 7. **Reflexion:** Lernkarte.
 
 **Dein Zug: eine Handlung oder passen.** Immer dieselben sieben Züge, wie auf Spielhilfe und Bildschirm:
@@ -31,7 +31,7 @@ Dieselbe Regel liegt als A4-Blatt im Druckbogen (Bereich „Spielregel“) und a
 3. *Bereitschaft* (Linie, Tisch leer): 1 Chip, W6 ab 5: Vertrauen +1, einmal pro Woche fürs Team.
 4. *Fähigkeit* der Rolle (siehe Rollenkarte).
 5. *Eigenart-Aktion*: nur Flurfunk, Die Ruhe selbst, Delegieren und Bauchmensch (nachlegen).
-6. *Zeit holen* (kein Zug): Puffer-Chip nehmen; ohne Chips Überstunden (einmal pro Woche).
+6. *Zeit holen* (kein Zug): ohne Chips Überstunden (einmal pro Woche).
 7. *Passen*: geht immer, du bist für die Woche fertig.
 
 **Wagnis.** 1 Chip, W6 gegen die Hürde; Schwerpunkt +2, Rolle/Eigenart/Szenario je Kartentyp; Begründung +1, Helfer:in +2 (zahlt 1 Chip), Lernkarte +1, diese drei **zusammen höchstens +3**. Glanzwurf (6): Vertrauen +1, 1× pro Woche. Patzer (1 bei misslungenem Wurf): ein Ereignis mehr, 1× pro Woche. Höchstens eine Lernkarte pro Person und Woche.
@@ -81,7 +81,7 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder zieht sie verdec
 | 5 | **Die Ruhe selbst** „Abwarten und Tee trinken.“ | Eine Karte darf liegen bleiben, ohne Vertrauen zu kosten (1× pro Woche, kostet keinen Zug). | Diese Karte wird dafür doppelt schwerer: Hürde +2 statt +1. | Dienstweg −1 · Selbst anpacken +1 | Gelassenheit |
 | 6 | **Folienkönig:in** „Ich hab da mal was vorbereitet.“ | Im Vorstands-Call darfst du statt der Bereichsleitung antworten, mit +2. | Bei Störungen sind deine Wagnisse −1. Im Leitstand helfen keine Folien. | Dienstweg −1 · Selbst anpacken +1 | Begeisterung |
 | 7 | **Delegier-Weltmeister:in** „Kannst du das mal eben übernehmen?“ | Du darfst einen Chip an jemanden weitergeben (1× pro Woche, ist ein Zug). | Selbst anpacken liegt dir nicht: Das kostet dich 1 Chip mehr. | Abgeben −1 · Selbst anpacken +1 | Führungsvermögen |
-| 8 | **Feierabend ist heilig** „Um vier ist Schluss.“ | Bleibt dir am Wochenende ein Chip übrig, nimmst du ihn mit in die nächste Woche. | Keine Überstunden, und aus dem Puffer nimmst du nichts. | Abgeben −1 · Vollprogramm +1 | Besonnenheit |
+| 8 | **Feierabend ist heilig** „Um vier ist Schluss.“ | Du schützt auch die Pausen deiner Leute: Bei Team-Karten sind deine Wagnisse +1. | Keine Überstunden: Um vier ist Schluss, auch wenn noch etwas liegt. | Abgeben −1 · Vollprogramm +1 | Besonnenheit |
 | 9 | **Sinnsucher:in** „Aber wozu machen wir das eigentlich?“ | In der Reflexion schreibt ihr zwei Lernkarten statt einer. | Bei Störungen sind deine Wagnisse −1. Im Notfall ist keine Zeit für das Warum. | Gespräch −1 · Dienstweg +1 | Sinnstiftung |
 | 10 | **Alter Hase** „Hab ich alles schon gesehen.“ | Bei Folgekarten, den Rechnungen von früher, sind deine Wagnisse +2. | Lernkarten wirken bei dir nicht, und bei Chancen sind deine Wagnisse −1. „Haben wir immer so gemacht.“ | Selbst anpacken −1 · Hilfe holen +1 | Erfahrung |
 | 11 | **Zahlenmensch** „Haben Sie dafür eine Quelle?“ | Bei Politik-Karten sind deine Wagnisse +1. | Bei Team-Karten sind deine Wagnisse −2. Menschen sind keine Zellen. | Vollprogramm −1 · Gespräch +1 | Klarsicht |
@@ -110,7 +110,7 @@ Jede Person wählt zu Beginn eine Eigenart für ihre Figur oder zieht sie verdec
 - Je Person: Tableau, Rollenkarte, Eigenart-Karte, verdeckte Zielkarte, zwei Ansagekarten (Linie, Projekt), Erschöpfungsmarker mit drei Feldern
 - 4 Projekt-Aktionskarten (Gründlich, Schnell, Süd einbinden, Wagnis)
 - 25 Eigenart-Karten, zwei W6 und der Prioritätswürfel
-- Chips (Führungszeit), Puffer-Chips, Süd-Marker, Hürde-Plättchen +1 und −1, Plättchen Schloss, Teetasse, Ohr, Mond
+- Chips (Führungszeit), Süd-Marker, Hürde-Plättchen +1 und −1, Plättchen Schloss, Teetasse, Ohr, Mond
 - Blanko-Lernkarten, Abrechnungsblock, optional eine 60-Sekunden-Sanduhr
 
 ## Projektoptionen
@@ -893,7 +893,7 @@ Dieselben Texte erscheinen im Simulator als Making-of-Kommentare. Je Spielelemen
 
 Das Spiel soll sich anfühlen wie eine echte Führungswoche: zu viel auf dem Tisch, zu wenig Zeit, und ein Vorstand, der anruft. Gewinnen könnt ihr nur gemeinsam. Die Vorstudie muss fertig werden (Projekt 8), und am Ende muss der Vorstand euch noch vertrauen: Vertrauen mindestens 4, also nicht im roten Bereich. Gleichzeitig hat jede Rolle eine verdeckte Seite mit einem eigenen Ziel. Diese Reibung ist Absicht.
 
-*Am echten Tisch:* Jede Person bekommt ein Tableau mit Rollenkarte, Eigenart-Karte, verdeckter Zielkarte und drei Chips. In der Mitte liegt das Spielbrett: links die Wochenleiste, in der Mitte die Leisten für Vertrauen und Projekt, rechts Stapel, Süd-Feld und Puffer-Schale. Die Spielleitung hat den Ereignisstapel und das Spielleitungsheft.
+*Am echten Tisch:* Jede Person bekommt ein Tableau mit Rollenkarte, Eigenart-Karte, verdeckter Zielkarte und drei Chips. In der Mitte liegt das Spielbrett: links die Wochenleiste, in der Mitte die Leisten für Vertrauen und Projekt, rechts Stapel und Süd-Feld. Die Spielleitung hat den Ereignisstapel und das Spielleitungsheft.
 
 *Für die Spielleitung:* Lies das Szenario langsam vor. Woche 1 ist zum Ankommen, erklär lieber einmal zu viel.
 
@@ -1007,7 +1007,7 @@ Wenn eine Person ein Loch stopft, fehlt sie woanders. Das soll man nicht nur les
 
 ### Danach fertig für die Woche
 
-Manche Wege fressen den ganzen Tag. Übrige Chips darfst du nicht mehr nutzen, sie werden am Wochenende Puffer. Damit ist „gründlich“ teurer, als die Chips allein sagen.
+Manche Wege fressen den ganzen Tag. Übrige Chips darfst du nicht mehr nutzen, sie verfallen am Wochenende. Damit ist „gründlich“ teurer, als die Chips allein sagen.
 
 *Am echten Tisch:* Ansagekarte umdrehen, Mond-Seite nach oben.
 
@@ -1139,9 +1139,9 @@ Jede Eigenart verschiebt die Preise bestimmter Arten von Handlungen: Wer gern se
 
 ### Passen
 
-Passen ist eine echte Entscheidung, und sie geht jederzeit, auch als erster Zug. Früher musste jede Person erst einmal handeln, das brauchte Ausnahmen und war schwer zu erklären. Nichtstun hat ohnehin Folgen: Was liegen bleibt, kostet am Wochenende. Übrige Zeit geht nicht verloren, sie wird Puffer fürs Team.
+Passen ist eine echte Entscheidung, und sie geht jederzeit, auch als erster Zug. Früher musste jede Person erst einmal handeln, das brauchte Ausnahmen und war schwer zu erklären. Nichtstun hat ohnehin Folgen: Was liegen bleibt, kostet am Wochenende. Übrige Chips verfallen: Arbeitszeit lässt sich nicht in die nächste Woche mitnehmen.
 
-*Am echten Tisch:* Ansagekarte umdrehen, übrige Chips in die Mitte.
+*Am echten Tisch:* Ansagekarte umdrehen, übrige Chips zurück in den Vorrat.
 
 ### Zu lange gezögert
 

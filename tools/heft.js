@@ -72,7 +72,7 @@ Dieselbe Regel liegt als A4-Blatt im Druckbogen (Bereich „Spielregel“) und a
 1. **Anruf und Ereignisse:** Prioritätswürfel (1–3 Linie, 4–6 Projekt). Gruppenziel auf die Zieltafel (Linie/Projekt: ${ZIELE.map((z,i)=>`W${i+1} ${z}`).join(' · ')}). Wochenstein ${ST.weekCap} Felder vor die Projektfigur. ${EVC.join(' / ')} Ereignisse ziehen, dazu die Folgekarten der Woche.
 2. **Ansage:** reihum, beginnend bei der Person, an die die erste Karte adressiert ist: Linie oder Projekt, offen. Gilt die ganze Woche. Nach Abgabe der Vorstudie sagen alle Linie an.
 3. **Spielphase:** reihum je ein Zug: eine Handlung oder passen. Wer passt, ist für die Woche fertig. Passen geht jederzeit. Die Spielphase endet, wenn alle gepasst haben.
-4. **Wochenende:** Jede offene Karte Vertrauen −${PEN} (Priorität Linie −${PEN+1}, Szenario ggf. −1 extra) und Hürde +1. Chancen verfallen. Niemand am Projekt: Projekt −1 (Priorität Projekt −2). Niemand in der Linie: Vertrauen −1 (Priorität Linie −2). Priorität Projekt ohne Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +${ST.zielBonus}. Je 2 übrige Chips: 1 Puffer-Chip (höchstens 2). Bereitschaftsfeld leeren.
+4. **Wochenende:** Jede offene Karte Vertrauen −${PEN} (Priorität Linie −${PEN+1}, Szenario ggf. −1 extra) und Hürde +1. Chancen verfallen. Niemand am Projekt: Projekt −1 (Priorität Projekt −2). Niemand in der Linie: Vertrauen −1 (Priorität Linie −2). Priorität Projekt ohne Fortschritt: Vertrauen −1. Gruppenziel ganz erreicht: Vertrauen +${ST.zielBonus}. ${ST.puffer?'Je 2 übrige Chips: 1 Puffer-Chip (höchstens 2).':'Übrige Chips verfallen.'} Bereitschaftsfeld leeren.
 5. **Abrechnung** vorlesen. 6. **Vorstands-Call:** W6 ab 4 Vertrauen +1, sonst −1; Widerspruch −1, nächste Woche +1 Chip. 7. **Reflexion:** Lernkarte.
 
 **Dein Zug: eine Handlung oder passen.** Immer dieselben sieben Züge, wie auf Spielhilfe und Bildschirm:
@@ -81,7 +81,7 @@ Dieselbe Regel liegt als A4-Blatt im Druckbogen (Bereich „Spielregel“) und a
 3. *Bereitschaft* (Linie, Tisch leer): 1 Chip, W6 ab ${ST.bereit}: Vertrauen +1, einmal pro Woche fürs Team.
 4. *Fähigkeit* der Rolle (siehe Rollenkarte).
 5. *Eigenart-Aktion*: nur Flurfunk, Die Ruhe selbst, Delegieren und Bauchmensch (nachlegen).
-6. *Zeit holen* (kein Zug): Puffer-Chip nehmen; ohne Chips Überstunden (einmal pro Woche).
+6. *Zeit holen* (kein Zug): ${ST.puffer?'Puffer-Chip nehmen; ':''}ohne Chips Überstunden (einmal pro Woche).
 7. *Passen*: geht immer, du bist für die Woche fertig.
 
 **Wagnis.** 1 Chip, W6 gegen die Hürde; Schwerpunkt +2, Rolle/Eigenart/Szenario je Kartentyp; Begründung +1, Helfer:in +2 (zahlt 1 Chip), Lernkarte +1, diese drei **zusammen höchstens +${ST.bonusCap}**. Glanzwurf (6): Vertrauen +1, 1× pro Woche. Patzer (1 bei misslungenem Wurf): ein Ereignis mehr, 1× pro Woche. Höchstens eine Lernkarte pro Person und Woche.
@@ -109,7 +109,7 @@ P(`## Spielmaterial der Brett- und Kartenfassung
 - Je Person: Tableau, Rollenkarte, Eigenart-Karte, verdeckte Zielkarte, zwei Ansagekarten (Linie, Projekt), Erschöpfungsmarker mit drei Feldern
 - ${D.PROJECT_OPTS.length} Projekt-Aktionskarten (${D.PROJECT_OPTS.map(o=>o.label).join(', ')})
 - ${D.EIGENARTEN.length} Eigenart-Karten, zwei W6 und der Prioritätswürfel
-- Chips (Führungszeit), Puffer-Chips, Süd-Marker, Hürde-Plättchen +1 und −1, Plättchen Schloss, Teetasse, Ohr, Mond
+- Chips (Führungszeit), ${ST.puffer?'Puffer-Chips, ':''}Süd-Marker, Hürde-Plättchen +1 und −1, Plättchen Schloss, Teetasse, Ohr, Mond
 - Blanko-Lernkarten, Abrechnungsblock, optional eine 60-Sekunden-Sanduhr
 `);
 

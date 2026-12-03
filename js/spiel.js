@@ -295,7 +295,7 @@ function beginTurn(){
 function advanceTurn(){const p=S.players[S.turn];if(p.endRound){p.passed=true;p.endRound=false}S.turn=(S.turn+1)%S.players.length;beginTurn()}
 // Ohne mögliche Handlung darf man auch ohne Zug fertig sagen (Projekt am Wochenstein oder abgegeben)
 const sideBlocked=p=>p.side==='project'&&(projectLocked()||weekCapReached());
-// Passen geht immer: Wer passt, ist für die Woche fertig, übrige Chips werden am Wochenende Puffer
+// Passen geht immer: Wer passt, ist für die Woche fertig, übrige Chips verfallen am Wochenende
 function passTurn(){const p=S.players[S.turn];p.passed=true;logAct(p.key,p.rolled?'ist fertig für diese Woche.':'passt diese Woche.');MO.note('fertig',{p,left:p.chips});stopTurnTimer();advanceTurn();render()}
 function turnTimeout(){
   const p=S.players[S.turn];S.stats.timeouts++;
@@ -456,8 +456,7 @@ function finishReflection(cards){
   S.projectHist.push(S.project);
   if(lastRound()){endGame();return}
   const notes={};
-  // Feierabend ist heilig: ein übriger Chip wandert mit
-  S.players.forEach(p=>{if(has(p,'feierabend')&&p.chips>0&&!p.out){p.chips--;p.extraChips++;logSys(`${p.name} nimmt einen übrigen Chip mit in die nächste Woche (Feierabend ist heilig).`);notes.feierabend=p.name}});
+  // Übrige Chips verfallen: Zeit lässt sich nicht aufheben (mit der Puffer-Regel werden je zwei zu einem Puffer-Chip)
   if(S.settings.puffer){const left=S.players.reduce((a,p)=>a+p.chips,0);const add=Math.min(2-S.puffer,Math.floor(left/2));if(add>0){S.puffer+=add;logSys(`${left} Chips blieben übrig: ${add} Puffer-Chip${add>1?'s':''} in die gemeinsame Schale (jetzt ${S.puffer}).`);flash(`Übrige Zeit wird Puffer: ${S.puffer} in der Schale.`,'good');notes.puffer=add}}
   S.round++;S.phase='event';S.eventDone=false;UI.focus=null;
   S.players.forEach(p=>{p.out=false;if(p.erschoepfung>=3){p.out=true;p.erschoepfung=0;logSys(`${p.name} ist erschöpft und fällt diese Woche aus.`);flash(`${p.name} fällt diese Woche aus: erschöpft.`,'bad',2000);notes.out=p.name}p.chips=p.out?0:Math.max(0,S.settings.chips+p.extraChips-p.debt-(S.restructuring?1:0));p.debt=0;p.extraChips=0;p.eigUsed=false;p.lernUsed=false;p.helpUsed=false;p.helpCount=0;p.passed=false;p.side=null;p.rolled=false;p.noPair=false;p.endRound=false;p.overtimeUsed=false});
