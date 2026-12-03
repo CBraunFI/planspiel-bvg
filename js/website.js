@@ -32,19 +32,21 @@ const BR=k=>BRANCHEN.find(s=>s.key===k)||BRANCHEN[0];
 const BAUSTEINE=[
   {icon:'twoq',titel:'Rollen',text:'Vier Personen übernehmen vier Funktionen: eine Leitung, zwei Teamleitungen mit unterschiedlichem Schwerpunkt, eine Person aus dem Team. Jede Rolle hat eine offene Seite mit einer Fähigkeit und eine verdeckte Seite mit einem eigenen Ziel und einer Information, die die anderen nicht haben.'},
   {icon:'scales',titel:'Linie und Projekt',text:'Das Tagesgeschäft muss laufen, und gleichzeitig soll ein Projekt fertig werden. Zwei Leisten auf dem Brett zeigen beides: wie der Vorstand die Linie sieht und den Projektfortschritt. Die Leisten hängen zusammen. Wer eine Seite vernachlässigt, zahlt auf der anderen.'},
-  {icon:'storm',titel:'Ereignisse und Störungen',text:'Jede Runde legt die Spielleitung neue Karten auf den Tisch: Störungen in der Linie, Konflikte im Team, Politik von oben, Chancen von außen. Jede Karte bietet zwei bis drei Wege. Keiner ist sauber. Der teure kostet Zeit, der billige hat Nebenwirkungen, das Wagnis entscheidet der Würfel.'},
+  {icon:'storm',titel:'Ereignisse und Störungen',text:'Jede Runde legt die Spielleitung neue Karten auf den Tisch: Störungen in der Linie, Konflikte im Team, Politik von oben, Chancen von außen. Jede Karte bietet drei Wege, immer in derselben Reihenfolge. Keiner ist umsonst: Der schnelle hat einen Haken, der gründliche kostet Zeit, beim Wagnis entscheidet der Würfel.'},
   {icon:'puzzle',titel:'Eigenarten',text:'Jede Person spielt mit einer Eigenart: einer Stärke, die zu weit geht. Wer nie Nein sagt, hilft besser und brennt schneller aus. Bonus und Malus kommen aus derselben Eigenschaft. In der Reflexion ist das die interessanteste Frage: Wo hat sie dir geholfen, wo geschadet?'},
-  {icon:'chart',titel:'Abrechnung am Rundenende',text:'Eine Runde steht für eine Woche, einen Monat oder ein Quartal, je nach Rhythmus Ihres Betriebs. Am Ende wird abgerechnet: Was blieb liegen und was kostet das? Wo stehen die Figuren? Welche Folgekarte kommt nächste Runde? Jede Bewegung hat einen sichtbaren Grund.'},
+  {icon:'chart',titel:'Abrechnung am Rundenende',text:'Eine Runde steht für eine Woche, einen Monat oder ein Quartal, je nach Rhythmus Ihres Betriebs. Am Ende ruft der Vorstand an und bewertet Linie und Projekt. Dann wird abgerechnet: Gruppenziel verfehlt, erfüllt oder übertroffen? Was blieb liegen und was kostet das? Jede Bewegung hat einen sichtbaren Grund.'},
 ];
 
+// Der Spielkreis (Regelstand v3.5): acht Schritte pro Runde. k = Name, c = Beschriftung im Kreis (\n = Zeilenumbruch)
 const KREIS=[
-  {k:'Priorität',t:'Die Leitung ruft an und sagt, was diese Runde zählt: Linie oder Projekt. Die Regeln verschieben sich ein wenig.'},
-  {k:'Ereignisse',t:'Neue Karten kommen auf den Tisch, jede an eine Person adressiert. Folgekarten aus früheren Runden werden umgedreht.'},
-  {k:'Ansage',t:'Jede Person legt sich fest: Linie oder Projekt. Die Ansage gilt die ganze Runde. Nur wer auf derselben Seite steht, kann helfen.'},
-  {k:'Spielphase',t:'Drei Chips Führungszeit pro Person. Karten bearbeiten, am Projekt arbeiten, helfen, Fähigkeiten einsetzen, Wagnisse würfeln.'},
-  {k:'Eskalation',t:'Was liegen bleibt, wird schwerer und kostet Punkte auf der Linie. Chancen verfallen. Stillstand auf einer Seite kostet ebenfalls.'},
-  {k:'Abrechnung',t:'Die Spielleitung liest vor, was sich auf den Leisten bewegt hat und warum. Übrige Chips verfallen.'},
-  {k:'Reflexion',t:'Kurz innehalten: Wer hat entschieden, was blieb liegen? Das Team schreibt eine Lernkarte, die in der nächsten Runde wirkt.'},
+  {k:'Anruf und Gruppenziel',c:'Anruf',t:'Der Vorstand ruft an und sagt, was diese Runde zählt: Linie oder Projekt. Dazu das Gruppenziel: so viele Karten vom Tisch, so viele Felder im Projekt.'},
+  {k:'Ereignisse',c:'Ereignisse',t:'Neue Karten kommen auf den Tisch, jede an eine Person adressiert. Folgekarten aus früheren Runden werden umgedreht.'},
+  {k:'Ansage',c:'Ansage',t:'Jede Person legt sich fest: Linie oder Projekt. Die Ansage gilt die ganze Runde. Nur wer auf derselben Seite steht, kann helfen.'},
+  {k:'Spielphase',c:'Spielphase',t:'Jede Person ist einmal dran und hat drei Chips Führungszeit. Jede Karte bietet drei Wege: schnell mit Haken, gründlich, oder das Wagnis mit dem Würfel. Wer handelt, sagt laut, warum.'},
+  {k:'Wochenende',c:'Wochenende',t:'Was liegen bleibt, kostet die Linie und wird schwerer. Hilfe von außen hat ihren Preis, Stillstand auf einer Seite auch. Übrige Chips verfallen.'},
+  {k:'Vorstands-Call',c:'Vorstands-\nCall',t:'Der Vorstand bewertet Linie und Projekt und stellt eine unbequeme Frage. Erst wird geantwortet, dann gewürfelt. Jedes erfüllte Gruppenziel macht es leichter zu überzeugen.'},
+  {k:'Abrechnung',c:'Abrechnung',t:'Soll und Ist: Gruppenziel verfehlt, erfüllt oder übertroffen. Dazu jede Bewegung auf den beiden Leisten mit ihrem Grund.'},
+  {k:'Reflexion',c:'Reflexion',t:'Kurz innehalten und darüber sprechen: Wer hat entschieden, wer wusste was, was machen wir anders? Dafür bekommt das Team eine Lernkarte für die nächste Runde.'},
 ];
 
 const LERNZIELE=[
@@ -54,11 +56,12 @@ const LERNZIELE=[
   {titel:'Nebenwirkungen und Spätfolgen sehen',text:'Der schnelle Weg bringt eine Folgekarte, die sichtbar auf der Rundenleiste liegt. Das Team sieht die Rechnung kommen und entscheidet, ob es sich vorbereitet oder verdrängt.'},
   {titel:'Eigene Muster erkennen',text:'Die Eigenart-Karten machen Verhaltensmuster spielbar: Perfektionismus, Delegieren, Bauchentscheidungen, „Feierabend ist heilig“. Jede ist eine Stärke, die zu weit geht.'},
   {titel:'Informationen teilen oder zurückhalten',text:'Jede Rolle weiß etwas, das die anderen nicht wissen. Ob und wann das auf den Tisch kommt, ist eine der stillen Entscheidungen des Spiels, und ein Thema für die Reflexion.'},
-  {titel:'Nach oben kommunizieren',text:'Jede Runde ruft die Leitung an und stellt eine unbequeme Frage. Wer begründet, bekommt einen Bonus. Wer eskaliert, zahlt dafür. Beides kennt man aus dem Alltag.'},
-  {titel:'Aus der Reflexion in die Handlung',text:'Lernkarten werden vom Team selbst geschrieben und wirken danach mechanisch. Lernen zahlt sich im Spiel aus, nicht erst im Nachgespräch.'},
+  {titel:'Nach oben kommunizieren',text:'Jede Runde ruft der Vorstand an und stellt eine unbequeme Frage. Eine gute Runde macht das Gespräch leichter. Wer offen widerspricht, kostet das Team etwas und gewinnt selbst Zeit. Beides kennt man aus dem Alltag.'},
+  {titel:'Aus der Reflexion in die Handlung',text:'Nach jeder Runde spricht das Team über die Runde und bekommt dafür eine Lernkarte, die danach mechanisch wirkt. Lernen zahlt sich im Spiel aus, nicht erst im Nachgespräch.'},
 ];
 
-const LERNKARTEN_BEISPIELE=['Erst fragen, wer was vorhat, dann ansagen.','Der schnelle Weg kostet nächste Woche.','Wer hilft, sagt es vorher.','Eine Störung liegen lassen ist auch eine Entscheidung.'];
+// Die Reflexionsfragen nach jeder Runde (wie im Simulator)
+const REFLEXION_FRAGEN=['Welche Entscheidung war die schwerste, und wer hat sie getroffen?','Was wusste jemand, das die anderen nicht wussten? Hat er es gesagt?','Was machen wir nächste Woche anders?','Wo hat dir deine Eigenart geholfen, wo hat sie dir geschadet?'];
 
 const ANPASSUNG=[
   {t:'Kick-off (halber Tag)',d:'Wir hören zu: Welche Situationen bringen Ihre Führungskräfte an die Grenze? Welche Störungen sind typisch, welches Projekt steht gerade an, in welchem Rhythmus wird abgerechnet?'},
@@ -69,10 +72,10 @@ const ANPASSUNG=[
 
 const SESSION=[
   {z:'0:00',t:'Ankommen und Szenario',d:'Die Spielleitung liest das Szenario vor. Rollen wählen, Eigenart wählen oder auswürfeln, Tableaus aufbauen.'},
-  {z:'0:30',t:'Runde 1 und 2',d:'Zwei Runden zum Ankommen. Die Spielleitung erklärt lieber einmal zu viel. Nach jeder Runde eine kurze Reflexion und eine Lernkarte.'},
+  {z:'0:30',t:'Runde 1 und 2',d:'Zwei Runden zum Ankommen. Die Spielleitung erklärt lieber einmal zu viel. Nach jeder Runde eine kurze Reflexion.'},
   {z:'1:45',t:'Pause',d:''},
   {z:'2:00',t:'Runde 3 und 4',d:'Der Druck steigt: mehr Karten, Folgekarten aus den ersten Runden, der Vorstand fragt schärfer. Dann die Endabrechnung.'},
-  {z:'3:15',t:'Reflexion und Transfer',d:'Was ist am Tisch passiert, und wo kennen wir das aus dem Alltag? Die Lernkarten des Teams als Brücke in die eigene Praxis.'},
+  {z:'3:15',t:'Reflexion und Transfer',d:'Was ist am Tisch passiert, und wo kennen wir das aus dem Alltag? Die Reflexionsfragen als Brücke in die eigene Praxis.'},
   {z:'4:00',t:'Ende',d:''},
 ];
 
@@ -86,14 +89,14 @@ function renderBausteine(){
 }
 
 function renderKreis(){
-  const n=KREIS.length,R=150,cx=200,cy=200;
+  const n=KREIS.length,R=158,cx=210,cy=210;
   const pts=KREIS.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return {x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),a}});
-  let svg=`<svg viewBox="0 0 400 400" role="img" aria-label="Spielkreis mit sieben Schritten">`;
+  let svg=`<svg viewBox="0 0 420 420" role="img" aria-label="Spielkreis mit ${n} Schritten">`;
   svg+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>`;
   // Pfeile zwischen den Schritten
   pts.forEach((p,i)=>{const q=pts[(i+1)%n];const am=(p.a+q.a)/2+(i===n-1?Math.PI:0);const mx=cx+R*Math.cos(am),my=cy+R*Math.sin(am);const dx=-Math.sin(am),dy=Math.cos(am);
     svg+=`<path d="M${mx-dx*6-dy*5} ${my-dy*6+dx*5} L${mx+dx*6} ${my+dy*6} L${mx-dx*6+dy*5} ${my-dy*6-dx*5}" fill="none" stroke="var(--ink-soft)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`});
-  pts.forEach((p,i)=>{svg+=`<g class="kreis-step" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="${p.x}" y="${p.y-4}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)">${i+1}</text><text x="${p.x}" y="${p.y+14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">${esc(KREIS[i].k)}</text></g>`});
+  pts.forEach((p,i)=>{svg+=`<g class="kreis-step" data-i="${i}"><circle cx="${p.x}" cy="${p.y}" r="42" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="${p.x}" y="${p.y-(String(KREIS[i].c||"").includes("\n")?8:4)}" text-anchor="middle" font-size="24" font-weight="700" fill="var(--accent)">${i+1}</text>${String(KREIS[i].c||KREIS[i].k).split("\n").map((t,k,a)=>`<text x="${p.x}" y="${p.y+(a.length>1?10+k*11:14)}" text-anchor="middle" font-size="${t.length>9?10:11.5}" font-weight="600" fill="var(--ink)">${esc(t)}</text>`).join("")}</g>`});
   svg+=`<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="13" fill="var(--ink-soft)">eine Runde</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Woche · Monat · Quartal</text></svg>`;
   $('loop-diagram').innerHTML=svg;
   $('loop-steps').innerHTML=KREIS.map((s,i)=>`<li><b>${esc(s.k)}</b><span>${esc(s.t)}</span></li>`).join('');
@@ -148,7 +151,7 @@ function renderSzenarien(){
 
 function renderLernen(){
   $('learn-grid').innerHTML=LERNZIELE.map((l,i)=>`<article class="learn"><div class="learn-n">${String(i+1).padStart(2,'0')}</div><h3>${esc(l.titel)}</h3><p>${esc(l.text)}</p></article>`).join('');
-  $('lernkarten').innerHTML=LERNKARTEN_BEISPIELE.map((t,i)=>`<div class="lernkarte rot${i%3}"><div class="kh">Lernkarte · Runde ${i+1}</div><div class="lk-text">${esc(t)}</div></div>`).join('');
+  $('lernkarten').innerHTML=REFLEXION_FRAGEN.map((t,i)=>`<div class="lernkarte rot${i%3}"><div class="kh">Reflexionsfrage ${i+1}</div><div class="lk-text">${esc(t)}</div></div>`).join('');
 }
 
 function renderSession(){
