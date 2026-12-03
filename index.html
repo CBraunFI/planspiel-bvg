@@ -14,13 +14,19 @@
 <body>
 <div class="grain"></div>
 <div class="app" id="app">
-  <div class="board" id="board"></div>
+  <header class="topbar" id="topbar"></header>
+  <section class="zone z-score board" id="board" aria-label="Punktestand"></section>
   <div class="mid">
-    <div class="card col table tl"><h2><span>Auf dem Tisch</span></h2><div class="scroll"><div id="evs" class="evs"></div></div></div>
-    <div class="card stage" id="stage"></div>
-    <div class="card col tr"><h2><span>Team</span></h2><div class="scroll"><div id="team" class="team"></div><div id="lk" class="lk"></div></div></div>
+    <section class="zone z-table" aria-labelledby="zt-h">
+      <div class="zhead"><span class="zlabel" id="zt-h">Auf dem Tisch</span><span class="zsub">offen für alle</span><span class="deck" id="deck"></span></div>
+      <div class="scroll"><div id="evs" class="evs"></div><div id="lk" class="lk"></div></div>
+    </section>
+    <section class="zone z-turn" aria-label="Am Zug">
+      <div class="bench" id="team"></div>
+      <div class="stage" id="stage"></div>
+    </section>
   </div>
-  <div class="logbox"><div id="log" class="log"></div></div>
+  <div class="logbox" id="logbox"><button class="logtog" id="logtog" aria-expanded="false">Protokoll</button><div id="log" class="log"></div></div>
 </div>
 <div id="flash" class="flash" hidden><div></div></div>
 <div id="mo" class="mo" hidden></div>

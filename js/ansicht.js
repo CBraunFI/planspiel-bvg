@@ -12,31 +12,59 @@ function render(){
   MO.flush();
 }
 
-// Spielbrett: Wochenleiste links, zwei Leisten in der Mitte, Material rechts
+// Punktestand: Woche und Phase, Gruppenziel, die beiden Leisten, Süd und Puffer. Werkzeuge stehen in der Kopfleiste darüber.
 function renderBoard(){
   const st=S.settings;
   const weeks=Array.from({length:st.rounds},(_,i)=>{const r=i+1;const sch=S.scheduled.filter(x=>x.round===r);
     const zr=S.settings.wochenziel?zielFor(r):null;
-    return `<div class="wk ${r===S.round?'cur':r<S.round?'past':''}"><div class="wn">W${r}</div>${zr?`<div class="wz" title="Gruppenziel: Linie ${zr.l} Karten, Projekt +${zr.p}">L${zr.l} · P+${zr.p}</div>`:''}${r===S.round&&S.prio?`<div class="wp" title="Priorität der Woche">☎ ${SIDE[S.prio]}</div>`:''}<div class="wf">${sch.map(x=>`<span class="mini-back" title="Folgekarte kommt in Woche ${r}: ${esc(CARD(x.card).title)}">${cardBackSVG(20,'!')}<i>${esc(CARD(x.card).title)}</i></span>`).join('')}</div></div>`}).join('');
-  const ph=PHASES.map(([k,l])=>`<span class="${S.phase===k?'on':''}">${l}</span>`).join('');
-  const sued=S.nachbarDebt?Array.from({length:S.nachbarDebt},()=>glyph('sued',20)).join(''):'<span class="muted">nichts</span>';
+    return `<div class="wk ${r===S.round?'cur':r<S.round?'past':''}"><div class="wn">W${r}</div>${zr?`<div class="wz" title="Gruppenziel: Linie ${zr.l} Karten, Projekt +${zr.p}">L${zr.l} · P+${zr.p}</div>`:''}${r===S.round&&S.prio?`<div class="wp" title="Priorität der Woche">☎ ${SIDE[S.prio]}</div>`:''}<div class="wf">${sch.map(x=>`<span class="mini-back" title="Folgekarte kommt in Woche ${r}: ${esc(CARD(x.card).title)}">${cardBackSVG(18,'!')}<i>${esc(CARD(x.card).title)}</i></span>`).join('')}</div></div>`}).join('');
+  const pi=PHASES.findIndex(x=>x[0]===S.phase);
+  const ph=PHASES.map(([k,l],i)=>`<span class="${i===pi?'on':i<pi?'done':''}">${l}</span>`).join('<i>›</i>');
+  const sued=S.nachbarDebt?Array.from({length:S.nachbarDebt},()=>glyph('sued',20)).join(''):'<span class="muted">keine</span>';
   const bowl=Array.from({length:2},(_,k)=>`<i class="tok puf ${k<S.puffer?'':'off'}"></i>`).join('');
-  $('board').innerHTML=`<div class="b-left"><div class="bh">Wochenleiste</div><div class="weeks">${weeks}</div></div>
-    <div class="b-tracks">${zielHtml()}${trackHtml('v')}${trackHtml('p')}</div>
-    <div class="b-right">
-      <div class="mat"><div class="stack" title="Ereignisstapel">${cardBackSVG(40,'NO')}<b class="num">${S.deck.length}</b></div><div class="ml">Stapel<br><span class="muted">Ablage ${S.discard.length}</span></div></div>
-      <div class="mat sued" title="Schuld bei Süd: Frau Brandt merkt sich jeden Gefallen"><div class="tokrow">${sued}</div><div class="ml">Süd</div></div>
-      ${st.puffer?`<div class="mat" title="Puffer: übrige Zeit des Teams"><div class="bowl">${bowl}</div><div class="ml">Puffer</div></div>`:''}
-      <div id="timer" class="clock"><i id="hand"></i><b id="tnum"></b></div>
-      <div class="tools"><div class="phases">${ph}</div><button class="small" id="btn-mo" title="Making-of-Kommentare">Making-of: ${{jeder:'jeder Zug',erst:'1. Mal',aus:'aus'}[st.makingOf]||'aus'}</button><button class="small" id="btn-komp" title="Alle Making-of-Kommentare nachlesen">?</button><button class="small ed-btn" id="btn-ed" title="Gestaltung umschalten: Grunddesign oder BVG-Edition">${edLabel()}</button><button class="small" id="btn-regel" title="Die Spielregel auf zwei Seiten">Spielregel</button><button class="small" id="btn-druck" title="Druckvorlagen für Brett, Karten und Material ansehen">Druckvorlagen</button><button class="gear small" id="btn-gear" title="Einstellungen">⚙</button></div>
+  const clock=timed()&&st.turnTimer?`<div id="timer" class="clock"><i id="hand"></i><b id="tnum"></b></div>`:'';
+  $('board').innerHTML=`<div class="zhead"><span class="zlabel">Punktestand</span><span class="zsub">Woche ${S.round} von ${st.rounds}</span>
+      <span class="b-side"><span class="mat sued" title="Schuld bei Süd: Frau Brandt merkt sich jeden Gefallen"><span class="ml">Schuld bei Süd</span><span class="tokrow">${sued}</span></span>
+      ${st.puffer?`<span class="mat" title="Puffer: übrige Zeit des Teams"><span class="ml">Puffer</span><span class="bowl">${bowl}</span></span>`:''}${clock}</span></div>
+    <div class="b-grid">
+      <div class="b-weeks"><div class="weeks">${weeks}</div></div>
+      ${zielHtml()}
+      <div class="phases" aria-label="Ablauf der Woche">${ph}</div>
+      ${trackHtml('v')}${trackHtml('p')}
     </div>`;
-  $('btn-gear').addEventListener('click',showSettings);
-  $('btn-komp').addEventListener('click',()=>MO.kompendium());
-  $('btn-druck').addEventListener('click',()=>window.open('druckbogen.html','_blank'));
-  $('btn-regel').addEventListener('click',()=>window.open('druckbogen.html?nur=rg&rueck=0&marken=0','_blank'));
-  $('btn-ed').addEventListener('click',toggleEdition);
-  $('btn-mo').addEventListener('click',()=>{const m=['jeder','erst','aus'];S.settings.makingOf=m[(m.indexOf(S.settings.makingOf)+1)%3];setupSettings.makingOf=S.settings.makingOf;renderBoard()});
+  renderTop();
 }
+// Kopfleiste: nur Titel und Menüknopf. Die Werkzeuge (Making-of, Edition, Regel, Druck, Einstellungen)
+// liegen in einer Seitenleiste, die sich erst auf Klick öffnet, damit sie nie mit dem Spiel verwechselt werden.
+function renderTop(){
+  const st=S.settings;
+  $('topbar').innerHTML=`<div class="tb-title">Planspiel <span class="muted">· ${esc(SCENARIO.bereich)}</span></div>
+    <button class="menu-btn" id="btn-menu" aria-expanded="${!!UI.menuOpen}" aria-controls="menu" title="Menü: Werkzeuge der Spielleitung"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span> Menü</button>`;
+  let m=$('menu');
+  if(!m){m=document.createElement('div');m.id='menu';m.className='menu';m.setAttribute('role','dialog');m.setAttribute('aria-label','Werkzeuge der Spielleitung');document.body.appendChild(m);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.menuOpen)toggleMenu(false)})}
+  m.hidden=!UI.menuOpen;
+  m.innerHTML=`<div class="menu-shade" id="menu-shade"></div><aside class="menu-panel">
+    <div class="menu-h"><span>Werkzeuge der Spielleitung</span><button class="menu-x" id="menu-x" title="Schließen (Esc)">✕</button></div>
+    <div class="menu-sec"><div class="menu-k">Making-of-Kommentare</div>
+      <div class="menu-seg">${[['jeder','bei jedem Zug'],['erst','nur beim 1. Mal'],['aus','aus']].map(([k,l])=>`<button data-mo="${k}" class="${st.makingOf===k?'on':''}">${l}</button>`).join('')}</div>
+      <button class="menu-i" id="btn-komp">Alle Kommentare nachlesen</button></div>
+    <div class="menu-sec"><div class="menu-k">Gestaltung</div><button class="menu-i ed-btn" id="btn-ed">${edLabel()}</button></div>
+    <div class="menu-sec"><div class="menu-k">Material</div><button class="menu-i" id="btn-regel">Spielregel</button><button class="menu-i" id="btn-druck">Druckvorlagen</button></div>
+    <div class="menu-sec"><div class="menu-k">Spiel</div><button class="menu-i" id="btn-gear">Einstellungen, Regeln, Neustart</button></div>
+  </aside>`;
+  $('btn-menu').addEventListener('click',()=>toggleMenu());
+  $('menu-x').addEventListener('click',()=>toggleMenu(false));
+  $('menu-shade').addEventListener('click',()=>toggleMenu(false));
+  const shut=f=>()=>{toggleMenu(false);f()};
+  $('btn-gear').addEventListener('click',shut(showSettings));
+  $('btn-komp').addEventListener('click',shut(()=>MO.kompendium()));
+  $('btn-druck').addEventListener('click',shut(()=>window.open('druckbogen.html','_blank')));
+  $('btn-regel').addEventListener('click',shut(()=>window.open('druckbogen.html?nur=rg&rueck=0&marken=0','_blank')));
+  $('btn-ed').addEventListener('click',toggleEdition);
+  m.querySelectorAll('[data-mo]').forEach(b=>b.addEventListener('click',()=>{S.settings.makingOf=b.dataset.mo;setupSettings.makingOf=b.dataset.mo;renderTop()}));
+}
+function toggleMenu(open){UI.menuOpen=open===undefined?!UI.menuOpen:open;renderTop();if(UI.menuOpen)$('menu').querySelector('.menu-x')?.focus();else $('btn-menu')?.focus()}
 // Gruppenziel der Woche, gut sichtbar über den Leisten, mit Stand
 function zielHtml(){
   if(!S.settings.wochenziel||!S.ziel)return S.settings.wochenziel?`<div class="ziel pend"><b>Gruppenziel Woche ${S.round}</b><span>kommt mit dem Anruf beim Ziehen</span></div>`:'';
@@ -109,7 +137,8 @@ function gameCard(e,o){
 }
 function renderTable(){
   const el=$('evs');
-  if(!S.open.length){el.innerHTML='<div class="empty">Tisch frei.</div>';return}
+  $('deck').innerHTML=`<span class="stack" title="Ereignisstapel">${cardBackSVG(22,'NO')}</span><span>Stapel <b class="num">${S.deck.length}</b> · Ablage <b class="num">${S.discard.length}</b></span>`;
+  if(!S.open.length){el.innerHTML='<div class="empty">Tisch frei. Nichts liegt offen.</div>';return}
   const p=S.phase==='play'&&S.turn!==null?S.players[S.turn]:null;
   const picking=UI.act&&['help','solve','ruhe'].includes(UI.act.kind);
   const canPick=e=>picking?(UI.act.kind==='solve'?e.type==='Störung':UI.act.kind==='ruhe'?e.type!=='Chance':true):(p&&p.side==='standing'&&!S.waitReroll);
@@ -117,7 +146,7 @@ function renderTable(){
   el.innerHTML=S.open.map((e,i)=>gameCard(e,{cls:`${canPick(e)?'pick':''} ${sel===e.id?'sel':''} ${picking&&!canPick(e)?'dim':''} rot${i%3}`,pick:canPick(e)})).join('');
   el.querySelectorAll('.gcard.pick').forEach(c=>{const go=()=>{const id=+c.dataset.ev;if(picking)UI.act.eventId=id;else UI.act={id:'ev:'+id,kind:'event',eventId:id,reason:false,lern:false,helpers:[]};render()};c.addEventListener('click',go);c.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}})});
 }
-function dmBox(e){return `<div class="dmbox"><div class="h">Spielleitung liest vor</div><div class="r">${esc(fill(e.read||e.text))}</div>${e.qa?`<div class="q">Rückfragen: ${esc(fill(e.qa))}</div>`:''}</div>`}
+function dmBox(e,titel){return `<div class="dmbox ${titel?'t-'+e.type:''}">${titel?`<div class="dmt"><span class="dmty">${e.type}</span> ${esc(e.title)}</div>`:''}<div class="h">Spielleitung liest vor</div><div class="r">${esc(fill(e.read||e.text))}</div>${e.qa?`<div class="q">Rückfragen: ${esc(fill(e.qa))}</div>`:''}</div>`}
 function eigCard(p,small){
   const g=EIG(p.eig);if(!g||!S.settings.eigenarten)return '';
   return `<div class="kcard eig ${small?'small':''}"><div class="kh">Eigenart · ${g.nr}</div><div class="kt">${esc(g.name)}</div><div class="kq">${esc(g.quote)}</div><div class="kb">${pill('ok','')} ${esc(g.bonus)}</div><div class="km">${pill('boom','')} ${esc(g.malus)}</div>${g.preis?`<div class="kp">${pill('chip','')} Preise: ${esc(preisText(g))}</div>`:''}${p.eigUsed&&g.aktiv?'<div class="used">diese Woche genutzt</div>':''}</div>`;
@@ -128,13 +157,14 @@ function exhaust(p){return `<span class="exh" title="Erschöpfung ${p.erschoepfu
 
 // ---------- Bühne ----------
 function renderStage(){
-  const el=$('stage');
+  const el=$('stage');UI.bodyScroll=el.querySelector('.body')?.scrollTop||0;
   if(S.over){el.style.setProperty('--pc','var(--ink)');el.innerHTML=renderEnd();return}
+  el.classList.remove('sl');
   if(S.phase==='play'&&S.turn!==null){const p=S.players[S.turn];el.style.setProperty('--pc',`var(${p.color})`);el.innerHTML=renderPlayerStage(p);bindStage(p);return}
   if(S.phase==='commit'&&S.turn!==null){
     const p=S.players[S.turn];el.style.setProperty('--pc',`var(${p.color})`);
     const n=S.open.filter(e=>e.type!=='Chance').length;const pen=basePen();
-    el.innerHTML=`<div class="who">${pf(p)}<div><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)} · Ansage</div></div>${chipRow(p.chips,S.settings.chips,'big')}</div><div class="body">
+    el.innerHTML=`${whoHtml(p,'sagt an')}<div class="body">
       ${zielBox()}${S.prio?`<div class="prompt narr">${SCENARIO.vorstand} will diese Woche vor allem: ${SIDE[S.prio]}.</div>`:''}
       <div class="prompt">Worauf setzt du diese Woche? Leg deine Ansagekarte offen.</div>
       <div class="sides">
@@ -146,12 +176,12 @@ function renderStage(){
     $('c-project').addEventListener('click',()=>chooseSide(p,'project'));
     return;
   }
-  el.style.setProperty('--pc','var(--ink)');
-  let h=`<div class="who"><div><div class="nm" style="font-size:32px">Spielleitung</div><div class="rl">${(PHASES.find(x=>x[0]===S.phase)||[0,''])[1]}</div></div></div><div class="body">`;
+  el.style.setProperty('--pc','var(--ink)');el.classList.add('sl');
+  let h=`<div class="who"><div><div class="kick">Spielleitung ist dran</div><div class="nm">${(PHASES.find(x=>x[0]===S.phase)||[0,''])[1]}</div></div></div><div class="body">`;
   if(S.phase==='event'){
     const n=eventsFor(S.round);const due=S.scheduled.filter(x=>x.round<=S.round).length;
     if(S.eventDone){
-      h+=zielBox()+`<div class="drawn">${S.open.map(e=>`<div class="drawrow">${gameCard(e,{cls:'flip'})}${dmBox(e)}</div>`).join('')}</div>`;
+      h+=zielBox()+`<div class="drawn">${S.open.map(e=>dmBox(e,true)).join('')}</div>`;
       const first=S.open.find(x=>x.id===UI.focus)||S.open[0];
       h+=`<div class="row"><button class="big primary" id="s-next">Zur Ansage</button>${first?`<span class="muted">${esc(P(first.to).name)} ist adressiert und sagt zuerst an.</span>`:''}</div>`;
     } else {
@@ -201,9 +231,14 @@ function renderStage(){
   $('r1')?.addEventListener('input',e=>{UI.refl=UI.refl||['',''];UI.refl[0]=e.target.value});
   $('r2')?.addEventListener('input',e=>{UI.refl=UI.refl||['',''];UI.refl[1]=e.target.value});
 }
+// Kopf der Bühne: Portrait, Name, Ansage und die Chips dieser Woche, groß und in der Farbe der Person
+function whoHtml(p,was){
+  return `<div class="who">${pf(p)}<div class="whon"><div class="kick">Am Zug · ${was}</div><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)}${p.side?` · Ansage <span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]}</span>`:''}</div></div>
+    <div class="whochips"><div class="kh">Chips diese Woche</div>${chipRow(p.chips,S.settings.chips,'big')}${p.erschoepfung?`<div class="kh">Erschöpfung ${exhaust(p)}</div>`:''}</div></div>`;
+}
 function renderPlayerStage(p){
-  let h=`<div class="who">${pf(p)}<div><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)} · setzt auf ${SIDE[p.side]||''}</div></div><span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]||''}</span>${exhaust(p)}${chipRow(p.chips,S.settings.chips,'big')}</div><div class="body">`;
-  h+=`<div class="tableau ${UI.act&&!UI.secretOpen?'compact':''}">${roleCard(p)}${eigCard(p)}${secretCard(p)}</div>`;
+  let h=`${whoHtml(p,'Spielphase')}<div class="body">`;
+  h+=`<div class="tabwrap"><div class="tableau ${UI.tabOpen||UI.secretOpen?'':'compact'}" aria-label="Karten von ${esc(p.name)}">${roleCard(p)}${eigCard(p)}${secretCard(p)}</div><button class="ghost small tabtog" id="s-tab" aria-expanded="${!!UI.tabOpen}">${UI.tabOpen?'Karten zuklappen':'Karten ganz lesen'}</button></div>`;
   if(UI.peek)h+=`<div class="opts"><b>Flurfunk:</b> ${esc(UI.peek)} <button class="ghost small" id="s-peek">ok</button></div>`;
   if(S.waitReroll){
     const lr=UI.lastRoll;
@@ -268,7 +303,7 @@ function options(p){
    if(S.settings.overtime){const why=ff?'Feierabend ist heilig: keine Überstunden':p.overtimeUsed?'Diese Woche schon gemacht':c>0?'Erst, wenn du keine Chips mehr hast':'';
      o.push({nr:6,id:'overtime',kind:'overtime',title:'Überstunden',sub:`Einen Chip aus der nächsten Woche holen · Erschöpfung ${p.erschoepfung}/3`,why,cost:'kein Zug',ok:'+1 Chip jetzt',fail:'nächste Woche ein Chip weniger'+(p.erschoepfung>=2?', danach fällst du aus':''),disabled:!!why})}}
   // 7 · Passen: geht immer
-  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:c>0?`${chip(c)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',fail:c>0&&!S.settings.puffer?`${c} übrige${c===1?'r':''} Chip${c===1?'':'s'} verfällt${c===1?'':'en'} am Wochenende`:'',cls:'pass'});
+  o.push({nr:7,id:'pass',kind:'pass',title:ZUG[7],sub:'Du bist für diese Woche fertig',cost:c>0?`${chip(c)} übrig`:'',ok:c>0&&S.settings.puffer?'Übrige Zeit wird Puffer fürs Team':'',fail:c>0&&!S.settings.puffer?`${c} übrige${c===1?'r':''} Chip${c===1?'':'s'} ${c===1?'verfällt':'verfallen'} am Wochenende`:'',cls:'pass'});
   return o;
 }
 function modRow(p,a,hasLern,extra){
@@ -302,7 +337,7 @@ function renderSel(p,o){
   if(o.kind==='event'||o.kind==='projectD'){
     const e=o.kind==='event'?S.open.find(x=>x.id===o.eventId):null;
     const list=o.kind==='event'?e.opts:PROJECT_OPTS.map(x=>projOpt(p,x));
-    return `${e?`<div class="selcard">${gameCard(e,{big:true})}${dmBox(e)}</div>`:''}<div class="orows ${e?'':'proj'}">${list.map(x=>optRow(p,x,e,!e)).join('')}</div>${modRow(p,a,hasLern)}<div class="acts"><button class="ghost" id="o-cancel">Zurück</button></div>`;
+    return `${e?dmBox(e):''}<div class="orows ${e?'':'proj'}">${list.map(x=>optRow(p,x,e,!e)).join('')}</div>${modRow(p,a,hasLern)}<div class="acts"><button class="ghost" id="o-cancel">Zurück</button></div>`;
   }
   if(o.kind==='bereit'){
     const parts=wagBase(p,{type:'Bereit'});const bonus=sumParts(parts)+extraBonus(p);
@@ -322,6 +357,7 @@ function renderSel(p,o){
 }
 function bindStage(p){
   const el=$('stage');
+  $('s-tab')?.addEventListener('click',()=>{UI.tabOpen=!UI.tabOpen;render()});
   $('s-secret')?.addEventListener('click',()=>{UI.secretOpen=!UI.secretOpen;if(UI.secretOpen)MO.note('verdeckt',{p});render()});
   $('s-peek')?.addEventListener('click',()=>{UI.peek=null;render()});
   $('s-reroll')?.addEventListener('click',()=>doAction(p,'reroll'));
@@ -333,6 +369,8 @@ function bindStage(p){
     UI.act={id:o.id,kind:o.kind,eventId:o.eventId||null,reason:false,lern:false,helpers:[]};render();
   };c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(e)}})});
   const a=UI.act;if(!a)return;
+  // Die geöffnete Karte nach oben holen, damit ihre Handlungen ohne Suchen zu sehen sind
+  {const sel=el.querySelector('.optc.sel'),body=el.querySelector('.body');if(sel&&body){if(UI.scrolledTo!==a.id){UI.scrolledTo=a.id;body.scrollTop=sel.offsetTop-body.offsetTop-8}else body.scrollTop=UI.bodyScroll}}
   // Vorschau auf dem Brett, solange eine Option unter dem Zeiger liegt
   el.querySelectorAll('[data-prev]').forEach(r=>{const show=()=>{const e=a.kind==='event'?S.open.find(x=>x.id===a.eventId):null;const list=e?e.opts:PROJECT_OPTS.map(x=>projOpt(p,x));const x=list.find(y=>y.id===r.dataset.prev);if(!x)return;UI.preview=previewFor(p,x,e,!e);renderBoard();renderTimer()};
     r.addEventListener('mouseenter',show);r.addEventListener('focusin',show);r.addEventListener('mouseleave',()=>{UI.preview=null;renderBoard();renderTimer()})});
@@ -353,16 +391,20 @@ function bindStage(p){
     else if(a.kind==='pass')passTurn();
   });
 }
+// Sitzreihe: alle vier Plätze über der Bühne, der Platz am Zug ist mit der Bühne verbunden
 function renderTeam(){
+  const cur=(S.phase==='play'||S.phase==='commit')?S.turn:null;
   $('team').innerHTML=S.players.map((p,i)=>{
-    const g=EIG(p.eig);const active=(S.phase==='play'||S.phase==='commit')&&S.turn===i;
-    return `<div class="tm ${active?'active':''} ${S.phase==='play'&&p.passed&&!active?'passed':''}" style="--pc:var(${p.color})" title="${esc(p.role)}">
-      ${pf(p)}<div class="r1"><span class="n">${esc(p.name)}</span><span class="rl">${esc(p.role)}</span></div>
-      <div class="r2">${p.side&&(S.phase==='commit'||S.phase==='play')?`<span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]}</span>`:''}${active?'<span class="tag">'+(S.phase==='commit'?'sagt an':'am Zug')+'</span>':S.phase==='play'&&p.passed?'<span class="tag">fertig</span>':''}${p.noPair?'<span class="tag">gebunden</span>':''}${p.out?'<span class="tag">erschöpft</span>':''}${p.left?'<span class="tag">gewechselt</span>':''}${exhaust(p)}${p.extraChips||p.debt?`<span>${sgn(p.extraChips-p.debt)} nächste Woche</span>`:''}${chipRow(p.chips,S.settings.chips)}</div>
-      ${S.settings.eigenarten&&g?`<div class="r3" title="${esc(g.bonus+' / '+g.malus)}"><b>${esc(g.name)}</b> ${esc(g.quote)}</div>`:''}</div>`}).join('');
+    const g=EIG(p.eig);const active=cur===i;
+    const st=active?(S.phase==='commit'?'sagt an':'am Zug'):S.phase==='play'&&p.passed?'fertig':p.out?'erschöpft':'';
+    return `<div class="seat-t ${active?'active':''} ${S.phase==='play'&&p.passed&&!active?'passed':''}" style="--pc:var(${p.color})" title="${esc(p.role)}${S.settings.eigenarten&&g?' · '+esc(g.name)+': '+esc(g.bonus+' / '+g.malus):''}">
+      ${pf(p)}<div class="st-b"><div class="st-n"><span class="n">${esc(p.name)}</span>${st?`<span class="tag">${st}</span>`:''}</div>
+      <div class="st-r">${p.side&&(S.phase==='commit'||S.phase==='play')?`<span class="sidetag ${p.side==='standing'?'st':'pr'}">${SIDE[p.side]}</span>`:`<span class="rl">${esc(p.role)}</span>`}${p.noPair?'<span class="tag">gebunden</span>':''}${p.left?'<span class="tag">gewechselt</span>':''}${p.extraChips||p.debt?`<span class="tag">${sgn(p.extraChips-p.debt)} nächste Woche</span>`:''}</div>
+      <div class="st-c">${chipRow(p.chips,S.settings.chips)}${p.erschoepfung?exhaust(p):''}</div></div></div>`}).join('');
   $('lk').innerHTML=S.lern.length?`<div class="lkh">Lernkarten</div>${S.lern.map(k=>`<span class="k ${k.used?'used':''}">${esc(k.text)}</span>`).join('')}`:'';
 }
 function renderLog(){
+  const t=$('logtog');if(t&&!t.dataset.b){t.dataset.b='1';t.addEventListener('click',()=>{const o=$('logbox').classList.toggle('open');t.setAttribute('aria-expanded',o);const l=$('log');l.scrollTop=l.scrollHeight})}
   const el=$('log');const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<40||!el.dataset.f;
   el.innerHTML=S.log.map(l=>`<div class="l ${l.k}">${l.h||esc(l.t)}</div>`).join('');el.dataset.f='1';if(atBottom)el.scrollTop=el.scrollHeight;
 }
@@ -512,7 +554,7 @@ function copyLog(btn){
 }
 
 // ---------- Start ----------
-function boot(data){if(data&&data.S){S=data.S;migrate();UI={...UI,...(data.UI||{}),timerId:null,turnEnd:null,flashQ:[],flashBusy:false};if(timed()&&S.turn!==null)startTurnTimer()}render()}
+function boot(data){if(data&&data.S){S=data.S;migrate();UI={...UI,...(data.UI||{}),timerId:null,turnEnd:null,flashQ:[],flashBusy:false,menuOpen:false};if(timed()&&S.turn!==null)startTurnTimer()}render()}
 try{window.claude?.hot?.snapshot?.(()=>({S,UI:{call:UI.call,refl:UI.refl}}))}catch(e){}
 document.addEventListener('keydown',e=>{if(MO.open&&(e.key==='Escape'||e.key==='Enter')){e.preventDefault();MO.close()}});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});

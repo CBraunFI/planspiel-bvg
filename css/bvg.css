@@ -68,8 +68,9 @@ html.ed-bvg .cback rect:nth-of-type(2){stroke:var(--bvg-anthrazit)}
 html.ed-bvg .cback text{fill:var(--bvg-anthrazit);font-family:var(--print)}
 
 /* ---------- Tisch und Karten ---------- */
-html.ed-bvg .col.table{background:#dcdcd6;background-image:radial-gradient(ellipse at 30% 20%,#e8e8e3 0,transparent 60%)}
-html.ed-bvg .gcard .gc-to .tag,html.ed-bvg .tm.active,html.ed-bvg .mowas{background:#fdf5b8}
+html.ed-bvg .z-table{--felt:#3b3f45;--felt-ink:#f3f3f3;border-color:var(--bvg-anthrazit);box-shadow:6px 7px 0 var(--bvg-anthrazit),inset 0 0 0 2px var(--bvg-gelb)}
+html.ed-bvg .board .zlabel{background:var(--bvg-gelb);color:var(--bvg-anthrazit)}
+html.ed-bvg .gcard .gc-to .tag,html.ed-bvg .mowas{background:#fdf5b8}
 html.ed-bvg .gcard.t-Chance .gc-head{background:var(--bvg-gelb);color:var(--bvg-anthrazit)}
 html.ed-bvg .gcard.sel{outline-color:var(--bvg-gelb)}
 html.ed-bvg .kcard.eig{background:#fdf6c9}
@@ -85,7 +86,7 @@ html.ed-bvg .pill.k-boom{background:#fbeeb0}
 html.ed-bvg .ov{background:rgba(37,37,37,.6)}
 
 /* ---------- Edition-Kennzeichen ---------- */
-html.ed-bvg #btn-ed,html.ed-bvg #ed-sel{background:var(--bvg-gelb);color:var(--bvg-anthrazit)}
+html.ed-bvg #ed-sel{background:var(--bvg-gelb);color:var(--bvg-anthrazit)}
 
 /* ---------- Druckbogen ---------- */
 html.ed-bvg body.druck{background:#c9c9c4}
@@ -120,3 +121,7 @@ html.ed-bvg .pc.back.b-folge .bf{background:var(--bvg-anthrazit);color:var(--bvg
 html.ed-bvg .pc.back.b-sz .bf{background:#fff;color:var(--bvg-anthrazit)}
 html.ed-bvg .pc.back.b-ev::after,html.ed-bvg .pc.back.b-folge::after,html.ed-bvg .pc.back.b-sz::after{border-color:rgba(255,255,255,.55)}
 html.ed-bvg .pc.back.b-eig{background:linear-gradient(#fbeeb0,#fbeeb0) content-box,var(--bvg-sitz);background-size:auto,24mm 24mm;padding:4mm}
+
+html.ed-bvg .menu-panel{background:var(--bvg-anthrazit)}
+html.ed-bvg .menu-seg button.on{background:var(--bvg-gelb);color:var(--bvg-anthrazit);border-color:var(--bvg-gelb)}
+html.ed-bvg .topbar .menu-btn{background:var(--bvg-anthrazit)}
